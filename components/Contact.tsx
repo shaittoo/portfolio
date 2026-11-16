@@ -1,0 +1,48 @@
+import { EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
+import { profile } from "@/data/portfolio";
+import Section from "./Section";
+import Reveal from "./Reveal";
+import CopyEmail from "./CopyEmail";
+
+const icons = { GitHub: GithubLogo, LinkedIn: LinkedinLogo } as const;
+
+export default function Contact() {
+  return (
+    <Section id="contact" nav="contact" index="09" title="Contact">
+      <Reveal className="rounded-3xl border border-line p-6 sm:p-12">
+        <p className="heading-5 sm:heading-4 max-w-[680px]">Email is the best way to reach me.</p>
+        <p className="body-3 mt-2 text-muted">{profile.email}</p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href={`mailto:${profile.email}`}
+            className="focus-ring button-md inline-flex items-center gap-2 rounded-full bg-foreground px-3 py-2 text-background transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
+          >
+            <EnvelopeSimple size={18} weight="bold" aria-hidden />
+            Send an email
+          </a>
+          <CopyEmail email={profile.email} />
+        </div>
+
+        <ul className="mt-8 flex flex-wrap gap-1">
+          {profile.links.map((link) => {
+            const Icon = icons[link.label as keyof typeof icons];
+            return (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring button-sm inline-flex items-center gap-2 rounded-full px-3 py-2 text-muted transition-colors duration-300 ease-out-soft hover:bg-surface hover:text-foreground active:translate-y-px"
+                >
+                  {Icon && <Icon size={18} aria-hidden />}
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </Reveal>
+    </Section>
+  );
+}

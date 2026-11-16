@@ -34,6 +34,16 @@ The system has four parts:
 - **Web app.** A Next.js frontend with separate dashboards for students, admins, and validators.
 - **Ballot scanner.** A Python service using FastAPI and OpenCV that reads scanned paper ballots, matches each one to its blockchain token through a QR code, and detects which bubbles were filled in.
 
+## How I ran it
+
+{/* Project management section. Write it in your own words. Keep it to 4 short parts:
+    - Team and roles: who did what across the 3 of you.
+    - Planning: how you broke the work down and tracked it (tool, sprint length, timeline to the defense).
+    - One problem you managed: a slipped deadline, scope you cut, a disagreement. What you decided and why.
+    - Artifact: a screenshot of your board, timeline, or Gantt chart. Put it in /public/images/projects/ecasvote/
+      and add: ![Project timeline](/images/projects/ecasvote/timeline.png)
+    This section stays hidden until you write it, because MDX comments do not render. */}
+
 ## The hardest problem: getting it to run on the server
 
 Everything worked on our laptops. Then we tried deploying the network to a Debian server on the university LAN, and the Fabric peers failed every time they tried to build the chaincode. The cause was the server's newer Linux kernel (6.12), which broke the peers' built-in chaincode build step.
