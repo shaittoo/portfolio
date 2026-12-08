@@ -1,26 +1,75 @@
-import { Certificate } from "@phosphor-icons/react/dist/ssr";
-import { certifications } from "@/data/portfolio";
+import Image from "next/image";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { certifications, competitions, type Credential } from "@/data/portfolio";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
 export default function Certifications() {
   return (
     <Section id="certifications" nav="experience" index="05" title="Certifications">
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {certifications.map((c, i) => (
-          <li key={c.title}>
-            <Reveal delay={i * 80} className="flex h-full gap-4 rounded-2xl border border-line p-6">
-              <Certificate size={24} aria-hidden className="shrink-0 text-muted" />
-              <div>
-                <h3 className="title-3">{c.title}</h3>
-                <p className="caption-2 mt-1 text-muted">
-                  {c.issuer} · {c.date}
-                </p>
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+      <CredentialGrid items={certifications} />
+
+      <h3 className="title-1 mt-16">Hackathons and competitions</h3>
+      <div className="mt-6">
+        <CredentialGrid items={competitions} />
+      </div>
     </Section>
+  );
+}
+
+function CredentialGrid({ items }: { items: Credential[] }) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((c, i) => (
+        <li key={c.title}>
+          <Reveal delay={(i % 3) * 80} className="flex h-full flex-col rounded-3xl border border-line p-2">
+            {/* The image opens the full-size certificate in a new tab. */}
+            <a
+              href={c.image}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-surface"
+            >
+              <Image
+                src={c.image}
+                alt={`${c.title} certificate`}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover object-top transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]"
+              />
+            </a>
+            <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
+              <h4 className="title-3">{c.title}</h4>
+              <p className="caption-2 mt-1 text-muted">
+                {c.issuer} · {c.date}
+              </p>
+              {c.note && <p className="body-6 mt-3 text-muted">{c.note}</p>}
+              {c.link && (
+                <a
+                  href={c.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring caption-1 mt-auto inline-flex w-fit items-center gap-1 rounded-full pt-4 text-foreground underline-offset-4 hover:text-accent-text hover:underline"
+                >
+                  {c.link.label}
+                  <ArrowUpRight size={14} aria-hidden />
+                </a>
+              )}
+              {c.verify && (
+                <a
+                  href={c.verify}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring caption-1 mt-auto inline-flex w-fit items-center gap-1 rounded-full pt-4 text-foreground underline-offset-4 hover:text-accent-text hover:underline"
+                >
+                  Verify
+                  <ArrowUpRight size={14} aria-hidden />
+                </a>
+              )}
+            </div>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
   );
 }

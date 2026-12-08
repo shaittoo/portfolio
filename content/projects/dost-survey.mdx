@@ -1,0 +1,66 @@
+---
+title: "DOST client satisfaction survey"
+summary: "An ARTA-compliant client satisfaction survey and reporting system for the Department of Science and Technology, Region VI."
+role: "Software Developer Intern"
+team: "Backend with a teammate"
+timeline: "Jun 2025 – Jul 2025"
+stack: ["CodeIgniter 4", "PHP", "MySQL", "Postman"]
+order: 5
+featured: true
+cover: "/images/projects/dost/cover.jpg"
+links:
+  repo: ""
+  live: ""
+---
+
+<Gallery
+  images={[
+    { src: "/images/projects/dost/cover.jpg", alt: "Home screen: create a rating, manage services, or analyze feedback" },
+    { src: "/images/projects/dost/rating-form.jpg", alt: "Step-by-step client satisfaction form" },
+    { src: "/images/projects/dost/choose-office.jpg", alt: "Choosing the internal service provider being rated" },
+    { src: "/images/projects/dost/manage-services.jpg", alt: "Adding and prioritizing services" },
+    { src: "/images/projects/dost/use-case-diagram.jpg", alt: "Use case diagram for employees and admins" },
+  ]}
+/>
+
+## The problem
+
+Government offices under the Department of Science and Technology (DOST) Region VI have to collect and report Anti-Red Tape Authority (ARTA) Client Satisfaction Measurement surveys for every provincial office, unit, and frontline service. Consolidating feedback by hand across eight Service Quality Dimensions, demographic groups, and Citizen's Charter rules was slow, repetitive, and prone to spreadsheet formula errors.
+
+The regional office needed one system to collect feedback, track service targets, and produce audit-ready reports automatically.
+
+## What we built
+
+During my internship at DOST Region VI, I built the backend, database, and reporting logic for the client satisfaction platform with a teammate, using CodeIgniter 4 (PHP) and MySQL.
+
+The system has three modules:
+
+- **Feedback forms.** Multi-step, responsive survey forms that capture Citizen's Charter awareness, visibility, and helpfulness, plus Likert ratings across all eight ARTA Service Quality Dimensions (Responsiveness, Reliability, Access and Facilities, Communication, Costs, Integrity, Assurance, and Outcome).
+- **Service and target management.** Create, edit, and delete screens for regional and provincial services, with filters by office, section, and transaction type, and target tracking so admins can see how close each office is to its response quota.
+- **ARTA reporting.** A calculation and export layer that turns survey responses into ARTA compliance percentages, demographic breakdowns, and dimension scores, exported as PDF, Excel, and print-ready reports.
+
+## How I ran it
+
+{/* Internship, so keep it short. Prompts:
+    - How you and your teammate split the backend.
+    - How you worked with the DOST staff who would use it (requirements, demos, feedback).
+    This section stays hidden until you write it. */}
+
+## The hardest problem: turning regulatory rules into maintainable code
+
+ARTA scoring isn't a simple average. Survey items map to specific dimensions, some answers trigger skip logic (like the Citizen's Charter awareness questions), and reports have to slice the data by office, division, service type, and date range at the same time without slowing down as responses pile up.
+
+We normalized the MySQL schema around offices, services, transactions, and dimension responses, kept the ARTA scoring formulas in dedicated backend model methods instead of spreading them across views, and used targeted SQL aggregations so multi-office reports came out in a single pass.
+
+## Making sure it could be trusted
+
+The reports feed into government compliance submissions, so the numbers had to be right.
+
+- **API testing in Postman.** I used Postman to test the endpoints, covering input validation, edge-case submissions, filters, and status codes before handing features off.
+- **Checking the math.** We compared the system's calculations against manual reference spreadsheets for several office and service combinations to confirm the PDF and Excel exports matched the official ARTA templates.
+
+## What I learned
+
+- **Domain rules belong in one clear place.** Keeping the ARTA formulas in the models made edge cases like skipped Citizen's Charter questions much easier to debug than conditions scattered across controllers and templates.
+- **Repeatable API tests pay off right away.** With saved Postman requests, every schema change or new filter could be rechecked in seconds instead of clicking through multi-step forms.
+- **Design for the people filing the reports.** Provincial staff prepare monthly compliance submissions, so one-click exports that already match their templates save them hours of reformatting.

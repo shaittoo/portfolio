@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { GithubLogo, LinkedinLogo, EnvelopeSimple, FileText } from "@phosphor-icons/react/dist/ssr";
 import { profile } from "@/data/portfolio";
 import Reveal from "./Reveal";
+import IdBadge from "./IdBadge";
 
 const icons = { GitHub: GithubLogo, LinkedIn: LinkedinLogo } as const;
 
@@ -9,11 +11,31 @@ export default function Hero() {
     <section
       id="top"
       data-nav="top"
-      className="mx-auto flex min-h-[90svh] w-full max-w-5xl flex-col justify-center px-4 pb-16 pt-24 sm:px-6 sm:pb-24"
+      className="mx-auto grid min-h-[90svh] w-full max-w-5xl items-center gap-12 px-4 pb-16 pt-24 sm:px-6 sm:pb-24 md:grid-cols-[1fr_auto]"
     >
+      {/* Badge hangs from the top of the page; on phones it sits above the text. */}
+      <div className="-mt-24 md:order-last md:self-start">
+        <IdBadge />
+      </div>
+      <div>
       <Reveal>
+        {/* Sleeping pixel cat napping on top of the title line. */}
+        <Image
+          src="/cat-sleeping.webp"
+          alt=""
+          width={56}
+          height={44}
+          unoptimized
+          priority
+          className="mb-1 h-11 w-14 [image-rendering:pixelated]"
+        />
         <p className="caption-1 text-muted">
-          {profile.role} · {profile.location}
+          {profile.role}
+          <span className="hidden sm:inline"> · </span>
+          {/* On phones the location moves to its own line instead of wrapping mid-phrase. */}
+          <span className="block sm:inline">
+            {profile.location} <span aria-hidden>/</span> {profile.availability}
+          </span>
         </p>
 
         <h1 className="heading-3 sm:heading-1 hero-gradient mt-4 max-w-[680px] pb-1">
@@ -34,7 +56,7 @@ export default function Hero() {
           href={profile.resume}
           target="_blank"
           rel="noopener noreferrer"
-          className="focus-ring button-md inline-flex items-center gap-2 rounded-full bg-foreground px-3 py-2 text-background transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
+          className="focus-ring button-md inline-flex items-center gap-2 rounded-full bg-accent px-3 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
         >
           <FileText size={18} weight="bold" aria-hidden />
           View resume
@@ -68,6 +90,7 @@ export default function Hero() {
           </li>
         </ul>
       </Reveal>
+      </div>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { about } from "@/data/portfolio";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import WordReveal from "./WordReveal";
+import Project82 from "./Project82";
 
 export default function About() {
   return (
@@ -14,6 +15,7 @@ export default function About() {
           </p>
         ))}
       </Reveal>
+      <Project82 />
     </Section>
   );
 }

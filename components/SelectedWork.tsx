@@ -16,18 +16,24 @@ export default function SelectedWork() {
         {caseStudies.map((study, i) => {
           const mdx = written.get(study.slug);
           const featured = i === 0;
-          const cover = mdx?.cover;
+          const cover = mdx?.cover ?? study.cover;
 
           const body = (
             <>
               {/* Card is rounded-3xl (24px) with p-2 (8px), so the frame is 24 − 8 = 16px. */}
               <div
-                className={`relative overflow-hidden rounded-2xl bg-surface ${
+                className={`relative overflow-hidden rounded-2xl ${study.coverFit === "contain" ? "bg-white" : "bg-surface"} ${
                   featured ? "aspect-video md:aspect-[21/9]" : "aspect-video"
                 }`}
               >
                 {cover ? (
-                  <Image src={cover} alt={`${study.title} cover`} fill className="object-cover" />
+                  <Image
+                    src={cover}
+                    alt={`${study.title} cover`}
+                    fill
+                    sizes="(min-width: 768px) 100vw, 100vw"
+                    className={study.coverFit === "contain" ? "object-contain p-6" : "object-cover"}
+                  />
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center gap-2 text-muted">
                     <ImageSquare size={32} aria-hidden />
@@ -75,7 +81,7 @@ export default function SelectedWork() {
                   <Link
                     href={`/projects/${study.slug}`}
                     aria-label={`${study.title} case study`}
-                    className={`${card} focus-ring group transition-[transform,border-color] duration-500 ease-out-soft hover:-translate-y-1 hover:border-foreground/25 active:translate-y-0 active:scale-[0.98]`}
+                    className={`${card} focus-ring group transition-[transform,border-color] duration-500 ease-out-soft hover:-translate-y-1 hover:border-accent-text/50 active:translate-y-0 active:scale-[0.98]`}
                   >
                     {body}
                   </Link>

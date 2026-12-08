@@ -16,7 +16,7 @@ export default function Contact() {
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a
             href={`mailto:${profile.email}`}
-            className="focus-ring button-md inline-flex items-center gap-2 rounded-full bg-foreground px-3 py-2 text-background transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
+            className="focus-ring button-md inline-flex items-center gap-2 rounded-full bg-accent px-3 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
           >
             <EnvelopeSimple size={18} weight="bold" aria-hidden />
             Send an email

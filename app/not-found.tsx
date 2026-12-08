@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="body-3 mt-4 text-muted">The link may be old, or the case study isn’t written yet.</p>
       <Link
         href="/"
-        className="focus-ring button-md mt-8 inline-flex w-fit rounded-full bg-foreground px-3 py-2 text-background transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
+        className="focus-ring button-md mt-8 inline-flex w-fit rounded-full bg-accent px-3 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
       >
         Back to the homepage
       </Link>

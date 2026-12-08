@@ -1,0 +1,62 @@
+---
+title: "Manu"
+summary: "A local, two-stage RAG chatbot that answers questions from product manuals with page-level citations."
+role: "Co-developer, retrieval and ML"
+team: "2 people"
+timeline: "May 2026"
+stack: ["Python", "FastAPI", "ChromaDB", "sentence-transformers", "Cross-encoder reranking", "PyTorch", "Hugging Face Transformers", "Ollama", "React", "Vite", "RAGAS"]
+order: 3
+featured: true
+cover: "/images/projects/manu/chatbot.jpeg"
+links:
+  repo: ""
+  live: ""
+---
+
+![Manu answering "my printer keeps jamming", routed to the HP printer manual with 4 sources](/images/projects/manu/chatbot.jpeg)
+
+## The problem
+
+Appliance and office equipment manuals hold exact error codes, part numbers, and troubleshooting steps, but nobody wants to dig through a 200-page PDF when a machine breaks. Keyword search misses everyday phrasing ("won't cool" vs. "poor cooling"), a plain LLM makes up part numbers and steps, and users shouldn't have to know which manual holds their answer before they ask.
+
+We wanted a system that finds the right manual on its own, retrieves the exact passages, and answers only from the source text, with page-level citations.
+
+## What we built
+
+Manu is a local question-answering system built by a team of two for a Deep Learning course. It covers five manuals: a Panasonic air conditioner, HP LaserJet, Epson EcoTank, Samsung refrigerator, and LG washing machine.
+
+It has four parts:
+
+- **Manual router.** A small feed-forward network (384 → 128 → 5, ReLU, dropout 0.2) trained on frozen all-MiniLM-L6-v2 embeddings. It sends each plain-language question to the right manual, so users don't have to pick one.
+- **Two-stage retrieval.** PDFs are parsed with pypdf and split into 500-character chunks with 80 characters of overlap, keeping the file name and page number. Stage 1 runs cosine-similarity search over BGE-small embeddings in ChromaDB and pulls 20 candidates. Stage 2 re-ranks them with an ms-marco-MiniLM cross-encoder and keeps the top 4.
+- **Grounded generation.** A FastAPI backend with two interchangeable local models, Phi-3-mini (Hugging Face Transformers) and Qwen-2.5-3B (Ollama), at temperature 0. A post-processing step strips any citations the model writes itself and attaches the real page numbers from the retriever instead.
+- **Chat interface.** A React and Vite frontend where users ask questions, see the retrieved passages with page numbers, and switch models.
+
+## How I ran it
+
+{/* Optional for a two-person course project. Prompts:
+    - How you and your teammate split the work, and which parts were yours.
+    - How you planned the three variants and the evaluation.
+    This section stays hidden until you write it. */}
+
+## The hardest problem: stopping small models from inventing citations
+
+Running small 3B to 4B models locally kept the hardware needs low, but our V1 baseline scored only 0.184 on RAGAS faithfulness. The model sometimes blended steps from neighboring chunks or made up plausible-looking page numbers in its answer.
+
+We worked on both ends. On retrieval, we made the chunks smaller, added a cross-encoder re-ranker (V2) to bring the most relevant passages to the top, and limited each search to the manual the classifier picked. On output, we built a post-processor that removes any citations the model generates and attaches the verified page numbers from the retriever.
+
+## Making sure it could be trusted
+
+We compared three versions (V1 baseline, V2 improved retrieval, and V3 with a different generator) on a 25-question test set covering simple lookups, multi-step procedures, and edge cases, using three kinds of evaluation:
+
+- **Router accuracy.** 5-fold cross-validation gave 98.0% mean accuracy (±2.4%). This is likely an upper bound, because reworded versions of the same question could land in both the training and validation folds.
+- **RAGAS metrics.** Moving from V1 to V2 more than doubled faithfulness, from 0.184 to 0.448, while answer relevancy held at 0.732 and context precision stayed above 0.85. Swapping the generator (V3, Qwen-2.5) dropped relevancy to 0.513, which showed retrieval mattered more than the choice of model.
+- **LLM judge and human review.** A local Qwen-2.5 judge and a manual review against reference answers caught problems the automated scores missed, like multi-step procedures cut short when chunks were too small.
+
+Even the best version reached 0.448 faithfulness, so the answers are grounded more often but not always. This is a course project, not a production tool.
+
+## What I learned
+
+- **Better retrieval beats a different small model.** Comparing V2 and V3 showed that re-ranking and narrowing the search did more for grounded answers than switching generators.
+- **Chunk size trades precision for recall.** Smaller chunks raised faithfulness (0.184 → 0.448) by cutting noise, but lowered context recall (0.904 → 0.663) on long procedures. Parent-child or hybrid chunking is the next thing I'd try.
+- **Don't let the model format its own citations.** Attaching page numbers from the retriever's metadata, instead of trusting the model's text, means every citation we show points to a real page.

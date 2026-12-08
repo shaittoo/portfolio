@@ -124,7 +124,7 @@ function MediaItem({ m }: { m: Media }) {
       href={m.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="focus-ring flex items-center justify-between gap-4 rounded-2xl border border-line p-6 transition-colors duration-300 ease-out-soft hover:border-foreground/25"
+      className="focus-ring flex items-center justify-between gap-4 rounded-2xl border border-line p-6 transition-colors duration-300 ease-out-soft hover:border-accent-text/50"
     >
       <span className="title-3">{m.label}</span>
       <ArrowUpRight size={20} aria-hidden />

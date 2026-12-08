@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { profile } from "@/data/portfolio";
+import ThemeToggle from "./ThemeToggle";
 
 // Hash links are prefixed with "/" so they also work from /creative and case study pages.
 const items = [
@@ -54,7 +56,13 @@ export default function Nav() {
         aria-label="Main"
         className="relative z-10 flex w-full items-center justify-between gap-2 rounded-full border border-line bg-background/70 p-2 backdrop-blur-md sm:w-auto sm:justify-center"
       >
-        <Link href="/#top" className={`${linkBase} title-4 hover:bg-surface`} onClick={() => setOpen(false)}>
+        <Link
+          href="/#top"
+          className={`${linkBase} title-4 inline-flex items-center gap-2 hover:bg-surface`}
+          onClick={() => setOpen(false)}
+        >
+          {/* ST monogram. Black artwork, flipped to white in dark mode. */}
+          <Image src="/logo.svg" alt="" width={24} height={24} priority unoptimized className="size-6 dark:invert" />
           {profile.name}
         </Link>
 
@@ -65,7 +73,7 @@ export default function Nav() {
                 href={item.href}
                 aria-current={current === item.id ? "location" : undefined}
                 className={`${linkBase} title-4 ${
-                  current === item.id ? "bg-surface text-foreground" : "text-muted hover:text-foreground"
+                  current === item.id ? "bg-accent/10 text-accent-text" : "text-muted hover:text-foreground"
                 }`}
               >
                 {item.label}
@@ -74,34 +82,37 @@ export default function Nav() {
           ))}
         </ul>
 
-        <a
-          href={profile.resume}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="focus-ring button-sm hidden rounded-full bg-foreground px-3 py-2 text-background transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98] md:inline-block"
-        >
-          Resume
-        </a>
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring button-sm hidden rounded-full bg-accent px-3 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98] md:inline-block"
+          >
+            Resume
+          </a>
 
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((o) => !o)}
-          className="focus-ring relative size-10 rounded-full transition-colors duration-300 ease-out-soft hover:bg-surface md:hidden"
-        >
-          <span
-            className={`absolute left-3 top-1/2 h-0.5 w-4 rounded-full bg-foreground transition-transform duration-500 ease-out-soft ${
-              open ? "rotate-45" : "-translate-y-1"
-            }`}
-          />
-          <span
-            className={`absolute left-3 top-1/2 h-0.5 w-4 rounded-full bg-foreground transition-transform duration-500 ease-out-soft ${
-              open ? "-rotate-45" : "translate-y-1"
-            }`}
-          />
-        </button>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((o) => !o)}
+            className="focus-ring relative size-10 rounded-full transition-colors duration-300 ease-out-soft hover:bg-surface md:hidden"
+          >
+            <span
+              className={`absolute left-3 top-1/2 h-0.5 w-4 rounded-full bg-foreground transition-transform duration-500 ease-out-soft ${
+                open ? "rotate-45" : "-translate-y-1"
+              }`}
+            />
+            <span
+              className={`absolute left-3 top-1/2 h-0.5 w-4 rounded-full bg-foreground transition-transform duration-500 ease-out-soft ${
+                open ? "-rotate-45" : "translate-y-1"
+              }`}
+            />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile panel: full height, strong blur, staggered link entrance. */}

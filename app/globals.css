@@ -1,6 +1,18 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* `dark:` utilities follow the theme switch, falling back to the system setting. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 /* ---------- Color tokens ---------- */
 :root {
   --background: #ffffff;
@@ -8,20 +20,68 @@
   --foreground: #0a0a0a;
   --muted: #5c5c5c;
   --line: rgb(0 0 0 / 0.1);
+  /* Brand: dark green on black and white. */
+  --accent: #14532d;        /* fills: buttons, active states */
+  --accent-text: #14532d;   /* green text and links */
+  --on-accent: #ffffff;     /* text on green fills */
   --hero-from: #000000;
-  --hero-to: #666666;
+  --hero-to: #14532d;
+  /* Project 82 levels: darker = know it better. */
+  --lvl-5: #0f3d22;
+  --lvl-4: #1f6b40;
+  --lvl-3: #3f9a63;
+  --lvl-2: #86c7a0;
+  --lvl-1: #c9e6d4;
+}
+
+/* Theme: follows the system until the visitor picks one with the switch,
+   which sets data-theme="light" or "dark" on <html>. */
+:root {
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --background: #000000;
     --surface: #181818;
     --foreground: #ffffff;
     --muted: #9b9b9b;
     --line: rgb(255 255 255 / 0.12);
+    /* Dark green text is unreadable on black, so text accents use a lighter green here. */
+    --accent: #1a6b3c;
+    --accent-text: #7fc8a0;
+    --on-accent: #ffffff;
     --hero-from: #ffffff;
-    --hero-to: #9b9b9b;
+    --hero-to: #7fc8a0;
+    /* On black the scale flips: brighter = know it better. */
+    --lvl-5: #b9ecc9;
+    --lvl-4: #7fc8a0;
+    --lvl-3: #3f9a63;
+    --lvl-2: #25643f;
+    --lvl-1: #173d28;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #000000;
+  --surface: #181818;
+  --foreground: #ffffff;
+  --muted: #9b9b9b;
+  --line: rgb(255 255 255 / 0.12);
+  /* Dark green text is unreadable on black, so text accents use a lighter green here. */
+  --accent: #1a6b3c;
+  --accent-text: #7fc8a0;
+  --on-accent: #ffffff;
+  --hero-from: #ffffff;
+  --hero-to: #7fc8a0;
+    /* On black the scale flips: brighter = know it better. */
+    --lvl-5: #b9ecc9;
+    --lvl-4: #7fc8a0;
+    --lvl-3: #3f9a63;
+    --lvl-2: #25643f;
+    --lvl-1: #173d28;
 }
 
 @theme inline {
@@ -30,6 +90,9 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -44,6 +107,11 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 body {
@@ -108,5 +176,19 @@ li {
 
 /* Shared focus ring (B9). */
 @utility focus-ring {
-  @apply outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+/* Music player equalizer bars. */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* Scrolls normally but hides the scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
