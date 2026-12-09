@@ -1,0 +1,63 @@
+---
+title: "Trace"
+summary: "A portal for tracking real property tax exemption applications across four Iloilo provincial offices, built in two days at the 2025 Iloilo Province Startup Hackathon."
+role: "Full Stack Developer"
+team: "5 people"
+timeline: "Sep 18 – 19, 2025"
+stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Firebase", "Firestore", "Firebase Auth", "OpenAI API", "Google Maps API", "Vercel"]
+published: "2026-12-09"
+order: 4
+featured: true
+cover: "/images/projects/trace/trace.png"
+links:
+  repo: ""
+  live: "https://trace-chi.vercel.app/"
+---
+
+![Trace, the investor and LEDIP dashboard for tracking tax-incentive applications](/images/projects/trace/trace.png)
+
+## The problem
+
+Getting a real property tax exemption in Iloilo means going through four offices. LEDIP checks eligibility and the requirements and schedules an ocular visit, the Treasury reviews the financial documents, the Assessor reviews the property records, and the IPIPB board deliberates and decides. Investors had no way to see where their application was, and each office tracked its part separately.
+
+We wanted one place where every office could do its step, and where investors could check their application's stage without calling anyone.
+
+## What we built
+
+Trace was built by a team of five in two days at the 2025 Iloilo Province Startup Hackathon, and the judges used the live site during our pitch.
+
+I built the office side of the portal:
+
+- **Four office dashboards.** LEDIP can review applications, add assessment notes, update the status, schedule an ocular visit, and generate and release the certificate. The Treasury reviews financial documents, the Assessor reviews documents and records the exemption, and the IPIPB board has a deliberation queue where it records its decision and sends a "certificate ready" notice.
+- **Schedules, analytics, and payments.** Calendars for LEDIP and the Treasury to mark interview and ocular visit dates, analytics pages for all four offices, and LEDIP screens for tax holiday monitoring and payment records.
+- **Superadmin and accounts.** A superadmin dashboard to add and remove office staff, which creates their Firebase Authentication account and links it to their Firestore record by UID.
+- **Auth and role routing.** After sign-in, the app looks up the user by UID and sends them to the dashboard for their role. Investors without a record get one created. The landing, tracking, eligibility, and progress pages stay public.
+- **Public pages.** I rebuilt the landing page, added a "Track your application" page, and moved the branding from LEDIP to TRACE.
+
+I also wrote the database structure doc for the `applications`, `schedules`, and `appointments` collections. Each application is one document with a single `status` field for its stage, from "Eligibility Check" through ocular visit and board deliberation to certificate release. Appointments and ocular bookings sit in their own collections and link back by `applicationId`.
+
+Teammates built the investor application forms, the location search, and the AI chatbot, which answers questions about the tax-incentive process.
+
+## How I ran it
+
+Besides my own features, I merged most of the team's pull requests into main over the two days and fixed the merge conflicts that came with them, so the whole team's work ended up in one deployable site.
+
+## The hardest problem: four offices, one application, two days
+
+The application had to pass through four offices in order, and each one needed its own screen, its own actions, and its own idea of what "done" means. Building four separate systems wasn't possible in two days.
+
+What made it work was keeping one `status` field on the application as the single source of truth. Each dashboard reads that field to decide which applications belong in its queue, and moves the application forward when its step is done. Scheduling details live in their own collection, so the visit calendars didn't complicate the main record. That let four dashboards share one data model and still ship by the pitch.
+
+## What I'd fix next
+
+Looking back at the code, there are things I'd change before anyone used this for real:
+
+- **Lock down the Firestore rules.** The documented rules let any signed-in user read every application. Only writes are limited to LEDIP and admins. Role-based routing decides which screen people see, but it doesn't stop a signed-in user from reading data, so each role's access has to be enforced in the database rules.
+- **Move account creation to the server.** Creating staff accounts from the superadmin screen should go through a server function with the Firebase Admin SDK, so no passwords are ever handled or stored on the client side.
+- **Connect the chatbot to application status.** The progress page already looks up an application's status. Passing that to the chatbot would let it answer "where is my application?", the question investors care about most.
+
+## What I learned
+
+- **One status field keeps a multi-office workflow simple.** Every office reading and moving the same field meant no office had its own version of where an application was.
+- **Client-side routing is for the interface, not for security.** Role redirects keep each person's screens clean, but real data separation has to be enforced in the database rules.
+- **Merging often beats merging late.** Pulling the team's branches in several times a day kept conflicts small enough to fix quickly, even on a two-day deadline.

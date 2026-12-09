@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import { getAllPosts } from "@/lib/posts";
 import MusicDrawer from "@/components/MusicDrawer";
 import MusicPlayer from "@/components/music/MusicPlayer";
+import UiSounds from "@/components/UiSounds";
+import FluidCursor from "@/components/FluidCursor";
 import { tracks } from "@/data/portfolio";
 
 const geistSans = Geist({
@@ -42,6 +45,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
           }}
         />
+        {/* Skips the pixel intro if it already played this session, or for reduced motion. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("intro-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="skip"}catch(e){document.documentElement.dataset.intro="skip"}`,
+          }}
+        />
+        <noscript>
+          <style>{`.pixel-intro{display:none}`}</style>
+        </noscript>
       </head>
       <body className="min-h-full flex flex-col">
         <a
@@ -50,8 +62,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Nav />
-        {children}
+        <UiSounds />
+        <FluidCursor />
+        <Nav hasCaseStudies={getAllPosts().length > 0} />
+        {/* On wide screens, pad both sides by the sidebar's width (224px): the content stays
+            centered on the screen, and the sidebar's labels never cover it. */}
+        <div className="flex flex-1 flex-col xl:px-56">{children}</div>
         {/* Custom player once songs are listed, otherwise the plain playlist embed. */}
         {tracks.length > 0 ? <MusicPlayer /> : <MusicDrawer />}
       </body>

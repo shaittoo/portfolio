@@ -37,7 +37,7 @@ export const campaigns: Campaign[] = [
     channels: ["[TODO] e.g. Facebook page", "[TODO] e.g. Instagram"],
     made: ["Event graphics", "Promotional videos", "Event photos"],
     results: ["About 150 workshop participants", "10 student teams in the hackathon"],
-    tools: ["[TODO] e.g. Canva, Photoshop, CapCut, Premiere Pro"],
+    tools: ["DaVinci Resolve", "CapCut", "[TODO] Canva or other design tools you used"],
     media: [],
   },
 ];

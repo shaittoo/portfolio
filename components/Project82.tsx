@@ -26,7 +26,7 @@ export default function Project82() {
   const pct = Math.round((setFoot / TOTAL) * 100);
 
   return (
-    <Reveal className="mt-16 grid gap-10 rounded-3xl border border-line p-6 sm:p-8 md:grid-cols-[1fr_minmax(0,320px)] md:items-center">
+    <Reveal className="relative mt-16 grid gap-10 overflow-hidden rounded-3xl border border-line p-6 pb-28 sm:p-8 sm:pb-28 md:grid-cols-[1fr_minmax(0,320px)] md:items-center">
       <div>
         <p className="caption-4 font-mono uppercase tracking-widest text-accent-text">Off the clock</p>
         <h3 className="heading-5 mt-2">Project 82</h3>
@@ -144,6 +144,18 @@ export default function Project82() {
           })}
         </svg>
       </Project82Map>
+      {/* A tiny pixel me walking along the bottom of the card. The sprite sheet holds 6 frames
+          side by side; steps(6) flips through them while the whole figure slides across.
+          Swap public/sprites/walker.png for your own drawing (same 6 frames, 16 x 24 px each). */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24">
+        <div className="absolute inset-x-6 bottom-6 h-px bg-line sm:inset-x-8" />
+        <div className="absolute bottom-6 left-[8%] motion-safe:animate-[walk-across_16s_linear_infinite]">
+          <div
+            className="h-[72px] w-12 [image-rendering:pixelated] motion-safe:animate-[walk-frames_0.7s_steps(6)_infinite]"
+            style={{ backgroundImage: "url(/sprites/walker.png)", backgroundSize: "288px 72px" }}
+          />
+        </div>
+      </div>
     </Reveal>
   );
 }

@@ -5,21 +5,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { profile } from "@/data/portfolio";
 import ThemeToggle from "./ThemeToggle";
+import SoundToggle from "./SoundToggle";
+import Sidebar from "./Sidebar";
 
 // Hash links are prefixed with "/" so they also work from /creative and case study pages.
 const items = [
+  { id: "services", label: "What I can do", href: "/#services" },
   { id: "work", label: "Work", href: "/#work" },
   { id: "experience", label: "Experience", href: "/#experience" },
   { id: "skills", label: "Skills", href: "/#skills" },
-  { id: "creative", label: "Creative", href: "/creative" },
   { id: "about", label: "About", href: "/#about" },
+  { id: "creative", label: "Creative", href: "/creative" },
+  { id: "gear", label: "Gear", href: "/gear" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
 const linkBase =
   "focus-ring rounded-full px-3 py-2 transition-colors duration-300 ease-out-soft";
 
-export default function Nav() {
+export default function Nav({ hasCaseStudies = false }: { hasCaseStudies?: boolean }) {
   const [current, setCurrent] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -51,7 +55,10 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+    <>
+    <Sidebar current={current} hasCaseStudies={hasCaseStudies} />
+    {/* Below 1280px the top bar is used; wider screens get the sidebar. */}
+    <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 xl:hidden">
       <nav
         aria-label="Main"
         className="relative z-10 flex w-full items-center justify-between gap-2 rounded-full border border-line bg-background/70 p-2 backdrop-blur-md sm:w-auto sm:justify-center"
@@ -66,7 +73,8 @@ export default function Nav() {
           {profile.name}
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        {/* Too many links to fit in the bar below 1280px, so they live in the menu panel there. */}
+        <ul className="hidden items-center gap-1">
           {items.map((item) => (
             <li key={item.id}>
               <Link
@@ -84,11 +92,12 @@ export default function Nav() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
+          <SoundToggle />
           <a
             href={profile.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring button-sm hidden rounded-full bg-accent px-3 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98] md:inline-block"
+            className="focus-ring button-sm hidden rounded-full bg-accent px-3 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98] sm:inline-block"
           >
             Resume
           </a>
@@ -99,7 +108,7 @@ export default function Nav() {
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
-            className="focus-ring relative size-10 rounded-full transition-colors duration-300 ease-out-soft hover:bg-surface md:hidden"
+            className="focus-ring relative size-10 rounded-full transition-colors duration-300 ease-out-soft hover:bg-surface"
           >
             <span
               className={`absolute left-3 top-1/2 h-0.5 w-4 rounded-full bg-foreground transition-transform duration-500 ease-out-soft ${
@@ -119,7 +128,7 @@ export default function Nav() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`fixed inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-500 ease-out-soft md:hidden ${
+        className={`fixed inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-500 ease-out-soft ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -152,5 +161,6 @@ export default function Nav() {
         </ul>
       </div>
     </header>
+    </>
   );
 }

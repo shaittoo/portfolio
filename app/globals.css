@@ -43,12 +43,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --background: #000000;
-    --surface: #181818;
+    --background: #1b1b1b;
+    --surface: #252525;
     --foreground: #ffffff;
     --muted: #9b9b9b;
     --line: rgb(255 255 255 / 0.12);
-    /* Dark green text is unreadable on black, so text accents use a lighter green here. */
+    /* Dark green text is unreadable on charcoal, so text accents use a lighter green here. */
     --accent: #1a6b3c;
     --accent-text: #7fc8a0;
     --on-accent: #ffffff;
@@ -65,12 +65,12 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #000000;
-  --surface: #181818;
+  --background: #1b1b1b;
+  --surface: #252525;
   --foreground: #ffffff;
   --muted: #9b9b9b;
   --line: rgb(255 255 255 / 0.12);
-  /* Dark green text is unreadable on black, so text accents use a lighter green here. */
+  /* Dark green text is unreadable on charcoal, so text accents use a lighter green here. */
   --accent: #1a6b3c;
   --accent-text: #7fc8a0;
   --on-accent: #ffffff;
@@ -190,5 +190,137 @@ li {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Typewriter caret in the hero title. */
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Lets the sticker peel amount animate smoothly (custom properties only tween when registered). */
+@property --peel {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* "Off the clock" hobby tiles. Each icon gets its own little loop. */
+@keyframes otc-bounce {
+  0%, 100% { transform: translateY(-38%) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  45% { transform: translateY(8%) scale(1.08, 0.9); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  55% { transform: translateY(6%) scale(0.96, 1.04); }
+}
+@keyframes otc-spin {
+  0% { transform: translate(-30%, 20%) rotate(0deg); }
+  50% { transform: translate(0, -30%) rotate(200deg); }
+  100% { transform: translate(30%, 20%) rotate(400deg); }
+}
+@keyframes otc-swing {
+  0%, 100% { transform: rotate(-25deg); }
+  50% { transform: rotate(20deg); }
+}
+@keyframes otc-arc {
+  0% { transform: translate(-45%, 25%) rotate(-40deg); }
+  50% { transform: translate(0, -30%) rotate(10deg); }
+  100% { transform: translate(45%, 25%) rotate(60deg); }
+}
+@keyframes otc-run {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12%) rotate(2deg); }
+}
+@keyframes otc-lines {
+  0% { transform: translateX(40%); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateX(-60%); opacity: 0; }
+}
+@keyframes otc-hike {
+  0% { transform: translate(-25%, 15%); }
+  100% { transform: translate(25%, -15%); }
+}
+@keyframes otc-note {
+  0% { transform: translate(0, 20%) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(60%, -140%) rotate(20deg); opacity: 0; }
+}
+@keyframes otc-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+/* Sticker caption swap. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pixel walker on the Project 82 card. */
+@keyframes walk-frames {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -288px 0;
+  }
+}
+@keyframes walk-across {
+  from {
+    left: -3rem;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+/* Pixel sprite sheets: the whole strip of frames slides left; steps() makes it jump one frame at a time. */
+@keyframes sprite-slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Pixel intro: hidden when the head script says skip. Failsafe hides it after 4s
+   in case the script never runs, so the page is never stuck behind it. */
+:root[data-intro="skip"] .pixel-intro { display: none; }
+.pixel-intro { animation: intro-failsafe 0s linear 4s forwards; }
+@keyframes intro-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+/* Film grain over the whole site. A tiny tiled noise texture, so it costs nothing to scroll.
+   Sits above the content but ignores the mouse; the pixel intro (z 80) covers it. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.06;
+}
+:root[data-theme="dark"] body::after { opacity: 0.14; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::after { opacity: 0.14; }
+}
+@media print {
+  body::after { display: none; }
+}
+
+/* Leadership photo strips: endless sideways drift. The list holds two copies, so -50% loops cleanly. */
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-left { animation: marquee-left 30s linear infinite; }
+  .marquee-right { animation: marquee-right 30s linear infinite; }
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   }
 }

@@ -1,24 +1,18 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllProjects, getProject } from "@/lib/projects";
-import Gallery from "@/components/Gallery";
+import Article from "@/components/Article";
 
 export function generateStaticParams() {
   return getAllProjects().map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata(
-  props: PageProps<"/projects/[slug]">
-): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
-    title: `${project.meta.title} | Shaina Talisay`,
-    description: project.meta.summary,
-  };
+  return { title: `${project.meta.title} | Shaina Talisay`, description: project.meta.summary };
 }
 
 // The page itself stays synchronous so Next can render its shell instantly.
@@ -26,7 +20,7 @@ export async function generateMetadata(
 export default function ProjectPage(props: PageProps<"/projects/[slug]">) {
   return (
     <article className="mx-auto w-full max-w-3xl px-4 pb-16 pt-32 sm:pt-36">
-      <Suspense fallback={<ProjectSkeleton />}>
+      <Suspense fallback={<Skeleton />}>
         <ProjectContent params={props.params} />
       </Suspense>
     </article>
@@ -42,20 +36,18 @@ async function ProjectContent({ params }: { params: Params }) {
   const { meta, content } = project;
 
   return (
-    <>
-      <h1 className="text-4xl font-bold">{meta.title}</h1>
-      <p className="mt-2 text-lg opacity-70">{meta.summary}</p>
-      {/* TODO (yours): show role, team, timeline, and stack tags here */}
-      <div className="prose prose-lg mt-10 max-w-none dark:prose-invert">
-        {/* blockJS: false lets case studies pass data to components like <Gallery images={[...]} />.
-            The library still blocks dangerous code (eval, require, process) by default. */}
-        <MDXRemote source={content} components={{ Gallery }} options={{ blockJS: false }} />
-      </div>
-    </>
+    <Article
+      back={{ href: "/#work", label: "Back to work" }}
+      meta={[meta.timeline, `${meta.readMinutes} min read`].filter(Boolean).join(" · ")}
+      title={meta.title}
+      eyebrow={[meta.role, meta.team].filter(Boolean).join(" · ")}
+      summary={meta.summary}
+      content={content}
+    />
   );
 }
 
-function ProjectSkeleton() {
+function Skeleton() {
   return (
     <div aria-hidden className="animate-pulse">
       <div className="h-10 w-1/2 rounded bg-current opacity-10" />

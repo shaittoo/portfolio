@@ -6,23 +6,24 @@ import { getAllProjects } from "@/lib/projects";
 import Section, { Chip } from "./Section";
 import Reveal from "./Reveal";
 
-export default function SelectedWork() {
-  // A card links to its case study only once content/projects/<slug>.mdx exists.
+export default function SelectedWork({ index }: { index: string }) {
+  // A card links to its project page only once content/projects/<slug>.mdx exists.
   const written = new Map(getAllProjects().map((p) => [p.slug, p]));
 
   return (
-    <Section id="work" nav="work" index="01" title="Selected work">
+    <Section id="work" fill nav="work" index={index} title="Selected work">
       <div className="grid gap-4 md:grid-cols-2">
         {caseStudies.map((study, i) => {
           const mdx = written.get(study.slug);
           const featured = i === 0;
           const cover = mdx?.cover ?? study.cover;
+          const contain = study.coverFit === "contain";
 
           const body = (
             <>
               {/* Card is rounded-3xl (24px) with p-2 (8px), so the frame is 24 − 8 = 16px. */}
               <div
-                className={`relative overflow-hidden rounded-2xl ${study.coverFit === "contain" ? "bg-white" : "bg-surface"} ${
+                className={`relative overflow-hidden rounded-2xl ${contain ? "bg-white" : "bg-surface"} ${
                   featured ? "aspect-video md:aspect-[21/9]" : "aspect-video"
                 }`}
               >
@@ -31,13 +32,12 @@ export default function SelectedWork() {
                     src={cover}
                     alt={`${study.title} cover`}
                     fill
-                    sizes="(min-width: 768px) 100vw, 100vw"
-                    className={study.coverFit === "contain" ? "object-contain p-6" : "object-cover"}
+                    sizes={featured ? "(min-width: 768px) 1000px, 100vw" : "(min-width: 768px) 500px, 100vw"}
+                    className={contain ? "object-contain p-6" : "object-cover object-top"}
                   />
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center gap-2 text-muted">
                     <ImageSquare size={32} aria-hidden />
-                    <span className="caption-5">[TODO] Cover image</span>
                   </div>
                 )}
               </div>
@@ -57,9 +57,7 @@ export default function SelectedWork() {
                       className="shrink-0 transition-transform duration-500 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   ) : (
-                    <span className="caption-4 shrink-0 rounded-full bg-surface px-2 py-1 text-muted">
-                      In progress
-                    </span>
+                    <span className="caption-4 shrink-0 rounded-full bg-surface px-2 py-1 text-muted">In progress</span>
                   )}
                 </div>
                 <p className="body-3 mt-4 max-w-[680px] text-muted">{study.description}</p>
@@ -80,7 +78,7 @@ export default function SelectedWork() {
                 {mdx ? (
                   <Link
                     href={`/projects/${study.slug}`}
-                    aria-label={`${study.title} case study`}
+                    aria-label={`${study.title} project details`}
                     className={`${card} focus-ring group transition-[transform,border-color] duration-500 ease-out-soft hover:-translate-y-1 hover:border-accent-text/50 active:translate-y-0 active:scale-[0.98]`}
                   >
                     {body}

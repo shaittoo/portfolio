@@ -1,17 +1,22 @@
-import { EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple, GithubLogo, LinkedinLogo, InstagramLogo } from "@phosphor-icons/react/dist/ssr";
 import { profile } from "@/data/portfolio";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import CopyEmail from "./CopyEmail";
+import BookCall from "./BookCall";
 
-const icons = { GitHub: GithubLogo, LinkedIn: LinkedinLogo } as const;
+const icons = { GitHub: GithubLogo, LinkedIn: LinkedinLogo, Instagram: InstagramLogo } as const;
 
-export default function Contact() {
+export default function Contact({ index }: { index: string }) {
   return (
-    <Section id="contact" nav="contact" index="09" title="Contact">
+    <Section id="contact" nav="contact" index={index} title="Let's work together">
       <Reveal className="rounded-3xl border border-line p-6 sm:p-12">
-        <p className="heading-5 sm:heading-4 max-w-[680px]">Email is the best way to reach me.</p>
-        <p className="body-3 mt-2 text-muted">{profile.email}</p>
+        <p className="heading-5 sm:heading-4 max-w-[680px]">Tell me what you&rsquo;re building or trying to fix.</p>
+        <p className="body-3 mt-3 max-w-[680px] text-muted">
+          A few lines about your team or business and what you need is enough. I&rsquo;ll reply with
+          how I&rsquo;d approach it.
+        </p>
+        <p className="body-5 mt-4 font-mono text-muted">{profile.email}</p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a
@@ -43,6 +48,7 @@ export default function Contact() {
           })}
         </ul>
       </Reveal>
+      <BookCall />
     </Section>
   );
 }

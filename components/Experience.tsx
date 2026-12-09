@@ -1,12 +1,12 @@
-import { education, experience } from "@/data/portfolio";
+import { experience } from "@/data/portfolio";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
 const row = "grid gap-2 sm:grid-cols-[200px_1fr] sm:gap-8";
 
-export default function Experience() {
+export default function Experience({ index }: { index: string }) {
   return (
-    <Section id="experience" nav="experience" index="04" title="Experience">
+    <Section id="experience" nav="experience" index={index} title="Experience">
       <ol className="flex flex-col gap-12">
         {experience.map((job) => (
           <li key={job.company}>
@@ -28,13 +28,6 @@ export default function Experience() {
         ))}
       </ol>
 
-      <Reveal className={`${row} mt-16`}>
-        <p className="caption-5 pt-1 font-mono text-muted">{education.timeline}</p>
-        <div>
-          <h3 className="title-1">{education.school}</h3>
-          <p className="body-5 mt-1 text-muted">{education.degree}</p>
-        </div>
-      </Reveal>
     </Section>
   );
 }

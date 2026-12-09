@@ -4,9 +4,9 @@ import { otherProjects } from "@/data/portfolio";
 import Section, { Chip } from "./Section";
 import Reveal from "./Reveal";
 
-export default function OtherProjects() {
+export default function OtherProjects({ index }: { index: string }) {
   return (
-    <Section id="projects" nav="work" index="02" title="Other projects">
+    <Section id="projects" nav="work" index={index} title="Other projects">
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {otherProjects.map((p, i) => {
           const inner = (

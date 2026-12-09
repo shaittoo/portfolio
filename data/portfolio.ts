@@ -13,10 +13,13 @@ export const profile = {
    */
   spotifyPlaylist: "https://open.spotify.com/playlist/4wQfcooFFiTsF3oQXliECJ",
   email: "talisayshaina8@gmail.com",
+  /** Your Calendly event link, e.g. "https://calendly.com/your-name/30min". The booking block stays hidden while this is empty. */
+  calendly: "https://calendly.com/talisayshaina8/30min",
   resume: "/resume.pdf",
   links: [
     { label: "GitHub", href: "https://github.com/shaittoo" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/shainatalisay" },
+    { label: "Instagram", href: "https://www.instagram.com/shaaiittoo/" },
   ],
 };
 
@@ -49,6 +52,8 @@ export type CaseStudy = {
   timeline: string;
   stack: string[];
   description: string;
+  /** Problem-style headline for the case study list, e.g. "Stopping small LLMs from inventing citations". */
+  headline: string;
   /** Card image when there is no case study page yet. Path under /public. */
   cover?: string;
   /** "contain" shows the whole image on white, for logos. Default crops to fill. */
@@ -58,6 +63,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "ecasvote",
+    headline: "Keeping paper ballots while making every vote auditable on a blockchain",
     title: "eCASVote",
     role: "Project Manager, Full Stack Developer",
     timeline: "Aug 2025 – Jun 2026",
@@ -68,6 +74,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "bettar",
+    headline: "Rebuilding a live business website from scratch, and fixing the pages Google couldn't index",
     title: "Bettar Appliance Master",
     role: "Software Developer",
     timeline: "Oct 2025 – Nov 2026",
@@ -78,6 +85,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "manu",
+    headline: "Stopping small local LLMs from inventing citations",
     title: "Manu",
     role: "Co-developer, retrieval and ML",
     timeline: "May 2026",
@@ -87,7 +95,19 @@ export const caseStudies: CaseStudy[] = [
       "A chatbot that answers questions from five product manuals and cites the page it used, built with a teammate for a Deep Learning course. I designed the retrieval pipeline (BGE-small embeddings in ChromaDB, then a cross-encoder reranker) and a classifier that routes each question to the right manual. RAGAS, an LLM judge, and human review all showed the same thing: retrieval was strong, answer faithfulness was the weak spot.",
   },
   {
+    slug: "trace",
+    headline: "Moving one tax exemption application through four government offices",
+    title: "Trace",
+    role: "Full Stack Developer",
+    timeline: "Sep 2025",
+    stack: ["Next.js", "TypeScript", "Firebase", "Firestore", "Tailwind CSS"],
+    cover: "/images/projects/trace/trace.png",
+    description:
+      "Built by a team of five in two days at the 2025 Iloilo Province Startup Hackathon: a portal where LEDIP, the Treasury, the Assessor, and the IPIPB board each review a real property tax exemption application, and investors track its stage. I built the four office dashboards, superadmin, role-based auth, and the public landing and tracking pages, and merged most of the team's pull requests. Live at trace-chi.vercel.app.",
+  },
+  {
     slug: "oms",
+    headline: "One place for student organizations to plan events and track members",
     title: "OMS",
     role: "Project Lead, Full Stack Developer",
     timeline: "Sep 2024 – May 2025",
@@ -98,6 +118,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "dost-survey",
+    headline: "Turning government compliance rules into one-click reports",
     title: "DOST client satisfaction survey",
     role: "Software Developer Intern",
     timeline: "Jun 2025 – Jul 2025",
@@ -132,16 +153,6 @@ export const otherProjects: SmallProject[] = [
     stack: ["Flutter", "Dart", "Hive", "Google Maps API"],
     images: ["/images/projects/wakeApp/maps.jpeg", "/images/projects/wakeApp/location.jpeg", "/images/projects/wakeApp/alarm.jpeg"],
     phone: true,
-  },
-  {
-    title: "Trace",
-    role: "Full Stack Developer",
-    timeline: "Sep 2025",
-    description:
-      "Built at the 2025 Iloilo Province Startup Hackathon: a system for tracking investor applications for provincial tax incentives, from submission through review, ocular visit, and board deliberation to approval. Investors and government offices share one dashboard, with an AI chatbot for status questions.",
-    stack: ["OpenAI API"],
-    links: [{ label: "Visit the site", href: "https://trace-chi.vercel.app/" }],
-    images: ["/images/projects/trace/trace.png"],
   },
   {
     title: "eHalalan",
@@ -260,7 +271,7 @@ export type Job = {
 export const experience: Job[] = [
   {
     company: "Bettar Appliance Master",
-    role: "Web Developer (Remote, US based)",
+    role: "Software Developer (Remote, US based)",
     timeline: "Oct 2025 – Nov 2026",
     points: [
       "Rebuilt bettarservices.com as the only developer, using Next.js, TypeScript, Tailwind CSS, and Firebase on Vercel.",
@@ -270,8 +281,16 @@ export const experience: Job[] = [
     ],
   },
   {
+    company: "Ganaby Delivery",
+    role: "IT Support Intern",
+    timeline: "Jun 2025 – Aug 2025",
+    points: [
+      "Audited existing customer-facing frontend web interfaces and authored a structured technical improvement report detailing UI/UX fixes and usability enhancements.",
+    ],
+  },
+  {
     company: "DOST Region VI",
-    role: "Software Developer Intern",
+    role: "Full Stack Developer Intern",
     timeline: "Jun 2025 – Jul 2025",
     points: [
       "Designed and built the backend and database (CodeIgniter 4, MySQL) for a client satisfaction survey system used by the region’s provincial offices.",
@@ -288,18 +307,26 @@ export const experience: Job[] = [
   },
 ];
 
-export const education = {
-  school: "University of the Philippines Visayas",
-  degree: "BS Computer Science",
-  timeline: "Graduated July 2026",
-};
+export type School = { school: string; degree: string; timeline: string };
+
+export const education: School[] = [
+  { school: "University of the Philippines Visayas", degree: "BS Computer Science", timeline: "Graduated July 2026" },
+  {
+    school: "Mindanao State University, General Santos",
+    degree: "Senior High School, STEM, With Honors",
+    timeline: "Graduated July 2022",
+  },
+];
+
+// What you're learning right now. Keep it honest and current: remove anything you've paused.
+export const learningNow: string[] = ["Korean", "Chinese", "Japanese", "Arabic", "Spanish"];
 
 export type Credential = {
   title: string;
   issuer: string;
   date: string;
-  /** Path under /public. */
-  image: string;
+  /** Path under /public. Leave out when there is no certificate; the card shows a badge instead. */
+  image?: string;
   /** Official verification page, if the issuer has one. */
   verify?: string;
   /** One line shown under the title. */
@@ -352,6 +379,13 @@ export const competitions: Credential[] = [
     image: "/images/certificates/UCF.jpeg",
     note: "Took part in the online cybersecurity competition.",
   },
+  {
+    title: "Iloilo Province Startup Hackathon 2025",
+    issuer: "Office of the Provincial LEDIP Officer, Iloilo",
+    date: "Sep 2025",
+    image: "/images/certificates/iloilostartuphackathon.jpeg",
+    note: "Built Trace with a team of five: a portal for real property tax exemption applications across four provincial offices. I built the office dashboards, superadmin, and role-based auth.",
+  },
 ];
 
 export type LeadershipRole = {
@@ -361,18 +395,20 @@ export type LeadershipRole = {
   /** Earlier role in the same org, shown as a promotion line. */
   previous?: { role: string; timeline: string };
   points: string[];
+  /** Event photos, shown as a strip under the points. Paths under /public. */
+  photos?: { src: string; alt: string }[];
 };
 
 export const leadership: LeadershipRole[] = [
   {
     org: "UP Sonata",
     role: "Vice President for External Affairs",
-    timeline: "Aug 2025 – Jul 2026",
+    timeline: "Oct 2025 – Nov 2026",
     previous: { role: "Membership Committee Head", timeline: "May 2024 – May 2025" },
     points: [
-      "Led sponsor and partner outreach for Patilaw: Whiplash, a benefit concert for a member of our community, securing 25 sponsors and partners.",
-      "Represented UP Sonata in inter-organization meetings and university events, and reported progress to the executive committee.",
-      "As Membership Committee Head, ran recruitment and auditions using a spreadsheet scoring system so every applicant was judged on the same criteria.",
+      "Handled sponsors, partners, and external events, and secured 25 sponsors and partners for Patilaw: Whiplash, a benefit concert.",
+      "Represented UP Sonata in inter-organization meetings.",
+      "As Membership Committee Head, ran recruitment and auditions with a spreadsheet scoring system, then formed the band groupings and arranged members by instrument.",
     ],
   },
   {
@@ -380,29 +416,64 @@ export const leadership: LeadershipRole[] = [
     role: "Marketing Head",
     timeline: "Jul 2024 – Jun 2026",
     points: [
-      "Led marketing for an open source student community that helps students build technical skills, project management experience, and portfolios.",
+      "Led marketing, graphic design, and social media for a student tech community.",
       "Led marketing for Build a Block 2024, the community's web development workshop and hackathon, which drew about 150 workshop participants and 10 student teams.",
       "Produced the event's promotional graphics, photos, and videos myself.",
     ],
+    photos: [
+      { src: "/images/leadershipvolunteer/buildablockworkshop/53.png", alt: "Build a Block 2024 participants and organizers on stage" },
+      { src: "/images/leadershipvolunteer/buildablockworkshop/1.png", alt: "A React talk at the Build a Block 2024 workshop" },
+      { src: "/images/leadershipvolunteer/buildablockworkshop/4.png", alt: "Participants at the Build a Block 2024 workshop" },
+      { src: "/images/leadershipvolunteer/buildablockworkshop/16.png", alt: "Students coding together at Build a Block 2024" },
+      { src: "/images/leadershipvolunteer/buildablockworkshop/19.png", alt: "A participant coding on a laptop at Build a Block 2024" },
+      { src: "/images/leadershipvolunteer/buildablockworkshop/31.png", alt: "The hackathon kickoff slide at Build a Block 2024" },
+    ],
   },
   {
-    org: "UPV Varsity Softball and UPV Elektrons",
+    org: "DevCon Iloilo",
+    role: "Marketing Volunteer, AI.MAGIN.3D",
+    timeline: "Aug 2025",
+    points: [
+      "Volunteered on the marketing team for AI.MAGIN.3D, a DevCon Iloilo event for developers, tech enthusiasts, and AI advocates.",
+      "Took photos during the event.",
+    ],
+    photos: [
+      { src: "/images/leadershipvolunteer/devcon/devcon3.jpeg", alt: "The full AI.MAGIN.3D crowd at DevCon Iloilo" },
+      { src: "/images/leadershipvolunteer/devcon/devcon2.jpeg", alt: "The DevCon Iloilo volunteer team on stage" },
+      { src: "/images/leadershipvolunteer/devcon/devcon1.jpeg", alt: "Volunteers working at the AI.MAGIN.3D event" },
+      { src: "/images/leadershipvolunteer/devcon/devcon4.jpeg", alt: "A 3D modeling demo on screen at AI.MAGIN.3D" },
+    ],
+  },
+  {
+    org: "UPV Softball and UPV Elektrons Softball",
     role: "Team Captain",
-    timeline: "[TODO] Years",
-    points: ["[TODO] One line on what you were responsible for as captain."],
+    timeline: "Oct 2024 – Feb 2026",
+    points: [
+      "Captained a 12-member university softball team, leading training and planning the drills.",
+      "Won the Pahampang championship in 2025 and 2026.",
+    ],
+  },
+  {
+    org: "UP Visayas Ugnayan ng Pahinungód",
+    role: "Volunteer",
+    timeline: "Oct 2024 – Present",
+    points: [
+      "Named a Meritorious Pahinungód Volunteer and Pahinungód College Awardee in July 2026.",
+      "Conferred the Pahinungód Pin and a Certificate of Commendation for volunteer service.",
+    ],
   },
   {
     org: "Komsai.org",
     role: "Auditor",
     timeline: "Jul 2024 – May 2025",
-    points: ["[TODO] One line on what you audited or managed."],
+    points: ["Handled logistics and invitations for Komsai Week and the Acquaintance event."],
   },
 ];
 
 export const otherRoles = [
-  "Events Committee Head, UPV Dose (2024–2025)",
-  "Assistant Business Manager, Balay Madyaas Council (2023–2024)",
+  "Events Committee Head, UPV Dose (2024–2025): organized the UPV Fair booth and the General Assembly",
   "Sports Committee, UPV Elektrons (2024–2025)",
+  "Assistant Business Manager, Balay Madyaas Council (2023–2024): ran the dorm's honesty store for about 100 residents and managed event funds",
 ];
 
 export type Skill = {
@@ -491,6 +562,10 @@ export const skills: { group: string; items: Skill[] }[] = [
     ],
   },
   {
+    group: "Video editing",
+    items: [{ name: "DaVinci Resolve", icon: "davinciresolve" }, { name: "CapCut" }],
+  },
+  {
     group: "AI coding tools",
     items: [
       { name: "Claude Code", icon: "claude" },
@@ -516,3 +591,79 @@ export const about = {
     "I'm a Computer Science graduate from the University of the Philippines Visayas, drawn to where engineering, data, and real-world use meet. What started as curiosity about how interfaces and systems connect turned into building full products: I rebuilt a live U.S. business website as its only developer and fixed its search indexing and analytics tracking, built the backend for a client satisfaction survey system at DOST Region VI, led a three-person team through a hybrid blockchain election system for my thesis, and co-built an AI assistant that answers questions from product manuals.",
   ],
 };
+
+// Rotating titles in the hero. The first one is what screen readers, search engines,
+// and anyone who glances for two seconds will see, so keep the main target role first.
+export const heroTitles = [
+  "Software Engineer",
+  "Full-Stack Developer",
+  "Web & SEO Developer",
+  "Project Manager",
+  "Social Media Creative",
+];
+
+// "What I can do for you": each offer is a problem the visitor has, what you do about it,
+// and one real result as proof. Every number here is in your context file; keep it that way.
+export type Offer = { title: string; pitch: string; includes: string[]; proof: string; proofSource: string };
+
+export const offers: Offer[] = [
+  {
+    title: "Build and ship full-stack products",
+    pitch:
+      "From the database to the interface: I plan the system, build every layer, and get it working end to end, not just in a demo.",
+    includes: ["Database and API design", "React and Next.js frontend", "Testing and deployment (Docker, Vercel)"],
+    proof:
+      "Led a three-person team building a paper-ballot and blockchain election system. All ten ballots in its mock-run election were scanned, confirmed, and recorded.",
+    proofSource: "eCASVote, BS CS thesis",
+  },
+  {
+    title: "Tools your team runs without me",
+    pitch:
+      "Admin dashboards and internal web apps, so your staff can update products, content, or records without touching code or waiting on a developer.",
+    includes: ["Admin dashboards behind a sign-in", "Bulk import and data management", "Handoff documentation for your team"],
+    proof: "Staff manage a 160+ product catalog, including bulk imports of specs, from an admin page I built.",
+    proofSource: "Bettar Appliance Master",
+  },
+  {
+    title: "A website that brings in customers",
+    pitch:
+      "A fast site with technical and on-page SEO built in, so the right people find you and every inquiry lands in your booking or sales tool.",
+    includes: ["New site or rebuild in Next.js", "Technical and on-page SEO", "Google Business Profile and Bing listings", "Forms connected to your booking tool"],
+    proof: "Google search brought about 1,800 visits and 95 form submissions from January to September 2026.",
+    proofSource: "Bettar Appliance Master",
+  },
+  {
+    title: "Marketing you can actually measure",
+    pitch:
+      "Tracking that counts real leads instead of page views, plus Google Ads and Local Services Ads with weekly reports in plain language.",
+    includes: ["GA4 and Google Ads conversion tracking", "Google Ads and Local Services Ads management", "Weekly and monthly reports"],
+    proof: "Local Services Ads brought 235 leads and 108 booked jobs, with $56,922 billed on $8,404 in ad spend.",
+    proofSource: "Bettar Appliance Master",
+  },
+];
+
+export const offersIntro =
+  "Hire me for one of these or a mix. Each one comes with a real result from work I've already done.";
+
+export type Step = { title: string; text: string };
+
+export const process: Step[] = [
+  {
+    title: "Start with your goal",
+    text: "Before any code, I ask what a win looks like for you: a feature your users need, more bookings, or fewer hours spent on admin.",
+  },
+  {
+    title: "Fix what costs you most first",
+    text: "Whatever blocks users, loses data, or loses leads comes before nice-to-haves.",
+  },
+  {
+    title: "Measure it",
+    text: "Testing and tracking go in from day one, so we judge the work by whether it works and what it brings in, not by how it looks.",
+  },
+  {
+    title: "Leave it easy to hand off",
+    text: "Clean code and written documentation, so your team or the next developer is never stuck.",
+  },
+];
+
+export const processNote = "Remote-ready: I spent a year working directly with a US business owner across time zones.";

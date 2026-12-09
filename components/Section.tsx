@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
+import SectionTitle from "./SectionTitle";
 
 export default function Section({
   id,
@@ -7,6 +8,8 @@ export default function Section({
   index,
   title,
   intro,
+  action,
+  fill = false,
   children,
 }: {
   id: string;
@@ -15,6 +18,10 @@ export default function Section({
   index: string;
   title: string;
   intro?: string;
+  /** Shown to the right of the title, e.g. a "See all" link. */
+  action?: ReactNode;
+  /** Title fills in letter by letter on scroll. Kept to the top sections so it stays special. */
+  fill?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -26,9 +33,16 @@ export default function Section({
     >
       <Reveal>
         <p className="caption-4 font-mono text-muted">{index}</p>
-        <h2 id={`${id}-title`} className="heading-4 sm:heading-3 mt-2">
-          {title}
-        </h2>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          {fill ? (
+            <SectionTitle id={`${id}-title`} title={title} className="heading-4 sm:heading-3" />
+          ) : (
+            <h2 id={`${id}-title`} className="heading-4 sm:heading-3">
+              {title}
+            </h2>
+          )}
+          {action}
+        </div>
         {intro && <p className="body-3 mt-4 max-w-[680px] text-muted">{intro}</p>}
       </Reveal>
       <div className="mt-10 sm:mt-12">{children}</div>

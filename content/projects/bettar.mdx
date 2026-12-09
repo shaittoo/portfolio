@@ -1,10 +1,11 @@
 ---
 title: "Bettar Appliance Master"
-summary: "A full rebuild, product catalog, and technical SEO and analytics overhaul for a U.S. appliance and home repair company."
+summary: "A full rebuild, product catalog, and SEO and analytics overhaul for a U.S. appliance and home repair company."
 role: "Software Developer"
 team: "Solo, working with the U.S.-based owner"
 timeline: "Oct 2025 – Nov 2026"
 stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Firebase", "Firestore", "Vercel", "GA4", "Google Ads", "Search Console", "EasyDNS"]
+published: "2026-12-08"
 order: 2
 featured: true
 cover: "/images/projects/bettar/cover.jpg"
@@ -25,18 +26,21 @@ The new site had to replace the old one without losing existing search rankings,
 
 ## What we built
 
-As the only developer, working remotely with the U.S.-based owner, I designed, built, and deployed bettarservices.com from the ground up. It served about 5,800 users between January and September 2026.
+As the only developer, working remotely with the U.S.-based owner, I designed, built, and deployed bettarservices.com from the ground up. It served about 5,800 active users between January and September 2026 (GA4).
 
-The work covered four areas:
+The work covered six areas:
 
 - **Web app and catalog.** A Next.js 15, React 19, TypeScript, and Tailwind CSS 4 site on Vercel. Product pages render on the server from Firestore, backed by an appliance catalog and a remodeling project gallery.
 - **Admin portal.** A Firebase Auth and Firestore dashboard where non-technical staff can add, update, and bulk-import appliance specs without touching code.
 - **Lead capture and reviews.** EmailJS contact forms, Jobber service and sales booking, a live Google reviews carousel through the Google Places API, and automated Google review requests through Jobber. After I set those up, the Google rating grew from 3.0 (32 reviews) to 4.5 (154 reviews).
-- **Technical SEO and analytics.** Automated sitemaps (next-sitemap), canonical URL rules, about 35 301 redirects from the old .aspx routes, structured data (Organization, LocalBusiness, FAQ, and Article JSON-LD), and rebuilt GA4 and Google Ads conversion tracking.
+- **Technical SEO.** Automated sitemaps (next-sitemap) submitted in Search Console, robots.txt rules, canonical URL rules, about 35 301 redirects from the old .aspx routes, structured data (Organization, LocalBusiness, FAQ, and Article JSON-LD), Open Graph previews for shared links, and Core Web Vitals work.
+- **On-page SEO.** Keyword research from Search Console query data, then titles and meta descriptions, heading structure and page copy, image alt text and compression, and internal links between service, product, and area pages.
+- **Analytics.** Rebuilt GA4 and Google Ads conversion tracking so key events counted only real form submissions.
 
-## How I ran it
+From January to September 2026, Google organic search brought about 1,800 sessions and 95 form submissions, more than paid search delivered (53) from about 2,600 sessions.
 
-{/* Solo project, so this can be short. Some prompts:
+{/* To publish this section, add the heading "## How I ran it" above your text and delete this comment.
+Solo project, so this can be short. Some prompts:
     - How you worked with the owner remotely across time zones (check-ins, how you got requirements, how you showed progress).
     - How you decided what to build first (leads and revenue first?).
     - One time you pushed back or changed the plan, and why.
@@ -52,7 +56,7 @@ I rewrote the dynamic product route to check every slug against Firestore on the
 
 This was a live business site with no QA team, so I treated tracking accuracy and handoff documentation as part of the job.
 
-- **Conversion tracking.** I audited the GA4 and Google Ads events end to end so conversions fired only on real form submissions. I also managed the company's Google Local Services Ads: from February to October 2026 they brought in 235 leads and 108 booked jobs (46%) on $8,404 in spend, with $56,922 billed.
+- **Conversion tracking.** I audited the GA4 and Google Ads events end to end so conversions fired only on real form submissions. I also managed the company's Google Ads Smart campaign, which from February to September 2026 reached 520K impressions and 10.3K clicks at a $0.65 average cost per click, with 188 calls on about $6,700 in spend. Separately, I managed its Google Local Services Ads: from February to October 2026 they brought in 235 leads and 108 booked jobs (46%) on $8,404 in spend, with $56,922 billed.
 - **Capacity analysis.** I analyzed 780+ field-service visits over three months and presented the findings on where technician capacity peaked.
 - **Infrastructure and handoff.** I managed DNS, SSL, and hosting moves across several business domains (EasyDNS and Vercel), and wrote a Website Technical Inventory covering the code, environment settings, third-party integrations, and renewal dates so the next developer could take over.
 
