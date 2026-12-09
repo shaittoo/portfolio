@@ -31,8 +31,9 @@ I built the office side of the portal:
 - **Four office dashboards.** LEDIP can review applications, add assessment notes, update the status, schedule an ocular visit, and generate and release the certificate. The Treasury reviews financial documents, the Assessor reviews documents and records the exemption, and the IPIPB board has a deliberation queue where it records its decision and sends a "certificate ready" notice.
 - **Schedules, analytics, and payments.** Calendars for LEDIP and the Treasury to mark interview and ocular visit dates, analytics pages for all four offices, and LEDIP screens for tax holiday monitoring and payment records.
 - **Superadmin and accounts.** A superadmin dashboard to add and remove office staff, which creates their Firebase Authentication account and links it to their Firestore record by UID.
-- **Auth and role routing.** After sign-in, the app looks up the user by UID and sends them to the dashboard for their role. Investors without a record get one created. The landing, tracking, eligibility, and progress pages stay public.
-- **Public pages.** I rebuilt the landing page, added a "Track your application" page, and moved the branding from LEDIP to TRACE.
+- **Auth and role routing.** After sign-in, the app looks up the user by UID and sends them to the dashboard for their role: superadmin, LEDIP, Treasury, Assessor, or IPIPB. Investors without a record get one created. The landing, tracking, eligibility, and progress pages stay public.
+- **Shared UI.** A sidebar, dialogs, confirmation modals, toasts, and status badges that all four dashboards reuse.
+- **Public pages.** I rebuilt the landing page, added a "Track your application" page wired to the same status stages, and moved the branding from LEDIP to TRACE.
 
 I also wrote the database structure doc for the `applications`, `schedules`, and `appointments` collections. Each application is one document with a single `status` field for its stage, from "Eligibility Check" through ocular visit and board deliberation to certificate release. Appointments and ocular bookings sit in their own collections and link back by `applicationId`.
 
@@ -46,7 +47,7 @@ Besides my own features, I merged most of the team's pull requests into main ove
 
 The application had to pass through four offices in order, and each one needed its own screen, its own actions, and its own idea of what "done" means. Building four separate systems wasn't possible in two days.
 
-What made it work was keeping one `status` field on the application as the single source of truth. Each dashboard reads that field to decide which applications belong in its queue, and moves the application forward when its step is done. Scheduling details live in their own collection, so the visit calendars didn't complicate the main record. That let four dashboards share one data model and still ship by the pitch.
+What made it work was keeping one `status` field on the application as the single source of truth. Each dashboard reads that field to decide which applications belong in its queue, and moves the application forward when its step is done. I set new applications to start at "Eligibility Check" and wired the eligibility page and the tracking page to the same list of stages, so the public tracker and the office dashboards never disagreed about where an application was. Scheduling details live in their own collection, so the visit calendars didn't complicate the main record. That let four dashboards share one data model and still ship by the pitch.
 
 ## What I'd fix next
 
