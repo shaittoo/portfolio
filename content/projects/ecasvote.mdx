@@ -44,7 +44,7 @@ I led a 3-person Scrum team as project manager while engineering across the full
 
 The system has four core components:
 
-- **Blockchain network.** A permissioned Hyperledger Fabric network with three organizations: the Student Electoral Board (SEB), the Department (a co-endorsing peer), and External Validators (the student political organizations PMB and SAMASA). I wrote the chaincode in TypeScript to enforce the election lifecycle, candidate management, and one-voter-one-vote rules. Private Data Collections keep voter identities and ballot contents confidential while the aggregated tallies stay verifiable across nodes.
+- **Blockchain network.** A permissioned Hyperledger Fabric 2.5 network using Raft consensus, with three organizations: the Student Electoral Board (SEB), the Department (a co-endorsing peer), and External Validators (the student political organizations PMB and SAMASA). I wrote the chaincode in TypeScript to enforce the election lifecycle, candidate management, and one-voter-one-vote rules. Private Data Collections keep voter identities and ballot contents confidential while the aggregated tallies stay verifiable across nodes.
 - **Gateway API.** A Node.js, Express, and Prisma (SQLite) service that handles all communication between the web app, the scanner worker, and the blockchain peers over gRPC with TLS, and keeps on-chain and off-chain records in sync.
 - **Web app.** A Next.js, React, and Tailwind CSS app with dashboards for each role: SEB Admins (election setup, roster import, token issuance, and scanning), Validators (read-only audit logs and integrity checks), and Student Voters (candidate previews, dual-screen ballot confirmation, and published results).
 - **Ballot scanner.** A Python microservice using FastAPI and OpenCV that detects fiducial markers, corrects perspective skew, decodes the ballot's QR token, and scores shaded bubbles against the contest rules.
@@ -81,6 +81,12 @@ An election system that can't prove its own integrity isn't worth much, so valid
 - **On-chain vs. off-chain reconciliation.** I built a live integrity check that compares the Prisma database records with the Hyperledger Fabric world state, and the chaincode itself rejects duplicate votes.
 - **Fault injection and edge cases.** We tested failures on purpose: shutting down peer nodes mid-election and tampering with local database records to confirm the system flagged the mismatch and could rebuild state from the ledger. For the OpenCV scanner, we tested 100 ballots (2,700 vote selections) covering light shading, overvotes, blank contests, and candidate-abstain conflicts, with 100% detection accuracy in controlled testing.
 - **Mock election and ISO/IEC 25010 evaluation.** We ran an end-to-end mock election with 21 participants (student voters, SEB officers, and party validators). It reached 100% functional completion and an overall ISO/IEC 25010 quality score of 4.43 out of 5, with 4.60 in Security and 4.97 in Reliability from student voters.
+
+## What I'd fix next
+
+- **Speed up scanning.** Going from scan to the voter's preview took about 26 seconds per ballot with a flatbed scanner under controlled lighting, and it was the weakest point in the mock election feedback. Faster image preprocessing or a sheet-fed document scanner would move lines along much faster at a busy precinct.
+- **Tighten admin security.** SEB Admin accounts should get multi-factor authentication, automatic session timeouts, and a log entry for every sensitive action, like roster imports and token generation.
+- **Cut printing work.** Each voter currently needs their own printed ballot with a unique QR token. Pre-printed batch templates would make election day easier for the electoral board.
 
 ## What I learned
 

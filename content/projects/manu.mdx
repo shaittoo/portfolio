@@ -55,6 +55,11 @@ We compared three versions (V1 baseline, V2 improved retrieval, and V3 with a di
 
 Even the best version reached 0.448 faithfulness, so the answers are grounded more often but not always. This is a course project, not a production tool.
 
+## What I'd fix next
+
+- **Read tables and diagrams properly.** Manuals keep error codes and specs in tables and wiring diagrams, and plain text chunking can split them in awkward places. Layout-aware PDF parsing would improve answers on those.
+- **Test it harder.** Add more manuals, and grow the 25-question test set with questions that are out of scope or compare two manuals, to see how the router and the generator handle them.
+
 ## What I learned
 
 - **Better retrieval beats a different small model.** Comparing V2 and V3 showed that re-ranking and narrowing the search did more for grounded answers than switching generators.

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { CaretLeft } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, CaretLeft } from "@phosphor-icons/react/dist/ssr";
 import { slugify, tableOfContents, textOf } from "@/lib/headings";
 import Gallery from "./Gallery";
+import ScrollShot from "./ScrollShot";
 import Comments from "./Comments";
 
 /** Headings get ids so the table of contents can link to them. */
@@ -17,7 +18,24 @@ function heading(Tag: "h2" | "h3") {
   }
   return Heading;
 }
-const mdxComponents = { Gallery, h2: heading("h2"), h3: heading("h3") };
+/** A "Visit the site" link for a live project, used inside MDX: <VisitSite href="https://..." /> */
+function VisitSite({ href, label = "Visit the site" }: { href: string; label?: string }) {
+  return (
+    <p className="not-prose">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="focus-ring body-5 inline-flex items-center gap-1 rounded py-2 font-medium text-accent-text underline decoration-accent-text/30 decoration-2 underline-offset-4 transition-colors duration-300 ease-out-soft hover:decoration-accent-text"
+      >
+        {label}
+        <ArrowUpRight size={14} weight="bold" aria-hidden />
+      </a>
+    </p>
+  );
+}
+
+const mdxComponents = { Gallery, ScrollShot, VisitSite, h2: heading("h2"), h3: heading("h3") };
 
 /** Shared layout for project pages and case studies. */
 export default function Article({

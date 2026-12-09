@@ -79,7 +79,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Software Developer",
     timeline: "Oct 2025 – Nov 2026",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Vercel"],
-    cover: "/images/projects/bettar/cover.jpg",
+    cover: "/images/projects/bettar/cover-home.jpg",
     description:
       "Rebuilt bettarservices.com for a US appliance repair company as the only developer: a Next.js site with a Firestore product catalog and admin page, Jobber request forms, and about 35 redirects from the old site. I also fixed indexing bugs flagged in Search Console and rebuilt conversion tracking so only real form submissions counted as leads.",
   },
@@ -114,18 +114,18 @@ export const caseStudies: CaseStudy[] = [
     stack: ["React", "TypeScript", "Node.js", "Firebase", "AWS S3"],
     cover: "/images/projects/oms/indexpage.jpeg",
     description:
-      "A platform for UP Visayas student organizations to plan events, assign tasks, track member participation, and get events approved by administrators. I led a team of four and built across the frontend and backend. Live at omsapp.vercel.app.",
+      "A platform for UP Visayas student organizations to plan events, assign tasks, track member participation, post announcements, share files on AWS S3, and get events approved by administrators. I led the project across two semesters, with a team of five and then a team of four, and built across the frontend and backend. Live at omsapp.vercel.app.",
   },
   {
     slug: "dost-survey",
     headline: "Turning government compliance rules into one-click reports",
     title: "DOST client satisfaction survey",
-    role: "Software Developer Intern",
+    role: "Full Stack Developer Intern",
     timeline: "Jun 2025 – Jul 2025",
     stack: ["CodeIgniter 4", "PHP", "MySQL"],
     cover: "/images/projects/dost/cover.jpg",
     description:
-      "A client satisfaction survey system for DOST Region VI provincial offices, with feedback forms, service management screens, and reports using ARTA-compliant scoring with PDF and Excel export. I built the backend and database in CodeIgniter 4 and MySQL with a teammate.",
+      "A client satisfaction survey system for DOST Region VI provincial offices, with feedback forms, service management screens, and reports using ARTA-compliant scoring with PDF and Excel export. On a team of five, I built the backend and database with my teammates in CodeIgniter 4 and MySQL, and owned the feedback forms and the reporting and analytics modules.",
   },
 ];
 

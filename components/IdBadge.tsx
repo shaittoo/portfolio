@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
-import { Great_Vibes } from "next/font/google";
+import { Mrs_Saint_Delafield } from "next/font/google";
 import { profile } from "@/data/portfolio";
 
-const signature = Great_Vibes({ weight: "400", subsets: ["latin"], display: "swap" });
+const signature = Mrs_Saint_Delafield({ weight: "400", subsets: ["latin"], display: "swap" });
 
 // Only numbers you can back up: see the context file. "Billed", not "collected".
 const backStats = [
@@ -17,16 +17,6 @@ const backStats = [
 const MAX_ANGLE = 55; // degrees either way
 const STIFFNESS = 0.012; // pull back toward hanging straight
 const DAMPING = 0.05; // how quickly the swing dies down
-
-/** Same bars every render, built from the name so it looks like a real barcode. */
-function bars(seed: string) {
-  const out: number[] = [];
-  for (let i = 0; i < 64; i++) {
-    const c = seed.charCodeAt(i % seed.length) + i * 7;
-    out.push((c % 3) + 1);
-  }
-  return out;
-}
 
 /**
  * A hanging ID badge. Drag and throw it to make it swing, tap or press Enter to flip it.
@@ -186,10 +176,33 @@ export default function IdBadge() {
               flipped ? "[transform:rotateY(180deg)]" : ""
             }`}
           >
-            {/* Front */}
-            <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[22px] bg-[#f6f5f1] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] [backface-visibility:hidden]">
-              <div className="absolute left-1/2 top-3 z-10 h-2.5 w-16 -translate-x-1/2 rounded-full bg-[#f6f5f1]/90" aria-hidden />
-              <div className="relative flex-1">
+            {/* Front: laid out like a tech company badge. Logo and tap-to-enter mark on top,
+                inset photo, first name big, role, and a team color band along the bottom. */}
+            <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[22px] border border-neutral-900/10 bg-white text-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] [backface-visibility:hidden]">
+              <div className="mx-auto mt-3 h-2.5 w-16 shrink-0 rounded-full bg-neutral-900/10" aria-hidden />
+
+              <div className="flex items-center justify-between px-5 pt-3">
+                <span className="flex items-center gap-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logo.svg" alt="" width={20} height={20} draggable={false} className="size-5" />
+                  <span className="text-xs font-semibold tracking-tight">Talisay</span>
+                </span>
+                {/* Contactless mark, like the tap-to-enter symbol on office badges */}
+                <svg viewBox="0 0 24 24" className="size-5 text-neutral-400" aria-hidden>
+                  {[5, 9, 13].map((r) => (
+                    <path
+                      key={r}
+                      d={`M${6 + r * 0.35} ${12 - r * 0.62} a ${r} ${r} 0 0 1 0 ${r * 1.24}`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                  ))}
+                </svg>
+              </div>
+
+              <div className="relative mx-5 mt-3 flex-1 overflow-hidden rounded-2xl bg-neutral-100">
                 <Image
                   src="/shainaphoto.jpeg"
                   alt="Shaina Talisay"
@@ -200,47 +213,79 @@ export default function IdBadge() {
                   className="pointer-events-none object-cover object-[50%_20%]"
                 />
               </div>
-              <div className="px-5 pb-5 pt-4 text-neutral-900">
-                <p className="caption-3 font-mono uppercase tracking-[0.2em] text-[#14532d]">All-access pass</p>
-                <p className="heading-5 mt-1 tracking-tight">{profile.name}</p>
-                <p className="caption-1 text-neutral-500">Software engineer · Project lead</p>
-                <div className="mt-3 flex h-8 items-stretch gap-[2px]" aria-hidden>
-                  {bars(profile.name).map((w, i) => (
-                    <span key={i} className="bg-neutral-900" style={{ width: w }} />
-                  ))}
-                </div>
+
+              <div className="px-5 pb-4 pt-3">
+                <p className="text-[34px] font-bold leading-none tracking-tight sm:text-[38px]">Shaina</p>
+                <p className="mt-1 text-sm text-neutral-500">Talisay</p>
+                <p className="mt-2 text-sm font-medium text-[#14532d]">Software Engineer</p>
+              </div>
+
+              <div className="flex items-center justify-between bg-[#14532d] px-5 py-2.5 text-white">
+                <span className="text-xs font-semibold">Engineering</span>
+                <span className="text-xs text-white/80">Remote · PH</span>
               </div>
             </div>
 
-            {/* Back: a backstage pass */}
+            {/* Back: a signed note card. Sage paper, pixel me waving, stats as a receipt. */}
             <div
-              className="absolute inset-0 flex flex-col overflow-hidden rounded-[22px] bg-[#14532d] p-6 text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-7"
-              style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 11px)" }}
+              className="absolute inset-0 flex flex-col overflow-hidden rounded-[22px] border border-[#14532d]/20 bg-[#cfe3d5] p-6 text-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-7"
             >
-              <div className="mx-auto h-2.5 w-16 shrink-0 rounded-full bg-white/25" aria-hidden />
-              <p className="mt-4 whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75 sm:text-xs">Admit one · Backstage</p>
+              <div className="mx-auto h-2.5 w-16 shrink-0 rounded-full bg-neutral-900/10" aria-hidden />
 
-              <p className="mt-3 text-[30px] font-black leading-[0.95] tracking-tighter sm:text-[38px]">
-                clean builds, <span className="text-[#9fd8b5]">real results.</span>
-              </p>
+              <div className="mt-3 flex items-center gap-3">
+                {/* Pixel me, waving: a 4-frame strip slid one frame at a time. */}
+                <div className="size-12 shrink-0 overflow-hidden rounded-xl bg-white/60" aria-hidden>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/sprites/hobby-idle.png"
+                    alt=""
+                    width={192}
+                    height={48}
+                    draggable={false}
+                    className="pointer-events-none block h-12 w-48 max-w-none [image-rendering:pixelated] motion-safe:animate-[sprite-slide_0.8s_steps(4)_infinite]"
+                  />
+                </div>
+                <p className="text-sm leading-snug text-neutral-700">
+                  Thanks for flipping me over.
+                  <br />
+                  <span className="font-semibold text-neutral-900">Here&rsquo;s the short version.</span>
+                </p>
+              </div>
 
-              <dl className="mt-4 divide-y divide-white/20 border-y border-white/20">
+              <dl className="mt-5 flex flex-col gap-3">
                 {backStats.map((s) => (
-                  <div key={s.label} className="grid grid-cols-[80px_1fr] items-baseline gap-2 py-2 sm:grid-cols-[100px_1fr]">
-                    <dt className="text-xl font-black tracking-tight sm:text-2xl">{s.value}</dt>
-                    <dd className="text-xs leading-snug text-white/85 sm:text-sm">{s.label}</dd>
+                  <div key={s.label} className="flex items-baseline gap-2">
+                    <dt className="text-xs leading-snug text-neutral-700 sm:text-sm">{s.label}</dt>
+                    <span aria-hidden className="mb-1 min-w-3 flex-1 border-b-2 border-dotted border-[#14532d]/30" />
+                    <dd className="whitespace-nowrap text-xl font-bold tabular-nums tracking-tight text-[#14532d] sm:text-2xl">{s.value}</dd>
                   </div>
                 ))}
               </dl>
 
-              <div className="mt-auto flex items-end justify-between gap-3 pt-3">
-                <p className="text-[11px] leading-snug text-white/80 sm:text-xs">
+              <div className="mt-auto pt-3">
+                <div className="relative w-fit">
+                  <p className={`${signature.className} text-[52px] leading-none text-neutral-900 sm:text-[60px]`} aria-hidden>
+                    Shaina
+                  </p>
+                  {/* Underline swash that draws itself when the card turns over. */}
+                  <svg viewBox="0 0 160 18" className="-mt-2 ml-2 h-4 w-40 text-[#14532d]" aria-hidden>
+                    <path
+                      d="M2 12 C 40 4, 90 2, 158 8 M120 13 C 132 11, 146 11, 156 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      pathLength={1}
+                      strokeDasharray={1}
+                      strokeDashoffset={flipped ? 0 : 1}
+                      className="transition-[stroke-dashoffset] delay-500 duration-1000 ease-out motion-reduce:transition-none"
+                    />
+                  </svg>
+                </div>
+                <p className="mt-2 text-[11px] leading-snug text-neutral-700 sm:text-xs">
                   {profile.location}
                   <br />
                   {profile.availability}
-                </p>
-                <p className={`${signature.className} shrink-0 text-4xl leading-none text-white/90`} aria-hidden>
-                  Shaina
                 </p>
               </div>
             </div>

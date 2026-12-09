@@ -1,12 +1,12 @@
 ---
 title: "DOST client satisfaction survey"
 summary: "An ARTA-compliant client satisfaction survey and reporting system for the Department of Science and Technology, Region VI."
-role: "Software Developer Intern"
-team: "Backend with a teammate"
+role: "Full Stack Developer Intern"
+team: "5 people"
 timeline: "Jun 2025 – Jul 2025"
 stack: ["CodeIgniter 4", "PHP", "MySQL", "Postman"]
 published: "2026-12-08"
-order: 5
+order: 6
 featured: true
 cover: "/images/projects/dost/cover.jpg"
 links:
@@ -32,17 +32,17 @@ The regional office needed one system to collect feedback, track service targets
 
 ## What we built
 
-During my internship at DOST Region VI, I built the backend, database, and reporting logic for the client satisfaction platform with a teammate, using CodeIgniter 4 (PHP) and MySQL.
+During my internship at DOST Region VI, I worked on a team of five. I built the backend and database with my teammates, and I owned the feedback forms and the reporting and analytics modules, using CodeIgniter 4 (PHP) and MySQL.
 
 The system has three modules:
 
 - **Feedback forms.** Multi-step, responsive survey forms that capture Citizen's Charter awareness, visibility, and helpfulness, plus Likert ratings across all eight ARTA Service Quality Dimensions (Responsiveness, Reliability, Access and Facilities, Communication, Costs, Integrity, Assurance, and Outcome).
 - **Service and target management.** Create, edit, and delete screens for regional and provincial services, with filters by office, section, and transaction type, and target tracking so admins can see how close each office is to its response quota.
-- **ARTA reporting.** A calculation and export layer that turns survey responses into ARTA compliance percentages, demographic breakdowns, and dimension scores, exported as PDF, Excel, and print-ready reports.
+- **ARTA reporting and analytics.** A calculation, analytics, and export layer that turns survey responses into ARTA compliance percentages, demographic breakdowns, and dimension scores, exported as PDF, Excel, and print-ready reports.
 
 {/* To publish this section, add the heading "## How I ran it" above your text and delete this comment.
 Internship, so keep it short. Prompts:
-    - How you and your teammate split the backend.
+    - How the five of you split the work, and which parts were yours.
     - How you worked with the DOST staff who would use it (requirements, demos, feedback).
     This section stays hidden until you write it. */}
 
@@ -58,6 +58,11 @@ The reports feed into government compliance submissions, so the numbers had to b
 
 - **API testing in Postman.** I used Postman to test the endpoints, covering input validation, edge-case submissions, filters, and status codes before handing features off.
 - **Checking the math.** We compared the system's calculations against manual reference spreadsheets for several office and service combinations to confirm the PDF and Excel exports matched the official ARTA templates.
+
+## What I'd fix next
+
+- **Keep responses when the internet drops.** Provincial outreach events often have unstable connections. Saving submissions in the browser and sending them once the connection returns would stop responses from getting lost.
+- **Warn offices that fall behind.** Notify each provincial office's focal person automatically when their response count is behind its quarterly target.
 
 ## What I learned
 

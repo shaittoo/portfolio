@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { EnvelopeSimple, GameController } from "@phosphor-icons/react";
+import { GameController } from "@phosphor-icons/react";
 import SideQuestGame from "./SideQuestGame";
 import { profile } from "@/data/portfolio";
 import Reveal from "./Reveal";
@@ -119,21 +119,18 @@ export default function OffTheClock() {
         </div>
       </Reveal>
 
-      <Reveal className="mt-3 flex flex-col items-start justify-between gap-3 rounded-2xl bg-accent/10 px-5 py-4 sm:flex-row sm:items-center">
-        <div>
-          <p className="title-3 text-accent-text">Always down for a side quest</p>
-          <p className="body-6 mt-1 text-muted">
-            A spontaneous hike, a pickup game, or a trip to a province I haven&rsquo;t been to yet. Invite me anytime.
-          </p>
-        </div>
+      {/* A quiet line under the hobbies box, not a card. */}
+      <p className="body-6 mt-4 text-muted">
+        Always down for a side quest: a spontaneous hike, a pickup game, or a trip to a province I haven&rsquo;t been to
+        yet.{" "}
         <a
           href={`mailto:${profile.email}?subject=${encodeURIComponent("Side quest invite")}`}
-          className="focus-ring button-sm inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
+          className="focus-ring rounded text-accent-text underline decoration-accent-text/30 underline-offset-4 transition-colors duration-300 ease-out-soft hover:decoration-accent-text"
         >
-          <EnvelopeSimple size={14} weight="bold" aria-hidden />
-          Invite me
+          Invite me anytime
         </a>
-      </Reveal>
+        .
+      </p>
     </div>
   );
 }

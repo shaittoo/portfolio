@@ -1,0 +1,60 @@
+---
+title: "OMS"
+summary: "An organization management platform for UP Visayas student organizations: events, tasks, members, announcements, and shared files in one place."
+role: "Project Lead, Full Stack Developer"
+team: "5 people, then 4"
+timeline: "Sep 2024 – May 2025"
+stack: ["React", "TypeScript", "Tailwind CSS", "Firebase", "AWS S3", "Vercel"]
+published: "2026-12-10"
+order: 5
+featured: true
+cover: "/images/projects/oms/indexpage.jpeg"
+links:
+  repo: ""
+  live: "https://omsapp.vercel.app/"
+---
+
+<Gallery
+  images={[
+    { src: "/images/projects/oms/indexpage.jpeg", alt: "OMS landing page with sign up and log in" },
+    { src: "/images/projects/oms/signin.jpeg", alt: "Sign-in page with email and password, or Google sign-in" },
+    { src: "/images/projects/oms/organizationdashboard.jpeg", alt: "Organization dashboard: add tasks and events, pending tasks with due dates and priority, and a calendar" },
+    { src: "/images/projects/oms/memberdashboard.jpeg", alt: "Member dashboard: event calendar, assigned tasks, and trending events" },
+    { src: "/images/projects/oms/eventspage.jpeg", alt: "Organization events with search, filters, likes, and an Interested button" },
+  ]}
+/>
+
+<VisitSite href="https://omsapp.vercel.app/" />
+
+## The problem
+
+Student organizations at UP Visayas ran their work across scattered group chats and personal drives. Member lists, events, announcements, and shared files lived in different places, so files got lost and every new executive board started its year half in the dark.
+
+We wanted one workspace where officers run the organization and members can see what's happening and what's assigned to them.
+
+## What we built
+
+I was the project lead and a full stack developer on OMS across two semesters: a team of five in the first semester, then a team of four in the second. We built it with React, Tailwind CSS, Firebase, and AWS S3, and deployed it on Vercel.
+
+- **Organization dashboard.** Officers add events and tasks, see pending tasks with due dates, assignees, and priority, and check the calendar and member count at a glance.
+- **Member dashboard.** Each member sees a calendar of upcoming events, the tasks assigned to them, and what's trending in their organizations.
+- **Events.** An events page with search and filters, where members can like an event or mark themselves interested, so officers can see participation before the day.
+- **Members and roles.** Officers manage the member roster and roles, which control access to the organization's internal pages.
+- **Announcements and shared files.** Officers post announcements, and members upload and share documents and event files, stored on AWS S3 alongside Firebase.
+- **Admin approvals.** Administrators review and approve organization events.
+
+{/* To publish this section, add the heading "## How I ran it" above your text and delete this comment.
+You led two different teams, so this is worth writing. Prompts:
+    - How you split the work in each semester, and what you built yourself.
+    - How you handed the project from the first team to the second.
+    - One decision you made as lead (a feature you cut, a deadline you protected).
+    This section stays hidden until you write it. */}
+
+## The hardest problem: keeping permissions aligned
+
+Every organization had its own officers and members, and three systems had to agree on who could do what: Firebase Authentication for who you are, Firestore for what you can read and change, and AWS S3 for which files you can open. Keeping those rules in line as features were added, while coordinating the work across a student team, was the hardest part of the build.
+
+## What I'd fix next
+
+- **Check file access on the server.** S3 upload and download links should come from a dedicated backend that confirms the user belongs to the organization before giving access.
+- **Make year-end handovers easy.** Let outgoing officers archive past events and transfer admin ownership cleanly when a new board takes over.

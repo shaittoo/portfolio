@@ -26,6 +26,8 @@ export function readMinutes(text: string) {
   const words = text
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, " ") // hidden MDX comments
     .replace(/<Gallery[\s\S]*?\/>/g, " ")
+    .replace(/<VisitSite[\s\S]*?\/>/g, " ")
+    .replace(/<ScrollShot[\s\S]*?\/>/g, " ")
     .split(/\s+/)
     .filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
