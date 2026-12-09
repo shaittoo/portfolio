@@ -8,6 +8,7 @@ import { Chip } from "@/components/Section";
 export const metadata: Metadata = {
   title: "Creative and social media | Shaina Talisay",
   description: "Campaigns, graphics, photos, and videos by Shaina Talisay.",
+  alternates: { canonical: "/creative" },
 };
 
 const row = "grid gap-2 sm:grid-cols-[200px_1fr] sm:gap-8";

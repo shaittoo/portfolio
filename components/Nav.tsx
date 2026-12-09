@@ -11,6 +11,7 @@ import Sidebar from "./Sidebar";
 // Hash links are prefixed with "/" so they also work from /creative and case study pages.
 const items = [
   { id: "services", label: "What I can do", href: "/#services" },
+  { id: "work-with-me", label: "Work with me", href: "/work-with-me" },
   { id: "work", label: "Work", href: "/#work" },
   { id: "experience", label: "Experience", href: "/#experience" },
   { id: "skills", label: "Skills", href: "/#skills" },

@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Gear | Shaina Talisay",
   description: gearIntro,
+  alternates: { canonical: "/gear" },
 };
 
 export default function GearPage() {

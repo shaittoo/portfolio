@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import Nav from "@/components/Nav";
 import { getAllPosts } from "@/lib/posts";
 import MusicDrawer from "@/components/MusicDrawer";
@@ -20,15 +21,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Makes every relative URL in metadata (canonical links, preview images) absolute.
+  metadataBase: new URL(SITE_URL),
   title: "Shaina Talisay | Software Engineer",
-  description:
-    "Software engineer in the Philippines. I build full stack web apps with Next.js, TypeScript, and Node.js.",
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Shaina Talisay | Software Engineer",
-    description:
-      "Software engineer in the Philippines. I build full stack web apps with Next.js, TypeScript, and Node.js.",
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: "Shaina Talisay",
+    locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shaina Talisay | Software Engineer",
+    description: SITE_DESCRIPTION,
+  },
+  // Google Search Console: paste the code from the "HTML tag" verification method here.
+  // verification: { google: "PASTE_YOUR_CODE" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

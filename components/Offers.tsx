@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
-import { offers, offersIntro, profile } from "@/data/portfolio";
+import { offers, offersIntro } from "@/data/portfolio";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import OfferScene, { type SceneKind } from "./OfferScene";
@@ -7,7 +8,7 @@ import OfferScene, { type SceneKind } from "./OfferScene";
 // One small animated picture per service, in the same order as `offers`.
 const scenes: SceneKind[] = ["stack", "tools", "site", "ads"];
 
-/** Services: what you offer, what is included, one real result, and a direct way to ask about it. */
+/** Services: what you offer, what is included, and one real result. */
 export default function Offers({ index }: { index: string }) {
   return (
     <Section id="services" fill nav="services" index={index} title="What I can do" intro={offersIntro}>
@@ -34,19 +35,19 @@ export default function Offers({ index }: { index: string }) {
                     </span>
                     <span className="body-5 mt-2 block">{offer.proof}</span>
                   </p>
-                  <a
-                    href={`mailto:${profile.email}?subject=${encodeURIComponent(`Inquiry: ${offer.title}`)}`}
-                    className="focus-ring button-sm group mt-4 inline-flex items-center gap-1.5 rounded-full text-accent-text"
-                  >
-                    Ask about this
-                    <ArrowRight size={14} aria-hidden className="transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5" />
-                  </a>
                 </div>
               </Reveal>
             </li>
           );
         })}
       </ul>
+      <Link
+        href="/work-with-me"
+        className="focus-ring button-md group mt-8 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 transition-colors duration-300 ease-out-soft hover:bg-surface"
+      >
+        See packages and prices
+        <ArrowRight size={16} aria-hidden className="transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5" />
+      </Link>
     </Section>
   );
 }

@@ -12,7 +12,21 @@ export async function generateMetadata(props: PageProps<"/projects/[slug]">): Pr
   const { slug } = await props.params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: `${project.meta.title} | Shaina Talisay`, description: project.meta.summary };
+  const { title, summary, cover } = project.meta;
+  return {
+    title: `${title} | Shaina Talisay`,
+    description: summary,
+    alternates: { canonical: `/projects/${slug}` },
+    openGraph: {
+      title: `${title} | Shaina Talisay`,
+      description: summary,
+      url: `/projects/${slug}`,
+      type: "article",
+      // The project's own cover makes a better preview than the generic site card.
+      ...(cover ? { images: [{ url: cover, alt: `${title} cover` }] } : {}),
+    },
+    twitter: { card: "summary_large_image", title: `${title} | Shaina Talisay`, description: summary },
+  };
 }
 
 // The page itself stays synchronous so Next can render its shell instantly.

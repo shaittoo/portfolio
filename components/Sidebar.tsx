@@ -10,6 +10,7 @@ import {
   EnvelopeSimple,
   FileText,
   FolderSimple,
+  Handshake,
   Laptop,
   Notebook,
   PaintBrush,
@@ -47,6 +48,7 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
 
   const primary: Item[] = [
     { id: "services", label: "What I can do", href: "/#services", icon: Sparkle },
+    { id: "work-with-me", label: "Work with me", href: "/work-with-me", icon: Handshake },
     { id: "work", label: "Work", href: "/#work", icon: FolderSimple },
     { id: "experience", label: "Experience", href: "/#experience", icon: Briefcase },
     { id: "skills", label: "Skills", href: "/#skills", icon: Code },
@@ -70,6 +72,8 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
           ? "creative"
           : pathname.startsWith("/gear")
             ? "gear"
+          : pathname.startsWith("/work-with-me")
+            ? "work-with-me"
           : pathname.startsWith("/projects")
             ? "work"
             : null;

@@ -15,6 +15,7 @@ import Contact from "@/components/Contact";
 import { profile } from "@/data/portfolio";
 import VisitorStats from "@/components/VisitorStats";
 import PixelIntro from "@/components/PixelIntro";
+import PersonSchema from "@/components/PersonSchema";
 
 export default function Home() {
   // Pitch first (what you can do for them, proof, how you work), then the full detail
@@ -36,6 +37,7 @@ export default function Home() {
 
   return (
     <>
+      <PersonSchema />
       <PixelIntro />
       <main id="main" className="flex flex-1 flex-col">
         <Hero />

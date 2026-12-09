@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Case studies | Shaina Talisay",
   description: "Breakdowns of the problems Shaina Talisay worked on, the systems she built, and the engineering decisions behind them.",
+  alternates: { canonical: "/case-studies" },
 };
 
 export default function CaseStudiesPage() {
