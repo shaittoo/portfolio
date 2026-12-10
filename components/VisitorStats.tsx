@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { User } from "@phosphor-icons/react";
 
 type Stats = { viewing: number | null; views: number | null; city: string | null };
 
@@ -57,38 +56,26 @@ export default function VisitorStats() {
   }, []);
 
   if (!stats) return null;
-  const { viewing, views, city } = stats;
+  const { viewing, views } = stats;
   const showViews = views !== null && views >= SHOW_VIEWS_FROM;
-  if (viewing === null && !showViews && !city) return null;
+  if (viewing === null && !showViews) return null;
 
+  // One quiet line for the footer: "1 person viewing now | 1,804 visits".
   return (
-    <div className="w-full border-t border-line pt-6 font-mono text-sm text-muted">
+    <p className="caption-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
       {viewing !== null && (
-        <p className="flex items-center gap-3">
-          <span className="relative inline-flex size-9 items-center justify-center rounded-full bg-surface text-accent-text">
-            <User size={18} weight="bold" aria-hidden />
-            <span className="absolute right-0 top-0 size-2.5 rounded-full border-2 border-background bg-accent-text motion-safe:animate-pulse" />
-          </span>
-          <span>
-            <strong className="font-semibold text-foreground">{viewing}</strong> {viewing === 1 ? "person" : "people"} viewing now
-          </span>
-        </p>
+        <span className="inline-flex items-center gap-1.5">
+          <span aria-hidden className="size-1.5 rounded-full bg-accent-text motion-safe:animate-pulse" />
+          <strong className="font-semibold text-foreground">{viewing}</strong>{" "}
+          {viewing === 1 ? "person" : "people"} viewing now
+        </span>
       )}
-      {(showViews || city) && (
-        <p className="mt-3">
-          {showViews && (
-            <>
-              <strong className="font-semibold text-foreground">{views!.toLocaleString("en-US")}</strong> views
-            </>
-          )}
-          {showViews && city && <span aria-hidden> · </span>}
-          {city && (
-            <>
-              you&rsquo;re in <span className="text-accent-text">{city}</span>
-            </>
-          )}
-        </p>
+      {viewing !== null && showViews && <span aria-hidden className="h-3.5 w-px bg-line" />}
+      {showViews && (
+        <span>
+          <strong className="font-semibold text-foreground">{views!.toLocaleString("en-US")}</strong> visits
+        </span>
       )}
-    </div>
+    </p>
   );
 }

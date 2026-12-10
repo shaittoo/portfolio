@@ -12,7 +12,7 @@ import Sidebar from "./Sidebar";
 const items = [
   { id: "services", label: "What I can do", href: "/#services" },
   { id: "work-with-me", label: "Work with me", href: "/work-with-me" },
-  { id: "work", label: "Work", href: "/#work" },
+  { id: "work", label: "Projects", href: "/#work" },
   { id: "experience", label: "Experience", href: "/#experience" },
   { id: "skills", label: "Skills", href: "/#skills" },
   { id: "about", label: "About", href: "/#about" },

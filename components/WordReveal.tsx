@@ -1,22 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+
+const MAX_BLUR = 8; // px of blur on a word that hasn't been reached yet
+const MIN_OPACITY = 0.15;
 
 /**
- * Large statement whose words move from a muted tone to full color one at a
- * time as they cross a trigger line (B11). Scroll work is throttled through
- * requestAnimationFrame and only runs while the block is near the viewport.
+ * Large statement whose words start blurred and faint, then come into focus one at a time
+ * as the block scrolls up the screen. It's tied to scroll position, so scrolling back up
+ * blurs them again. Styles are written straight to each word, so no React re-renders while scrolling.
+ * Text is fully readable before the script runs, and stays that way for reduced motion.
  */
 export default function WordReveal({ text, className = "" }: { text: string; className?: string }) {
   const words = text.split(" ");
   const ref = useRef<HTMLParagraphElement>(null);
-  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
-    // Reduced motion is handled in CSS (motion-reduce:opacity-100), no scroll work needed.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const spans = Array.from(el.querySelectorAll<HTMLSpanElement>("[data-word]"));
@@ -24,26 +25,33 @@ export default function WordReveal({ text, className = "" }: { text: string; cla
 
     const update = () => {
       frame = 0;
-      const trigger = window.innerHeight * 0.7;
-      let count = 0;
-      for (const span of spans) {
-        if (span.getBoundingClientRect().top < trigger) count++;
-        else break;
-      }
-      // Words only ever activate; scrolling back up does not dim them again.
-      setActive((prev) => Math.max(prev, count));
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 when the top of the block reaches 85% down the screen, 1 when its bottom reaches 45%.
+      const start = vh * 0.85;
+      const end = vh * 0.45;
+      const distance = start - end + rect.height;
+      const p = Math.min(1, Math.max(0, (start - rect.top) / distance));
+      const lit = p * spans.length;
+      spans.forEach((span, i) => {
+        const f = Math.min(1, Math.max(0, lit - i)); // 0 = blurred, 1 = sharp
+        span.style.filter = f >= 1 ? "" : `blur(${((1 - f) * MAX_BLUR).toFixed(1)}px)`;
+        span.style.opacity = String(MIN_OPACITY + (1 - MIN_OPACITY) * f);
+      });
     };
 
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
+    update();
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         window.addEventListener("scroll", onScroll, { passive: true });
         update();
       } else {
         window.removeEventListener("scroll", onScroll);
+        update();
       }
     });
     io.observe(el);
@@ -59,12 +67,7 @@ export default function WordReveal({ text, className = "" }: { text: string; cla
     <p ref={ref} className={className}>
       <span className="sr-only">{text}</span>
       {words.map((word, i) => (
-        <span
-          key={i}
-          data-word
-          aria-hidden
-          className={`transition-opacity duration-500 ease-out-soft motion-reduce:opacity-100 motion-reduce:transition-none ${i < active ? "opacity-100" : "opacity-30"}`}
-        >
+        <span key={i} data-word aria-hidden className="transition-[filter,opacity] duration-150 ease-out">
           {word}
           {i < words.length - 1 ? " " : ""}
         </span>

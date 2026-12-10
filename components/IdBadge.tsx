@@ -226,25 +226,13 @@ export default function IdBadge() {
               </div>
             </div>
 
-            {/* Back: a signed note card. Sage paper, pixel me waving, stats as a receipt. */}
+            {/* Back: a signed note card. Sage paper, stats as a receipt. */}
             <div
               className="absolute inset-0 flex flex-col overflow-hidden rounded-[22px] border border-[#14532d]/20 bg-[#cfe3d5] p-6 text-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-7"
             >
               <div className="mx-auto h-2.5 w-16 shrink-0 rounded-full bg-neutral-900/10" aria-hidden />
 
-              <div className="mt-3 flex items-center gap-3">
-                {/* Pixel me, waving: a 4-frame strip slid one frame at a time. */}
-                <div className="size-12 shrink-0 overflow-hidden rounded-xl bg-white/60" aria-hidden>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/sprites/hobby-idle.png"
-                    alt=""
-                    width={192}
-                    height={48}
-                    draggable={false}
-                    className="pointer-events-none block h-12 w-48 max-w-none [image-rendering:pixelated] motion-safe:animate-[sprite-slide_0.8s_steps(4)_infinite]"
-                  />
-                </div>
+              <div className="mt-3">
                 <p className="text-sm leading-snug text-neutral-700">
                   Thanks for flipping me over.
                   <br />
