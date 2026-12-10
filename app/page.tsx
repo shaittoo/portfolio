@@ -4,6 +4,7 @@ import SelectedWork from "@/components/SelectedWork";
 import CaseStudies, { hasCaseStudies } from "@/components/CaseStudies";
 import Offers from "@/components/Offers";
 import Process from "@/components/Process";
+import Testimonials from "@/components/Testimonials";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
@@ -25,6 +26,7 @@ export default function Home() {
   const sections: [string, ComponentType<{ index: string }>][] = [
     ["services", Offers],
     ["work", SelectedWork],
+    ["testimonials", Testimonials],
     ...(hasCaseStudies() ? ([["case-studies", CaseStudies]] as [string, ComponentType<{ index: string }>][]) : []),
     ["process", Process],
     ["about", About],

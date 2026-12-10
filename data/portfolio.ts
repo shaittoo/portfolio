@@ -584,6 +584,28 @@ export const skills: { group: string; items: Skill[] }[] = [
   },
 ];
 
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  /** How they know you, as LinkedIn shows it. */
+  relation: string;
+  /** Where a visitor can check it's real. */
+  source: { label: string; href: string };
+};
+
+// Real recommendations only, copied word for word. Never edit the wording.
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "Worked closely with Shaina at Bettar Appliance Master from September 2025 to November 2026, where she was our only developer. She designed and built our new website in Next.js and handled our SEO on her own. She also ran our Google Local Services Ads account, tracked our leads every day, and turned the results into clear reports. What stood out most was that she set up our entire web stack from scratch, from hosting and the Firebase appliance catalog to analytics and Search Console, and was the only person who maintained it. Shaina is reliable, works independently, and takes real ownership of her work. I'd gladly recommend her to any team.",
+    name: "Kathleen Mae Gaspalinao",
+    role: "Chief of Staff, Bettar Appliance Master",
+    relation: "Managed Shaina directly",
+    source: { label: "Read it on LinkedIn", href: "https://www.linkedin.com/in/shainatalisay/details/recommendations/" },
+  },
+];
+
 export const about = {
   // Right-hand photo in the About section. Drop your new picture in /public and change this path.
   photo: "/prettysha.jpg",
