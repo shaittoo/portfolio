@@ -5,6 +5,7 @@ import { caseStudies } from "@/data/portfolio";
 import { getAllProjects } from "@/lib/projects";
 import Section, { Chip } from "./Section";
 import Reveal from "./Reveal";
+import EcasvoteFigure from "./EcasvoteFigure";
 
 export default function SelectedWork({ index }: { index: string }) {
   // A card links to its project page only once content/projects/<slug>.mdx exists.
@@ -19,7 +20,10 @@ export default function SelectedWork({ index }: { index: string }) {
           const cover = mdx?.cover ?? study.cover;
           const contain = study.coverFit === "contain";
 
-          const body = (
+          // eCASVote shows its interactive figure where other cards show a cover image.
+          const hasFigure = study.slug === "ecasvote";
+
+          const media = (
             <>
               {/* Card is rounded-3xl (24px) with p-2 (8px), so the frame is 24 − 8 = 16px. */}
               <div
@@ -41,7 +45,10 @@ export default function SelectedWork({ index }: { index: string }) {
                   </div>
                 )}
               </div>
+            </>
+          );
 
+          const details = (
               <div className="px-4 pb-4 pt-6 sm:px-6 sm:pb-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -67,6 +74,12 @@ export default function SelectedWork({ index }: { index: string }) {
                   ))}
                 </ul>
               </div>
+          );
+
+          const body = (
+            <>
+              {media}
+              {details}
             </>
           );
 
@@ -75,7 +88,23 @@ export default function SelectedWork({ index }: { index: string }) {
           return (
             <Reveal key={study.slug} delay={featured ? 0 : (i % 2) * 80} className={featured ? "md:col-span-2" : ""}>
               <article className="h-full">
-                {mdx ? (
+                {hasFigure ? (
+                  // The figure has its own buttons, so it sits outside the link; the text below links to the project page.
+                  <div className={card}>
+                    <EcasvoteFigure />
+                    {mdx ? (
+                      <Link
+                        href={`/projects/${study.slug}`}
+                        aria-label={`${study.title} project details`}
+                        className="focus-ring group mt-2 block rounded-2xl transition-colors duration-500 ease-out-soft hover:bg-surface"
+                      >
+                        {details}
+                      </Link>
+                    ) : (
+                      details
+                    )}
+                  </div>
+                ) : mdx ? (
                   <Link
                     href={`/projects/${study.slug}`}
                     aria-label={`${study.title} project details`}

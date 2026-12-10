@@ -586,8 +586,8 @@ export const skills: { group: string; items: Skill[] }[] = [
 
 export const about = {
   // Right-hand photo in the About section. Drop your new picture in /public and change this path.
-  photo: "/shainaphoto.jpeg",
-  photoAlt: "Shaina Talisay",
+  photo: "/prettysha.jpg",
+  photoAlt: "Shaina Talisay outdoors in a cap and glasses",
   location: "Iloilo City, Philippines",
   status: "Available for work",
   educationLine: "BS Computer Science, UP Visayas · 2026",

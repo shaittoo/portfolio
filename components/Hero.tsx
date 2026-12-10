@@ -57,7 +57,7 @@ export default function Hero() {
 
       <Reveal delay={120} className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-4">
         <a
-          href="#contact"
+          href={`mailto:${profile.email}?subject=${encodeURIComponent("Let's talk")}`}
           className="focus-ring button-md inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
         >
           <EnvelopeSimple size={18} weight="bold" aria-hidden />

@@ -1,0 +1,369 @@
+/*
+  The eCASVote figure. The isometric kit draws with --anatomy-* tokens; here they follow the site's
+  own theme (light, dark, or the system setting) so the card sits in the page like any other card.
+  Figure-only tokens and classes are prefixed --ecv- and .ecv-.
+*/
+.ecv {
+  --anatomy-page: var(--background);
+  --anatomy-card: var(--surface);
+  --anatomy-text: var(--muted);
+  --anatomy-strong: var(--foreground);
+  --anatomy-muted: var(--muted);
+  --anatomy-paper: #f5f5f5;
+  --anatomy-face: #ffffff;
+  --anatomy-top: #ffffff;
+  --anatomy-shade-0: #d6d6d3;
+  --anatomy-shade-1: #dfdfdc;
+  --anatomy-shade-2: #e8e8e5;
+  --anatomy-shade-3: #f0f0ed;
+  --anatomy-lit-top: #ffffff;
+  --anatomy-lit-shade: #ebebe8;
+  --anatomy-hi: #26262a;
+  --anatomy-mid: #85858a;
+  --anatomy-lo: #b0b0b5;
+  --anatomy-faint: #d2d2d5;
+  --anatomy-lit: #000000;
+  --anatomy-halo: #8a8a80;
+  --anatomy-halo-opacity: 0.32;
+  --anatomy-dot: #3a3a3e;
+  --anatomy-weight: 0.6px;
+  --anatomy-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --anatomy-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ecv-glass: #2c2e32;
+  --ecv-ink: #dcdde0;
+  color: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ecv {
+    --anatomy-paper: #252525;
+    --anatomy-face: #343434;
+    --anatomy-top: #373737;
+    --anatomy-shade-0: #1c1c1c;
+    --anatomy-shade-1: #222222;
+    --anatomy-shade-2: #292929;
+    --anatomy-shade-3: #303030;
+    --anatomy-lit-top: #4b4b4b;
+    --anatomy-lit-shade: #393939;
+    --anatomy-hi: #dadada;
+    --anatomy-mid: #7e7e7e;
+    --anatomy-lo: #4d4d4d;
+    --anatomy-faint: #363636;
+    --anatomy-lit: #ffffff;
+    --anatomy-halo: #070707;
+    --anatomy-halo-opacity: 0.85;
+    --anatomy-dot: #e6e6e6;
+    --ecv-glass: #101112;
+    --ecv-ink: #cfd1d4;
+  }
+}
+
+:root[data-theme="dark"] .ecv {
+  --anatomy-paper: #252525;
+  --anatomy-face: #343434;
+  --anatomy-top: #373737;
+  --anatomy-shade-0: #1c1c1c;
+  --anatomy-shade-1: #222222;
+  --anatomy-shade-2: #292929;
+  --anatomy-shade-3: #303030;
+  --anatomy-lit-top: #4b4b4b;
+  --anatomy-lit-shade: #393939;
+  --anatomy-hi: #dadada;
+  --anatomy-mid: #7e7e7e;
+  --anatomy-lo: #4d4d4d;
+  --anatomy-faint: #363636;
+  --anatomy-lit: #ffffff;
+  --anatomy-halo: #070707;
+  --anatomy-halo-opacity: 0.85;
+  --anatomy-dot: #e6e6e6;
+  --ecv-glass: #101112;
+  --ecv-ink: #cfd1d4;
+}
+
+/* ---- The card, in the site's own frame ---- */
+.ecv .iso-figure {
+  margin: 0;
+}
+.ecv .iso-plate {
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px var(--line);
+  padding: 52px 18px 56px;
+  overflow: hidden;
+}
+.ecv .iso-plate-corner[data-corner="readout"] {
+  white-space: pre-line;
+  text-align: right;
+  line-height: 1.55;
+}
+.ecv .iso-plate-corner[data-corner="hint"] {
+  max-width: 46%;
+  white-space: normal;
+  line-height: 1.4;
+}
+.ecv .iso-legend {
+  margin-top: 14px;
+}
+.ecv .iso-caption code,
+.ecv-now-note code {
+  font-family: var(--anatomy-mono);
+  font-size: 0.86em;
+  padding: 0 0.35em;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--foreground);
+}
+
+/* ---- Things drawn on faces ---- */
+.ecv .iso-svg line,
+.ecv .iso-svg rect {
+  vector-effect: non-scaling-stroke;
+}
+.ecv-mark {
+  fill: var(--anatomy-hi);
+  stroke: none;
+  transition: fill 220ms var(--anatomy-ease);
+}
+.ecv-mark[data-hot] {
+  fill: var(--anatomy-lit);
+}
+.ecv-channel {
+  fill: var(--anatomy-shade-1);
+  stroke: none;
+}
+.ecv-slot {
+  fill: var(--anatomy-shade-0);
+  stroke: none;
+}
+.ecv-disc {
+  fill: var(--anatomy-face);
+  stroke: var(--anatomy-lo);
+  stroke-width: var(--anatomy-weight);
+}
+.ecv-disc-face {
+  fill: var(--anatomy-paper);
+  stroke: var(--anatomy-lo);
+  stroke-width: var(--anatomy-weight);
+}
+.ecv-glass {
+  fill: var(--ecv-glass);
+  stroke: var(--anatomy-mid);
+  stroke-width: 0.5;
+}
+.ecv-ink {
+  stroke: var(--ecv-ink);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  fill: none;
+}
+.ecv-ink.ecv-dim {
+  opacity: 0.5;
+}
+.ecv-ink-fill {
+  fill: var(--ecv-ink);
+  stroke: none;
+}
+.ecv-tick {
+  fill: var(--ecv-ink);
+  stroke: none;
+}
+.ecv-btn-fill {
+  fill: var(--ecv-ink);
+  opacity: 0.78;
+  stroke: none;
+}
+.ecv-btn-text {
+  fill: var(--ecv-glass);
+  font-family: var(--anatomy-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.ecv-digit-btn {
+  opacity: 0.9;
+  font-weight: 600;
+}
+[data-pressed] > .ecv-btn-fill {
+  opacity: 1;
+}
+.ecv-bar {
+  fill: var(--ecv-ink);
+  opacity: 0.9;
+}
+.ecv-digit {
+  fill: var(--ecv-ink);
+  font-family: var(--anatomy-mono);
+  font-weight: 600;
+}
+.ecv-digit-small {
+  opacity: 0.6;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+.ecv .ecv-beam {
+  stroke-width: 1.5;
+}
+
+/* The stations a step is working with step up one tone: lit edges, a lighter top. */
+.ecv [data-on] .iso-solid > .iso-edge {
+  stroke: var(--anatomy-hi);
+}
+.ecv [data-on] .iso-solid > .iso-top {
+  fill: var(--anatomy-lit-top);
+}
+.ecv [data-on] .iso-solid > .iso-shade {
+  fill: var(--anatomy-lit-shade);
+}
+.ecv [data-st] .iso-solid > .iso-edge,
+.ecv [data-st] .iso-solid > .iso-top,
+.ecv [data-st] .iso-solid > .iso-shade {
+  transition:
+    stroke 400ms var(--anatomy-ease),
+    fill 400ms var(--anatomy-ease);
+}
+
+/* ---- Controls ---- */
+.ecv-controls {
+  margin-top: 16px;
+  display: grid;
+  gap: 14px;
+}
+.ecv-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.ecv-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ecv-step {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: 600 12px var(--anatomy-mono);
+  cursor: pointer;
+  transition:
+    background-color 240ms var(--anatomy-ease),
+    color 240ms var(--anatomy-ease),
+    border-color 240ms var(--anatomy-ease);
+}
+.ecv-step:hover {
+  color: var(--foreground);
+  border-color: var(--muted);
+}
+.ecv-step[data-done] {
+  color: var(--foreground);
+}
+.ecv-step[data-active] {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+.ecv-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 240ms var(--anatomy-ease);
+}
+.ecv-next:hover {
+  opacity: 0.88;
+}
+.ecv-step:focus-visible,
+.ecv-next:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.ecv-now-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.ecv-now-title span {
+  margin-right: 10px;
+  font: 500 11px var(--anatomy-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ecv-now-note {
+  margin: 4px 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ecv-now-note code {
+  margin-left: 8px;
+}
+.ecv-caption {
+  margin: 18px 0 0;
+  max-width: 68ch;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.ecv-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .ecv .iso-plate {
+    padding: 44px 0 52px;
+  }
+  /* The drawing is wide; on a phone let it run a little past the card's edges so the parts stay readable. */
+  .ecv .iso-svg {
+    width: 112%;
+    max-width: none;
+    margin-left: -6%;
+    margin-right: -6%;
+  }
+  .ecv .iso-plate-corners {
+    inset: 16px 16px;
+  }
+  .ecv .iso-plate-corner[data-corner="hint"] {
+    bottom: 0;
+  }
+  .ecv-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+  }
+  .ecv-step {
+    width: 100%;
+  }
+  .ecv-next {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecv-mark,
+  .ecv [data-st] .iso-solid > * {
+    transition: none;
+  }
+}

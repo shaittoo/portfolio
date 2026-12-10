@@ -26,13 +26,13 @@ export default function About({ index }: { index: string }) {
 
         {/* Right: photo and quick facts */}
         <Reveal delay={100} className="min-w-0">
-          <div className="relative aspect-square overflow-hidden rounded-3xl border border-line bg-surface sm:aspect-[4/4.2]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface">
             <Image
               src={about.photo}
               alt={about.photoAlt}
               fill
               sizes="(min-width: 1024px) 380px, 100vw"
-              className="object-cover object-[50%_20%]"
+              className="object-cover object-[50%_45%]"
             />
           </div>
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
