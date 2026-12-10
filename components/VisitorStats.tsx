@@ -64,8 +64,7 @@ export default function VisitorStats() {
   return (
     <p className="caption-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
       {viewing !== null && (
-        <span className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="size-1.5 rounded-full bg-accent-text motion-safe:animate-pulse" />
+        <span>
           <strong className="font-semibold text-foreground">{viewing}</strong>{" "}
           {viewing === 1 ? "person" : "people"} viewing now
         </span>

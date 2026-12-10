@@ -44,8 +44,7 @@ export default function Certifications({ index }: { index: string }) {
           <h3 className="caption-3 font-mono uppercase tracking-widest text-muted">Learning now</h3>
           <ul className="mt-4 flex flex-wrap gap-2">
             {learningNow.map((item) => (
-              <li key={item} className="body-5 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1.5 text-accent-text">
-                <span className="size-1.5 rounded-full bg-accent-text motion-safe:animate-pulse" aria-hidden />
+              <li key={item} className="body-5 rounded-full bg-accent/10 px-3 py-1.5 text-accent-text">
                 {item}
               </li>
             ))}

@@ -163,9 +163,12 @@ export default function WorkWithMePage() {
                     </li>
                   ))}
                 </ul>
-                <p className="caption-1 mt-auto border-t border-line pt-4 text-muted">
-                  <span className="text-foreground">Timeline:</span> {p.time}
-                </p>
+                {/* mt-auto pins the timeline to the bottom; pt-6 keeps a gap even on the longest card. */}
+                <div className="mt-auto pt-6">
+                  <p className="caption-1 border-t border-line pt-4 text-muted">
+                    <span className="text-foreground">Timeline:</span> {p.time}
+                  </p>
+                </div>
               </Reveal>
             </li>
           ))}

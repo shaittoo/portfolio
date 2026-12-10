@@ -76,11 +76,7 @@ export default function BookCall() {
       <Reveal className="relative mt-6 overflow-hidden rounded-3xl border border-line p-6 sm:p-12">
         <div className="relative grid gap-10 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-center">
           <div>
-            <p className="caption-4 inline-flex items-center gap-2 font-mono uppercase tracking-widest text-accent-text">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full rounded-full bg-accent-text opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex size-2 rounded-full bg-accent-text" />
-              </span>
+            <p className="caption-4 font-mono uppercase tracking-widest text-accent-text">
               Book a call
             </p>
             <p className="heading-5 sm:heading-4 mt-4 max-w-[520px]">Open to new projects, collabs, and full-time remote roles.</p>

@@ -585,7 +585,13 @@ export const skills: { group: string; items: Skill[] }[] = [
 ];
 
 export const about = {
-  // Shown large with the word by word reveal. Keep it to two or three lines.
+  // Right-hand photo in the About section. Drop your new picture in /public and change this path.
+  photo: "/shainaphoto.jpeg",
+  photoAlt: "Shaina Talisay",
+  location: "Iloilo City, Philippines",
+  status: "Available for work",
+  educationLine: "BS Computer Science, UP Visayas · 2026",
+  // Shown with the word by word reveal. Keep it to two or three lines.
   statement: "I build end-to-end web and AI applications that turn complex workflows into clean, usable products.",
   paragraphs: [
     "I'm a Computer Science graduate from the University of the Philippines Visayas, drawn to where engineering, data, and real-world use meet. What started as curiosity about how interfaces and systems connect turned into building full products: I rebuilt a live U.S. business website as its only developer and fixed its search indexing and analytics tracking, built the backend for a client satisfaction survey system at DOST Region VI, led a three-person team through a hybrid blockchain election system for my thesis, and co-built an AI assistant that answers questions from product manuals.",

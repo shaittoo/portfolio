@@ -5,7 +5,6 @@ import SectionTitle from "./SectionTitle";
 export default function Section({
   id,
   nav,
-  index,
   title,
   intro,
   action,
@@ -15,7 +14,8 @@ export default function Section({
   id: string;
   /** Which nav item is marked current while this section is on screen. */
   nav: string;
-  index: string;
+  /** No longer shown; kept so existing sections still type-check. */
+  index?: string;
   title: string;
   intro?: string;
   /** Shown to the right of the title, e.g. a "See all" link. */
@@ -32,8 +32,7 @@ export default function Section({
       className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 sm:py-24"
     >
       <Reveal>
-        <p className="caption-4 font-mono text-muted">{index}</p>
-        <div className="mt-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           {fill ? (
             <SectionTitle id={`${id}-title`} title={title} className="heading-4 sm:heading-3" />
           ) : (
