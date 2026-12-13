@@ -8,6 +8,7 @@ import MusicDrawer from "@/components/MusicDrawer";
 import MusicPlayer from "@/components/music/MusicPlayer";
 import UiSounds from "@/components/UiSounds";
 import FluidCursor from "@/components/FluidCursor";
+import BackToTop from "@/components/BackToTop";
 import { tracks } from "@/data/portfolio";
 
 const geistSans = Geist({
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex flex-1 flex-col xl:px-56">{children}</div>
         {/* Custom player once songs are listed, otherwise the plain playlist embed. */}
         {tracks.length > 0 ? <MusicPlayer /> : <MusicDrawer />}
+        <BackToTop />
       </body>
     </html>
   );

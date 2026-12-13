@@ -25,8 +25,10 @@ export default function About({ index }: { index: string }) {
         </div>
 
         {/* Right: photo and quick facts */}
-        <Reveal delay={100} className="min-w-0">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface">
+        <Reveal delay={100} className="flex min-w-0 flex-col">
+          {/* On laptops the photo fills whatever height is left, so the facts below it line up
+              with the bottom of the GitHub graph on the left. On phones it keeps a 4:5 shape. */}
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface lg:aspect-auto lg:min-h-[260px] lg:flex-1">
             <Image
               src={about.photo}
               alt={about.photoAlt}

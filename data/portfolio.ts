@@ -604,6 +604,14 @@ export const testimonials: Testimonial[] = [
     relation: "Managed Shaina directly",
     source: { label: "Read it on LinkedIn", href: "https://www.linkedin.com/in/shainatalisay/details/recommendations/" },
   },
+  {
+    quote:
+      "I'm pleased to recommend Shaina Talisay, who helped build and maintain our website at Bettar Appliance Master, resolve Google Ads tracking issues, and analyze Local Services Ads leads. Her work connected technical problem-solving with practical business needs, helping us better understand our digital marketing efforts. I appreciated her contributions and would recommend her for software engineering opportunities where she can apply her development and analytical skills.",
+    name: "John Deeds, CPA",
+    role: "Bettar Appliance Master",
+    relation: "Shaina's client",
+    source: { label: "Read it on LinkedIn", href: "https://www.linkedin.com/in/shainatalisay/details/recommendations/" },
+  },
 ];
 
 export const about = {

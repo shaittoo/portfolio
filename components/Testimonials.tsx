@@ -11,7 +11,8 @@ export default function Testimonials({ index }: { index: string }) {
       <ul className="grid gap-4">
         {testimonials.map((t) => {
           // First and last initial, like "KG".
-          const words = t.name.split(" ").filter(Boolean);
+          // Ignore credentials after a comma ("John Deeds, CPA" gives "JD").
+          const words = t.name.split(",")[0].split(" ").filter(Boolean);
           const initials = `${words[0][0]}${words.length > 1 ? words[words.length - 1][0] : ""}`;
           return (
             <li key={t.name}>

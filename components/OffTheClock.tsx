@@ -56,7 +56,7 @@ export default function OffTheClock() {
       </Reveal>
 
       <Reveal className="mt-8 rounded-3xl border border-line p-4 sm:p-6">
-        <ul className="flex flex-wrap gap-2" onMouseLeave={() => setHovered(null)}>
+        <ul hidden={playing} className="flex flex-wrap gap-2" onMouseLeave={() => setHovered(null)}>
           {hobbies.map((h, i) => {
             const on = current === i;
             return (
@@ -83,7 +83,7 @@ export default function OffTheClock() {
 
         {/* The stage: dotted floor, one sprite, and a caption that follows along. */}
         <div
-          className="relative mt-4 flex flex-col items-center overflow-hidden rounded-2xl bg-surface/50 pb-6 pt-8"
+          className={`relative flex flex-col items-center overflow-hidden rounded-2xl bg-surface/50 pb-6 pt-8 ${playing ? "" : "mt-4"}`}
           style={{ backgroundImage: "radial-gradient(var(--line) 1px, transparent 1.5px)", backgroundSize: "16px 16px" }}
         >
           {playing ? (
