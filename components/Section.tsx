@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
+import Scenery, { type SceneryKind } from "./Scenery";
 
 export default function Section({
   id,
@@ -9,6 +10,7 @@ export default function Section({
   intro,
   action,
   fill = false,
+  scene,
   children,
 }: {
   id: string;
@@ -22,9 +24,11 @@ export default function Section({
   action?: ReactNode;
   /** Title fills in letter by letter on scroll. Kept to the top sections so it stays special. */
   fill?: boolean;
+  /** A faint landscape behind the whole width of the section (homepage only). */
+  scene?: SceneryKind;
   children: ReactNode;
 }) {
-  return (
+  const body = (
     <section
       id={id}
       data-nav={nav}
@@ -46,6 +50,15 @@ export default function Section({
       </Reveal>
       <div className="mt-10 sm:mt-12">{children}</div>
     </section>
+  );
+  if (!scene) return body;
+  // overflow: clip (not hidden) so sticky parts inside, like the Selected work trip log, still stick.
+  return (
+    // On wide screens the page is padded for the sidebar; the scenery reaches past that to both edges.
+    <div className="relative isolate w-full [overflow:clip] xl:-mx-56 xl:w-auto xl:px-56">
+      <Scenery kind={scene} />
+      {body}
+    </div>
   );
 }
 

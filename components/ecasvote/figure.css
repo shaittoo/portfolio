@@ -367,3 +367,18 @@
     transition: none;
   }
 }
+
+/* Open layout (the homepage Featured project section): no plate, the machine sits right on the page. */
+.ecv-open .ecv .iso-plate {
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 0;
+  --anatomy-paper: var(--background);
+}
+.ecv-open .ecv .iso-plate-corners {
+  inset-inline: 0;
+}
+/* The long technical caption stays on the case study page; the homepage keeps it short. */
+.ecv-open .ecv-caption {
+  display: none;
+}

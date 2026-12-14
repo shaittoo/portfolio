@@ -285,7 +285,7 @@ export const experience: Job[] = [
     role: "IT Support Intern",
     timeline: "Jun 2025 – Aug 2025",
     points: [
-      "Audited existing customer-facing frontend web interfaces and authored a structured technical improvement report detailing UI/UX fixes and usability enhancements.",
+      "Reviewed the company's customer web pages and wrote a report on the UI and usability fixes they needed.",
     ],
   },
   {
@@ -293,7 +293,7 @@ export const experience: Job[] = [
     role: "Full Stack Developer Intern",
     timeline: "Jun 2025 – Jul 2025",
     points: [
-      "Designed and built the backend and database (CodeIgniter 4, MySQL) for a client satisfaction survey system used by the region’s provincial offices.",
+      "On a team of five, built the backend and database (CodeIgniter 4, MySQL) for a client satisfaction survey system used by the region’s provincial offices.",
       "Built the feedback forms, service management screens, and reports with ARTA compliant scoring and PDF and Excel export.",
     ],
   },
@@ -640,40 +640,60 @@ export const heroTitles = [
 
 // "What I can do for you": each offer is a problem the visitor has, what you do about it,
 // and one real result as proof. Every number here is in your context file; keep it that way.
-export type Offer = { title: string; pitch: string; includes: string[]; proof: string; proofSource: string };
+// `need` is the visitor's problem, in their words. It's the hook at the top of each card.
+// `hat` and `hatLine` name the role on the "four hats" cards.
+export type Offer = {
+  hat: string;
+  hatLine: string;
+  need: string;
+  title: string;
+  pitch: string;
+  includes: string[];
+  proof: string;
+  proofSource: string;
+};
 
 export const offers: Offer[] = [
   {
+    hat: "the builder",
+    hatLine: "Full stack products",
+    need: "Need an app built?",
     title: "Build and ship full stack products",
-    pitch:
-      "From the database to the interface: I plan the system, build every layer, and keep going until it works for real users.",
+    pitch: "I plan the system and build every layer, from the database to the interface.",
     includes: ["Database and API design", "React and Next.js frontend", "Testing and deployment (Docker, Vercel)"],
     proof:
       "Led a three-person team building a paper-ballot and blockchain election system. All ten ballots in its mock-run election were scanned, confirmed, and recorded.",
     proofSource: "eCASVote, BS CS thesis",
   },
   {
+    hat: "the toolmaker",
+    hatLine: "Internal tools",
+    need: "Team stuck waiting on a developer?",
     title: "Tools your team runs without me",
-    pitch:
-      "Admin dashboards and internal web apps, so your staff can update products, content, or records without touching code or waiting on a developer.",
+    pitch: "Admin pages your staff use to update products and records, no code needed.",
     includes: ["Admin dashboards behind a sign-in", "Bulk import and data management", "Handoff documentation for your team"],
     proof: "Staff manage a 160+ product catalog, including bulk imports of specs, from an admin page I built.",
     proofSource: "Bettar Appliance Master",
   },
   {
+    hat: "the search fixer",
+    hatLine: "Websites and SEO",
+    need: "Website not bringing in customers?",
     title: "A website that brings in customers",
-    pitch:
-      "A fast site with technical and on-page SEO built in, so the right people find you and every inquiry lands in your booking or sales tool.",
+    pitch: "A fast site with SEO built in, and every inquiry lands in your booking tool.",
     includes: ["New site or rebuild in Next.js", "Technical and on-page SEO", "Google Business Profile and Bing listings", "Forms connected to your booking tool"],
     proof: "Google search brought about 1,800 visits and 95 form submissions from January to September 2026.",
     proofSource: "Bettar Appliance Master",
   },
   {
+    hat: "the tracker",
+    hatLine: "Ads and analytics",
+    need: "Not sure your ads are working?",
     title: "Marketing you can actually measure",
-    pitch:
-      "Tracking that counts real leads instead of page views, plus Google Ads and Local Services Ads with weekly reports in plain language.",
+    pitch: "Tracking that counts real leads, not page views, and reports in plain language.",
     includes: ["GA4 and Google Ads conversion tracking", "Google Ads and Local Services Ads management", "Weekly and monthly reports"],
-    proof: "Local Services Ads brought 235 leads and 108 booked jobs, with $56,922 billed on $8,404 in ad spend.",
+    // No dollar figures until Bettar OKs showing them publicly.
+    proof: "Local Services Ads brought 235 leads and 108 booked jobs.",
     proofSource: "Bettar Appliance Master",
   },
 ];

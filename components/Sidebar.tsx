@@ -14,7 +14,6 @@ import {
   Laptop,
   Notebook,
   PaintBrush,
-  Sparkle,
   User,
   type Icon,
 } from "@phosphor-icons/react";
@@ -47,19 +46,18 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
   const showName = scrolled || pathname !== "/";
 
   const primary: Item[] = [
-    { id: "services", label: "What I can do", href: "/#services", icon: Sparkle },
-    { id: "work-with-me", label: "Work with me", href: "/work-with-me", icon: Handshake },
     { id: "work", label: "Projects", href: "/#work", icon: FolderSimple },
+    { id: "work-with-me", label: "Work with me", href: "/work-with-me", icon: Handshake },
     { id: "experience", label: "Experience", href: "/#experience", icon: Briefcase },
-    { id: "skills", label: "Skills", href: "/#skills", icon: Code },
-    { id: "about", label: "About me", href: "/#about", icon: User },
+    { id: "skills", label: "Skills", href: "/about#skills", icon: Code },
+    { id: "about", label: "About me", href: "/about", icon: User },
     { id: "contact", label: "Contact", href: "/contact", icon: EnvelopeSimple },
   ];
   const secondary: Item[] = [
     ...(hasCaseStudies ? [{ id: "case-studies", label: "Case studies", href: "/case-studies", icon: Notebook }] : []),
     { id: "creative", label: "Creative", href: "/creative", icon: PaintBrush },
     { id: "gear", label: "Gear", href: "/gear", icon: Laptop },
-    { id: "resume", label: "Resume", href: profile.resume, icon: FileText, external: true },
+    { id: "resume", label: "Resume", href: "/resume", icon: FileText },
   ];
 
   // On other pages, highlight by route instead of by scroll position.
@@ -76,6 +74,8 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
             ? "work-with-me"
           : pathname.startsWith("/contact")
             ? "contact"
+          : pathname.startsWith("/about")
+            ? "about"
           : pathname.startsWith("/projects")
             ? "work"
             : null;
@@ -117,12 +117,13 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
     );
   }
 
+  // The empty parts of the sidebar let clicks through, so the hero map under it still works.
   return (
-    <aside className="fixed inset-y-0 left-0 z-50 hidden w-56 flex-col px-6 py-7 xl:flex">
+    <aside className="pointer-events-none fixed inset-y-0 left-0 z-50 hidden w-56 flex-col px-6 py-7 xl:flex">
       <Link
         href="/#top"
         aria-label={`${profile.name}, back to top`}
-        className="focus-ring flex w-fit items-center gap-2 rounded-md transition-colors duration-300 hover:text-accent-text"
+        className="focus-ring pointer-events-auto -m-1.5 flex w-fit items-center gap-2 rounded-full bg-background/85 p-1.5 backdrop-blur transition-colors duration-300 hover:text-accent-text"
       >
         <Image src="/logo.svg" alt="" width={28} height={28} priority unoptimized className="size-7 shrink-0 dark:invert" />
         <span
@@ -135,14 +136,15 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
       </Link>
 
       <div className="group/menu flex min-h-0 flex-1 flex-col justify-center">
-        <nav aria-label="Main">
+        {/* A soft backing so the menu stays readable over the dark and scenic sections. */}
+        <nav aria-label="Main" className="pointer-events-auto -ml-1.5 w-fit rounded-2xl bg-background/85 p-1.5 backdrop-blur">
           <ul className="flex flex-col gap-0.5">{primary.map(renderLink)}</ul>
           <hr className="my-3 ml-2 w-5 border-line transition-[width] duration-300 ease-out-soft group-has-[a:hover]/menu:w-[calc(100%-1.5rem)] group-focus-within/menu:w-[calc(100%-1.5rem)]" />
           <ul className="flex flex-col gap-0.5">{secondary.map(renderLink)}</ul>
         </nav>
       </div>
 
-      <div className="flex items-center">
+      <div className="pointer-events-auto -ml-1.5 flex w-fit items-center rounded-full bg-background/85 px-1 backdrop-blur">
         <ThemeToggle className="-ml-1.5 size-9 shrink-0" />
         <SoundToggle className="size-9 shrink-0" />
       </div>

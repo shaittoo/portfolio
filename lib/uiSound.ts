@@ -118,3 +118,136 @@ export function playStick() {
   src.start(t, Math.random() * 0.5);
   src.stop(t + 0.12);
 }
+
+// ---- Hero scene sounds ----------------------------------------------------
+
+/** One short burst of filtered noise, the building block for paper and sip sounds. */
+function hiss(c: AudioContext, at: number, dur: number, from: number, to: number, level: number, q = 1) {
+  const src = noise(c);
+  const band = c.createBiquadFilter();
+  band.type = "bandpass";
+  band.Q.value = q;
+  band.frequency.setValueAtTime(from, at);
+  band.frequency.exponentialRampToValueAtTime(to, at + dur);
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.exponentialRampToValueAtTime(level, at + dur * 0.15);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  src.connect(band).connect(gain).connect(c.destination);
+  src.start(at, Math.random() * 0.5);
+  src.stop(at + dur + 0.02);
+}
+
+/** A sheet of paper being flipped open: a quick swish, then a crisp snap. */
+export function playPaperFlip() {
+  if (!isSoundOn() || !ctx || ctx.state === "closed") return;
+  const t = ctx.currentTime + 0.01;
+  hiss(ctx, t, 0.16, 1200, 3800, 0.12, 0.7);
+  hiss(ctx, t + 0.14, 0.12, 2600, 5200, 0.1, 0.8);
+  hiss(ctx, t + 0.25, 0.05, 1800, 900, 0.16, 1.2);
+}
+
+/** A short "meow": a voice-like tone that rises then falls, shaped by a vowel filter. */
+export function playMeow() {
+  if (!isSoundOn() || !ctx || ctx.state === "closed") return;
+  const c = ctx;
+  const t = c.currentTime + 0.01;
+  const dur = 0.62;
+  const osc = c.createOscillator();
+  osc.type = "sawtooth";
+  osc.frequency.setValueAtTime(520, t);
+  osc.frequency.exponentialRampToValueAtTime(880, t + 0.18);
+  osc.frequency.exponentialRampToValueAtTime(620, t + dur);
+  // A little wobble so it sounds alive.
+  const lfo = c.createOscillator();
+  const lfoGain = c.createGain();
+  lfo.frequency.value = 7;
+  lfoGain.gain.value = 14;
+  lfo.connect(lfoGain).connect(osc.frequency);
+  // "ee" opening to "ow".
+  const vowel = c.createBiquadFilter();
+  vowel.type = "bandpass";
+  vowel.Q.value = 4;
+  vowel.frequency.setValueAtTime(2400, t);
+  vowel.frequency.exponentialRampToValueAtTime(1100, t + dur);
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.14, t + 0.06);
+  gain.gain.setValueAtTime(0.14, t + dur * 0.6);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(vowel).connect(gain).connect(c.destination);
+  osc.start(t);
+  lfo.start(t);
+  osc.stop(t + dur + 0.02);
+  lfo.stop(t + dur + 0.02);
+}
+
+/**
+ * A sip of hot coffee: a bubbly slurp (air pulled over the surface, so the level flutters),
+ * then a soft swallow.
+ */
+export function playSip() {
+  if (!isSoundOn() || !ctx || ctx.state === "closed") return;
+  const c = ctx;
+  const t = c.currentTime + 0.01;
+  const dur = 0.42;
+  const src = noise(c);
+  const band = c.createBiquadFilter();
+  band.type = "bandpass";
+  band.Q.value = 1.8;
+  band.frequency.setValueAtTime(1500, t);
+  band.frequency.exponentialRampToValueAtTime(3400, t + dur);
+  const high = c.createBiquadFilter();
+  high.type = "highpass";
+  high.frequency.value = 700;
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  // Quick random flutter, like liquid bubbling up with the air.
+  for (let s = 0; s < dur; s += 0.018) {
+    const swell = Math.sin((s / dur) * Math.PI);
+    gain.gain.setValueAtTime(0.02 + Math.random() * 0.11 * swell, t + s);
+  }
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.03);
+  src.connect(high).connect(band).connect(gain).connect(c.destination);
+  src.start(t, Math.random() * 0.5);
+  src.stop(t + dur + 0.05);
+
+  // The swallow: a low, short "gulp".
+  const g0 = t + dur + 0.16;
+  const osc = c.createOscillator();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(220, g0);
+  osc.frequency.exponentialRampToValueAtTime(95, g0 + 0.11);
+  const og = c.createGain();
+  og.gain.setValueAtTime(0.0001, g0);
+  og.gain.exponentialRampToValueAtTime(0.16, g0 + 0.015);
+  og.gain.exponentialRampToValueAtTime(0.0001, g0 + 0.13);
+  osc.connect(og).connect(c.destination);
+  osc.start(g0);
+  osc.stop(g0 + 0.15);
+}
+
+/**
+ * Coffee pouring into a mug, starting after `delay` seconds. The tone rises as the mug
+ * fills, the way a pour sounds higher near the top.
+ */
+export function playPour(delay = 0, dur = 1.4) {
+  if (!isSoundOn() || !ctx || ctx.state === "closed") return;
+  const c = ctx;
+  const t = c.currentTime + 0.01 + delay;
+  const src = noise(c);
+  src.loop = true;
+  const band = c.createBiquadFilter();
+  band.type = "bandpass";
+  band.Q.value = 3;
+  band.frequency.setValueAtTime(500, t);
+  band.frequency.exponentialRampToValueAtTime(1900, t + dur);
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.07, t + 0.08);
+  for (let s = 0.08; s < dur - 0.15; s += 0.03) gain.gain.setValueAtTime(0.055 + Math.random() * 0.04, t + s);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(band).connect(gain).connect(c.destination);
+  src.start(t);
+  src.stop(t + dur + 0.05);
+}

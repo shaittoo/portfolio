@@ -10,12 +10,11 @@ import Sidebar from "./Sidebar";
 
 // Hash links are prefixed with "/" so they also work from /creative and case study pages.
 const items = [
-  { id: "services", label: "What I can do", href: "/#services" },
-  { id: "work-with-me", label: "Work with me", href: "/work-with-me" },
   { id: "work", label: "Projects", href: "/#work" },
+  { id: "work-with-me", label: "Work with me", href: "/work-with-me" },
   { id: "experience", label: "Experience", href: "/#experience" },
-  { id: "skills", label: "Skills", href: "/#skills" },
-  { id: "about", label: "About", href: "/#about" },
+  { id: "skills", label: "Skills", href: "/about#skills" },
+  { id: "about", label: "About", href: "/about" },
   { id: "creative", label: "Creative", href: "/creative" },
   { id: "gear", label: "Gear", href: "/gear" },
   { id: "contact", label: "Contact", href: "/contact" },
@@ -94,14 +93,12 @@ export default function Nav({ hasCaseStudies = false }: { hasCaseStudies?: boole
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <SoundToggle />
-          <a
-            href={profile.resume}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/resume"
             className="focus-ring button-sm hidden rounded-full bg-accent px-3 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98] sm:inline-block"
           >
             Resume
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -134,9 +131,7 @@ export default function Nav({ hasCaseStudies = false }: { hasCaseStudies?: boole
         }`}
       >
         <ul className="flex h-full flex-col justify-center gap-2 px-6">
-          {[...items, { id: "resume", label: "Resume", href: profile.resume }].map((item, i) => {
-            const isResume = item.id === "resume";
-            const Comp = isResume ? "a" : Link;
+          {[...items, { id: "resume", label: "Resume", href: "/resume" }].map((item, i) => {
             return (
               <li
                 key={item.id}
@@ -145,9 +140,8 @@ export default function Nav({ hasCaseStudies = false }: { hasCaseStudies?: boole
                   open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                 }`}
               >
-                <Comp
+                <Link
                   href={item.href}
-                  {...(isResume ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   aria-current={current === item.id ? "location" : undefined}
                   onClick={() => setOpen(false)}
                   className={`focus-ring heading-4 block rounded-lg py-2 ${
@@ -155,7 +149,7 @@ export default function Nav({ hasCaseStudies = false }: { hasCaseStudies?: boole
                   }`}
                 >
                   {item.label}
-                </Comp>
+                </Link>
               </li>
             );
           })}

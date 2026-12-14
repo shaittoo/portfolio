@@ -1,61 +1,54 @@
-import Image from "next/image";
 import { about } from "@/data/portfolio";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import WordReveal from "./WordReveal";
-import Project82 from "./Project82";
-import OffTheClock from "./OffTheClock";
-import GitHubActivity from "./GitHubActivity";
+import IdBadge from "./IdBadge";
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 export default function About({ index }: { index: string }) {
   return (
     <Section id="about" fill nav="about" index={index} title="About">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14">
-        {/* Left: who I am, then the GitHub graph */}
-        <div className="min-w-0">
-          <WordReveal text={about.statement} className="heading-5 sm:heading-4 max-w-[620px]" />
-          <Reveal className="mt-6 flex max-w-[620px] flex-col gap-4">
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+        {/* Left: who I am, quick facts, and a way to read more. */}
+        <div className="min-w-0 lg:pt-6">
+          <WordReveal text={about.statement} className="heading-4 sm:heading-3 max-w-[720px]" />
+          <Reveal className="mt-8 flex max-w-[680px] flex-col gap-5">
             {about.paragraphs.map((p) => (
-              <p key={p} className="body-4 text-muted">
+              <p key={p} className="body-3 text-muted">
                 {p}
               </p>
             ))}
+            <dl className="mt-2 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-line pt-6">
+              <div>
+                <dt className="caption-1 text-muted">Location</dt>
+                <dd className="body-4 mt-1">{about.location}</dd>
+              </div>
+              <div>
+                <dt className="caption-1 text-muted">Currently</dt>
+                <dd className="body-4 mt-1">{about.status}</dd>
+              </div>
+              <div className="col-span-2">
+                <dt className="caption-1 text-muted">Education</dt>
+                <dd className="body-4 mt-1">{about.educationLine}</dd>
+              </div>
+            </dl>
+            <Link
+              href="/about"
+              className="focus-ring button-md group mt-2 inline-flex w-fit items-center gap-1.5 rounded-full text-accent-text underline decoration-accent-text/40 underline-offset-4 transition-colors duration-300 ease-out-soft hover:decoration-accent-text"
+            >
+              More about me
+              <ArrowRight size={16} weight="bold" aria-hidden className="transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5" />
+            </Link>
           </Reveal>
-          <GitHubActivity />
         </div>
 
-        {/* Right: photo and quick facts */}
-        <Reveal delay={100} className="flex min-w-0 flex-col">
-          {/* On laptops the photo fills whatever height is left, so the facts below it line up
-              with the bottom of the GitHub graph on the left. On phones it keeps a 4:5 shape. */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface lg:aspect-auto lg:min-h-[260px] lg:flex-1">
-            <Image
-              src={about.photo}
-              alt={about.photoAlt}
-              fill
-              sizes="(min-width: 1024px) 380px, 100vw"
-              className="object-cover object-[50%_45%]"
-            />
-          </div>
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
-            <div>
-              <dt className="caption-1 text-muted">Location</dt>
-              <dd className="body-5 mt-1">{about.location}</dd>
-            </div>
-            <div>
-              <dt className="caption-1 text-muted">Currently</dt>
-              <dd className="body-5 mt-1">{about.status}</dd>
-            </div>
-            <div className="col-span-2">
-              <dt className="caption-1 text-muted">Education</dt>
-              <dd className="body-5 mt-1">{about.educationLine}</dd>
-            </div>
-          </dl>
+        {/* Right: the hanging ID badge with my photo. Swing it, or tap to flip it over. */}
+        {/* Pulled up on laptops so the lanyard hangs from beside the section title. */}
+        <Reveal delay={100} className="flex min-w-0 justify-center lg:-mt-40">
+          <IdBadge />
         </Reveal>
       </div>
-
-      <Project82 />
-      <OffTheClock />
     </Section>
   );
 }

@@ -166,14 +166,14 @@ function Site({ on }: { on: boolean }) {
   );
 }
 
-/* 4. Ads: leads, then booked jobs as bars, then the billed total. */
+/* 4. Ads: leads, then booked jobs as bars, then the booking rate. No dollar figures without Bettar's OK. */
 function Ads({ on }: { on: boolean }) {
   const bars = [
     { label: "Leads", value: 235, pct: 100, delay: 0 },
     { label: "Booked", value: 108, pct: 46, delay: 500 },
   ];
   return (
-    <Frame label="Local Services Ads: 235 leads, 108 booked jobs, $56,922 billed">
+    <Frame label="Local Services Ads: 235 leads, 108 booked jobs, 46% of leads booked">
       <div className="flex flex-col gap-2.5">
         {bars.map((b) => (
           <div key={b.label} className="grid grid-cols-[52px_1fr_auto] items-center gap-2">
@@ -194,8 +194,8 @@ function Ads({ on }: { on: boolean }) {
         className={`mt-4 ${ease}`}
         style={{ opacity: on ? 1 : 0, transform: on ? "none" : "translateY(6px)", transitionDelay: on ? "1300ms" : "0ms" }}
       >
-        <span className="heading-5 text-accent-text">$56,922</span>{" "}
-        <span className="caption-1 text-muted">billed on $8,404 ad spend</span>
+        <span className="heading-5 text-accent-text">46%</span>{" "}
+        <span className="caption-1 text-muted">of leads became booked jobs</span>
       </p>
     </Frame>
   );

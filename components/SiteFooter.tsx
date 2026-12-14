@@ -1,9 +1,8 @@
 import { Heart } from "@phosphor-icons/react/dist/ssr";
 import { profile } from "@/data/portfolio";
-import VisitorStats from "./VisitorStats";
 import Year from "./Year";
 
-/** The footer on every page: credit line and visitor count. */
+/** The footer on every page: credit line. */
 export default function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-5xl px-4 pb-8 sm:px-6">
@@ -12,7 +11,6 @@ export default function SiteFooter() {
           © <Year /> {profile.name}. Designed and built by yours truly
           <Heart size={13} weight="fill" aria-label="with love" className="text-accent-text" />
         </p>
-        <VisitorStats />
       </div>
     </footer>
   );

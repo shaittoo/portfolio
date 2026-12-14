@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
 import { Mrs_Saint_Delafield } from "next/font/google";
-import { profile } from "@/data/portfolio";
+import { caseStudies, otherProjects, profile } from "@/data/portfolio";
 
 const signature = Mrs_Saint_Delafield({ weight: "400", subsets: ["latin"], display: "swap" });
 
-// Only numbers you can back up: see the context file. "Billed", not "collected".
+// Only numbers you can back up. The project count comes from the projects on this site.
+// No dollar figures here until Bettar says it's OK to show them publicly.
 const backStats = [
-  { value: "14", label: "projects built" },
-  { value: "$56.9K", label: "billed from ads I managed" },
+  { value: String(caseStudies.length + otherProjects.length), label: "projects on this site" },
+  { value: "108", label: "booked jobs from ads I tracked" },
   { value: "1 yr", label: "solo developer, U.S. company" },
 ];
 
@@ -70,7 +71,7 @@ export default function IdBadge() {
     if (frame.current === null) frame.current = requestAnimationFrame(step);
   }
 
-  // A small swing on load, then a gentle dangle, unless the visitor prefers reduced motion.
+  // A small swing when it first comes into view, then a gentle dangle, unless the visitor prefers reduced motion.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     idle.current = true;
@@ -159,6 +160,7 @@ export default function IdBadge() {
         <div className="-mt-1 h-6 w-12 rounded-md bg-gradient-to-b from-neutral-200 to-neutral-400 shadow-sm" aria-hidden />
 
         {/* Card */}
+        <div className="-mt-2">
         <div
           role="button"
           tabIndex={0}
@@ -169,10 +171,10 @@ export default function IdBadge() {
           onPointerUp={onUp}
           onPointerCancel={onUp}
           onKeyDown={onKey}
-          className="focus-ring -mt-2 cursor-grab touch-pan-y select-none rounded-[22px] [perspective:1200px] active:cursor-grabbing"
+          className="focus-ring cursor-grab touch-pan-y select-none rounded-[22px] [perspective:1200px] active:cursor-grabbing"
         >
           <div
-            className={`relative h-[430px] w-[270px] transition-transform duration-700 ease-out-soft [transform-style:preserve-3d] motion-reduce:transition-none sm:h-[460px] sm:w-[300px] ${
+            className={`relative h-[460px] w-[290px] transition-transform duration-700 ease-out-soft [transform-style:preserve-3d] motion-reduce:transition-none sm:h-[540px] sm:w-[350px] ${
               flipped ? "[transform:rotateY(180deg)]" : ""
             }`}
           >
@@ -208,14 +210,14 @@ export default function IdBadge() {
                   alt="Shaina Talisay"
                   fill
                   priority
-                  sizes="300px"
+                  sizes="360px"
                   draggable={false}
                   className="pointer-events-none object-cover object-[50%_20%]"
                 />
               </div>
 
               <div className="px-5 pb-4 pt-3">
-                <p className="text-[34px] font-bold leading-none tracking-tight sm:text-[38px]">Shaina</p>
+                <p className="text-[36px] font-bold leading-none tracking-tight sm:text-[44px]">Shaina</p>
                 <p className="mt-1 text-sm text-neutral-500">Talisay</p>
                 <p className="mt-2 text-sm font-medium text-[#14532d]">Software Engineer</p>
               </div>
@@ -278,6 +280,7 @@ export default function IdBadge() {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
       <p className="caption-2 mt-6 text-muted" aria-hidden>

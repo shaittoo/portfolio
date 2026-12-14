@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Trophy } from "@phosphor-icons/react/dist/ssr";
-import { certifications, competitions, education, learningNow, type Credential } from "@/data/portfolio";
+import { certifications, competitions, education, type Credential } from "@/data/portfolio";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
@@ -38,19 +38,6 @@ export default function Certifications({ index }: { index: string }) {
       <div className="mt-6">
         <CredentialGrid items={competitions} />
       </div>
-
-      {learningNow.length > 0 && (
-        <Reveal className="mt-16 rounded-3xl border border-line p-6 sm:p-8">
-          <h3 className="title-2">Learning now</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {learningNow.map((item) => (
-              <li key={item} className="body-5 rounded-full bg-accent/10 px-3 py-1.5 text-accent-text">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      )}
     </Section>
   );
 }

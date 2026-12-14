@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@phosphor-icons/react/dist/ssr";
 import Section from "@/components/Section";
 import Reveal from "@/components/Reveal";
+import Hats from "@/components/Hats";
 
 /*
  * Everything you need to fill in or change lives here.
@@ -138,6 +139,9 @@ export default function WorkWithMePage() {
         </Reveal>
       </div>
 
+      {/* What I can do: pick a hat. */}
+      <Hats />
+
       {/* 2. Packages */}
       <Section id="packages" nav="work-with-me" index="01" title="Packages">
         <ul className="grid gap-4 md:grid-cols-3">
@@ -267,22 +271,6 @@ export default function WorkWithMePage() {
         </div>
       </Section>
 
-      {/* 6. Final call to action */}
-      <section className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6">
-        <Reveal className="rounded-3xl bg-accent/10 px-6 py-10 text-center sm:px-10 sm:py-14">
-          <h2 className="heading-4 sm:heading-3">Have a project in mind?</h2>
-          <div className="mt-6 flex flex-col items-center gap-4">
-            <StartButton />
-            <a
-              href={`mailto:${config.email}`}
-              className="focus-ring body-5 inline-flex items-center gap-1.5 rounded text-muted underline decoration-line underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-foreground"
-            >
-              <EnvelopeSimple size={16} aria-hidden />
-              {config.email}
-            </a>
-          </div>
-        </Reveal>
-      </section>
     </main>
   );
 }

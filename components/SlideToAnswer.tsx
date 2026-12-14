@@ -3,7 +3,7 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Phone } from "@phosphor-icons/react";
+import { CaretDoubleRight, Phone } from "@phosphor-icons/react";
 
 const PAD = 6; // gap between the track edge and the knob, in px
 const DONE_AT = 0.85; // how far the knob has to travel, as a share of the track, to count
@@ -62,15 +62,29 @@ export default function SlideToAnswer({ href = "/contact", label = "Start a conv
   return (
     <div
       ref={track}
-      className="relative h-16 w-[300px] select-none rounded-full border border-line bg-foreground/[0.06] p-[6px] backdrop-blur-md sm:w-[340px]"
+      className="group relative h-14 w-[280px] select-none rounded-full border border-line bg-surface p-[6px] shadow-sm transition-colors duration-300 ease-out-soft hover:border-accent-text/40"
     >
+      {/* Green fill that follows the knob, so the drag feels like it's going somewhere. */}
       <span
         aria-hidden
-        className="slide-shimmer button-md pointer-events-none absolute inset-0 flex items-center justify-center pl-12 transition-opacity duration-300 ease-out-soft"
+        className={`pointer-events-none absolute inset-[6px] rounded-full bg-accent/15 ${dragging ? "" : "transition-[clip-path] duration-500 ease-out-soft"}`}
+        style={{ clipPath: `inset(0 calc(100% - ${x + 42}px) 0 0 round 999px)` }}
+      />
+      <span
+        aria-hidden
+        className="slide-shimmer button-sm pointer-events-none absolute inset-0 flex items-center justify-center pl-10 pr-8 transition-opacity duration-300 ease-out-soft"
         style={{ opacity: done ? 0 : Math.max(0, 1 - progress * 1.6) }}
       >
         {label}
       </span>
+      {/* Arrows at the far end hint which way to slide. */}
+      <CaretDoubleRight
+        size={16}
+        weight="bold"
+        aria-hidden
+        className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-accent-text transition-[opacity,transform] duration-300 ease-out-soft group-hover:translate-x-0.5"
+        style={{ opacity: done ? 0 : Math.max(0, 0.8 - progress * 1.4) }}
+      />
       <Link
         ref={knob}
         href={href}
@@ -86,11 +100,11 @@ export default function SlideToAnswer({ href = "/contact", label = "Start a conv
           drag.current = null;
         }}
         style={{ transform: `translateX(${x}px)` }}
-        className={`focus-ring relative z-10 flex size-[52px] touch-none items-center justify-center rounded-full bg-accent text-white shadow-[0_2px_10px_rgb(20_83_45/0.45)] active:scale-[0.98] ${
+        className={`focus-ring relative z-10 flex size-[42px] touch-none items-center justify-center rounded-full bg-accent text-white shadow-[0_2px_10px_color-mix(in_srgb,var(--accent)_45%,transparent)] active:scale-[0.98] ${
           dragging ? "cursor-grabbing" : "cursor-grab transition-transform duration-500 ease-out-soft"
         }`}
       >
-        <Phone size={26} weight="fill" aria-hidden className={done ? "" : "phone-ring"} />
+        <Phone size={20} weight="fill" aria-hidden className={done ? "" : "phone-ring"} />
       </Link>
     </div>
   );

@@ -1,26 +1,25 @@
 import Reveal from "./Reveal";
 import SlideToAnswer from "./SlideToAnswer";
+import TurtlePond from "./TurtlePond";
 
 /**
- * The last thing on the homepage: a framed closing pitch with the iPhone style
+ * The last thing on the homepage: a closing pitch with the iPhone style
  * "slide to answer" control that opens the contact page.
  */
 export default function ClosingCta() {
   return (
-    <section id="contact" data-nav="contact" className="mx-auto mt-24 w-full max-w-5xl px-4 pb-16 sm:mt-32 sm:px-6">
-      <div className="relative isolate border border-line px-4 py-20 sm:px-10 sm:py-28">
-        {/* Corner marks on the frame. */}
-        {["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"].map((pos) => (
-          <span key={pos} aria-hidden className={`absolute ${pos} size-2 border border-line bg-background`} />
-        ))}
-        {/* Dot grid, fading out toward the edges. */}
+    <section id="contact" data-nav="contact" className="mx-auto mt-16 w-full max-w-5xl px-4 pb-12 sm:mt-24 sm:px-6">
+      <div className="relative isolate px-4 py-16 sm:px-10 sm:py-24">
+        {/* A pond with turtles swimming behind the text. */}
+        <TurtlePond />
+        {/* A soft wash of the page color behind the words, so they stay easy to read over the water. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(var(--muted)_1px,transparent_1.2px)] [background-size:22px_22px] opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
+          className="pointer-events-none absolute inset-0 -z-[5] [background:radial-gradient(ellipse_38%_42%_at_center,var(--background)_0%,transparent_100%)] opacity-80"
         />
 
         <Reveal className="relative mx-auto flex max-w-[720px] flex-col items-center text-center">
-          <h2 className="heading-4 sm:heading-2">
+          <h2 className="heading-5 sm:heading-3">
             <span className="block text-balance">
               <span className="font-normal text-muted">Got an idea worth</span> building?
             </span>
@@ -29,14 +28,14 @@ export default function ClosingCta() {
             </span>
           </h2>
 
-          <div className="mt-12">
+          <div className="mt-8">
             <SlideToAnswer />
           </div>
 
-          <p className="title-2 mt-12 text-pretty sm:font-normal">
+          <p className="body-3 mt-8 text-pretty">
             I&rsquo;m taking on freelance projects and open to full time roles.
           </p>
-          <p className="body-3 mt-2 text-muted">Tell me what you&rsquo;re working on.</p>
+          <p className="body-6 mt-1 text-muted">Tell me what you&rsquo;re working on.</p>
         </Reveal>
       </div>
     </section>
