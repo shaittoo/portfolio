@@ -9,6 +9,9 @@ import MusicPlayer from "@/components/music/MusicPlayer";
 import UiSounds from "@/components/UiSounds";
 import FluidCursor from "@/components/FluidCursor";
 import BackToTop from "@/components/BackToTop";
+import ClosingCta from "@/components/ClosingCta";
+import SiteFooter from "@/components/SiteFooter";
+import HideOn from "@/components/HideOn";
 import { tracks } from "@/data/portfolio";
 
 const geistSans = Geist({
@@ -80,7 +83,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav hasCaseStudies={getAllPosts().length > 0} />
         {/* On wide screens, pad both sides by the sidebar's width (224px): the content stays
             centered on the screen, and the sidebar's labels never cover it. */}
-        <div className="flex flex-1 flex-col xl:px-56">{children}</div>
+        <div className="flex flex-1 flex-col xl:px-56">
+          {children}
+          {/* Closing pitch on every page except /contact, where the form already is. */}
+          <HideOn paths={["/contact"]}>
+            <ClosingCta />
+          </HideOn>
+          <SiteFooter />
+        </div>
         {/* Custom player once songs are listed, otherwise the plain playlist embed. */}
         {tracks.length > 0 ? <MusicPlayer /> : <MusicDrawer />}
         <BackToTop />

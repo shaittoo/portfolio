@@ -30,7 +30,7 @@ export default async function Image() {
           </div>
           <div style={{ fontSize: 44, color: "#14532d", marginTop: 12 }}>Software Engineer</div>
           <div style={{ fontSize: 30, color: "#555", marginTop: 32, lineHeight: 1.4, maxWidth: 620 }}>
-            Full-stack web apps, technical SEO, and tracking that shows what&apos;s working.
+            Full stack web apps, technical SEO, and tracking that shows what&apos;s working.
           </div>
         </div>
         <div style={{ display: "flex", width: 420, height: "100%", background: "#14532d", padding: 36 }}>

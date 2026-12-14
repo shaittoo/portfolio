@@ -85,7 +85,7 @@ export default function Skills({ index }: { index: string }) {
       <dl className="divide-y divide-line">
         {skills.map((s) => (
           <Reveal key={s.group} className="grid gap-3 py-6 sm:grid-cols-[220px_1fr] sm:gap-8">
-            <dt className="caption-3 pt-2 font-mono uppercase tracking-widest text-muted">{s.group}</dt>
+            <dt className="title-3 pt-2">{s.group}</dt>
             <dd>
               <ul className="flex flex-wrap gap-2">
                 {s.items.map((item) => (

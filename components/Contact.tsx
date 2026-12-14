@@ -1,35 +1,33 @@
-import { EnvelopeSimple, GithubLogo, LinkedinLogo, InstagramLogo } from "@phosphor-icons/react/dist/ssr";
+import { GithubLogo, LinkedinLogo, InstagramLogo } from "@phosphor-icons/react/dist/ssr";
 import { profile } from "@/data/portfolio";
-import Section from "./Section";
 import Reveal from "./Reveal";
 import CopyEmail from "./CopyEmail";
-import BookCall from "./BookCall";
+import LetterForm from "./LetterForm";
 
 const icons = { GitHub: GithubLogo, LinkedIn: LinkedinLogo, Instagram: InstagramLogo } as const;
 
-export default function Contact({ index }: { index: string }) {
+/** The body of the /contact page: the letter form, then email and socials for people who prefer those. */
+export default function Contact() {
   return (
-    <Section id="contact" nav="contact" index={index} title="Let's work together">
-      <Reveal className="rounded-3xl border border-line p-6 sm:p-12">
-        <p className="heading-5 sm:heading-4 max-w-[680px]">Tell me what you&rsquo;re building or trying to fix.</p>
-        <p className="body-3 mt-3 max-w-[680px] text-muted">
-          A few lines about your team or business and what you need is enough. I&rsquo;ll reply with
-          how I&rsquo;d approach it.
-        </p>
-        <p className="body-5 mt-4 font-mono text-muted">{profile.email}</p>
+    <>
+      <Reveal>
+        <LetterForm />
+      </Reveal>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a
-            href={`mailto:${profile.email}`}
-            className="focus-ring button-md inline-flex items-center gap-2 rounded-full bg-accent px-3 py-2 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
-          >
-            <EnvelopeSimple size={18} weight="bold" aria-hidden />
-            Send an email
-          </a>
+      <Reveal className="mx-auto mt-8 flex w-full max-w-[640px] flex-col items-center gap-3 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <p className="body-5 text-muted">
+            Or email me at{" "}
+            <a
+              href={`mailto:${profile.email}`}
+              className="text-foreground underline decoration-line underline-offset-4 transition-colors duration-300 ease-out-soft hover:decoration-accent-text"
+            >
+              {profile.email}
+            </a>
+          </p>
           <CopyEmail email={profile.email} />
         </div>
-
-        <ul className="mt-8 flex flex-wrap gap-1">
+        <ul className="flex flex-wrap justify-center gap-1">
           {profile.links.map((link) => {
             const Icon = icons[link.label as keyof typeof icons];
             return (
@@ -48,7 +46,6 @@ export default function Contact({ index }: { index: string }) {
           })}
         </ul>
       </Reveal>
-      <BookCall />
-    </Section>
+    </>
   );
 }

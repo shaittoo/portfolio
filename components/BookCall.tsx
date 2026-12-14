@@ -12,9 +12,9 @@ function isDark() {
   return picked ? picked === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
-/** Calendly link for one day, colored to match the site. Paid Calendly plans apply the colors; free plans may ignore them. */
-function calendlyUrl(day?: Date) {
-  const url = new URL(profile.calendly);
+/** Calendly link for one day (or one exact time slot, passed as `base`), colored to match the site. Paid Calendly plans apply the colors; free plans may ignore them. */
+export function calendlyUrl(day?: Date, who?: { name?: string; email?: string }, base: string = profile.calendly) {
+  const url = new URL(base);
   const dark = isDark();
   url.searchParams.set("hide_gdpr_banner", "1");
   url.searchParams.set("hide_landing_page_details", "1");
@@ -26,17 +26,71 @@ function calendlyUrl(day?: Date) {
     url.searchParams.set("month", ymd.slice(0, 7));
     url.searchParams.set("date", ymd);
   }
+  // Fills in the booking form so they don't type it twice.
+  if (who?.name) url.searchParams.set("name", who.name);
+  if (who?.email) url.searchParams.set("email", who.email);
   return url.toString();
 }
 
 // Today's date in the visitor's own time zone. null on the server, so nothing mismatches on load.
 const noop = () => () => {};
-const useToday = () =>
+export const useToday = () =>
   useSyncExternalStore(
     noop,
     () => new Date().toDateString(),
     () => null,
   );
+
+/** The next weekdays after `today`, starting tomorrow (same day calls are rarely bookable). */
+export function nextWeekdays(today: string | null, count: number) {
+  const days: Date[] = [];
+  if (!today) return days;
+  const d = new Date(today);
+  while (days.length < count) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d));
+  }
+  return days;
+}
+
+/** Calendly in a pop up over the page. Escape or a click outside closes it. */
+export function CalendlyModal({ url, onClose }: { url: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Book a call with Shaina"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-3 backdrop-blur-sm sm:p-6"
+      onClick={onClose}
+    >
+      <div
+        className="relative h-[min(760px,92vh)] w-full max-w-[1000px] overflow-hidden rounded-3xl border border-line bg-background shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="focus-ring absolute right-3 top-3 z-10 inline-flex size-10 items-center justify-center rounded-full bg-surface text-foreground transition-colors duration-300 ease-out-soft hover:bg-accent hover:text-on-accent"
+        >
+          <X size={18} weight="bold" aria-hidden />
+        </button>
+        <iframe src={url} title="Calendly booking" className="size-full border-0" />
+      </div>
+    </div>
+  );
+}
 
 /**
  * "Book a call": a themed card with the next weekdays as buttons. Picking a day opens
@@ -47,39 +101,16 @@ export default function BookCall() {
   const today = useToday();
   const [open, setOpen] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
   if (!profile.calendly) return null;
 
-  // The next weekdays, starting tomorrow (same-day calls are rarely bookable).
-  const days: Date[] = [];
-  if (today) {
-    const d = new Date(today);
-    while (days.length < DAYS_SHOWN) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d));
-    }
-  }
+  const days = nextWeekdays(today, DAYS_SHOWN);
 
   return (
     <>
       <Reveal className="relative mt-6 overflow-hidden rounded-3xl border border-line p-6 sm:p-12">
         <div className="relative grid gap-10 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-center">
           <div>
-            <p className="caption-4 font-mono uppercase tracking-widest text-accent-text">
-              Book a call
-            </p>
-            <p className="heading-5 sm:heading-4 mt-4 max-w-[520px]">Open to new projects, collabs, and full-time remote roles.</p>
+            <p className="heading-5 sm:heading-4 max-w-[520px] text-balance">Open to new projects, collabs, and full-time remote roles.</p>
             <p className="body-3 mt-3 text-muted">Pick a slot that works for you.</p>
 
             <ul className="mt-8 flex flex-col gap-3">
@@ -125,7 +156,7 @@ export default function BookCall() {
                         aria-label={`See open times on ${d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}`}
                         className="focus-ring group flex w-full flex-col items-center rounded-2xl border border-line py-3 transition-[background-color,border-color,color,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-on-accent active:translate-y-0"
                       >
-                        <span className="caption-4 font-mono uppercase tracking-wider text-muted group-hover:text-on-accent/80">
+                        <span className="caption-4 text-muted group-hover:text-on-accent/80">
                           {d.toLocaleDateString(undefined, { weekday: "short" })}
                         </span>
                         <span className="title-1 mt-1">{d.getDate()}</span>
@@ -151,30 +182,7 @@ export default function BookCall() {
         </div>
       </Reveal>
 
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Book a call with Shaina"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-3 backdrop-blur-sm sm:p-6"
-          onClick={() => setOpen(null)}
-        >
-          <div
-            className="relative h-[min(760px,92vh)] w-full max-w-[1000px] overflow-hidden rounded-3xl border border-line bg-background shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setOpen(null)}
-              aria-label="Close"
-              className="focus-ring absolute right-3 top-3 z-10 inline-flex size-10 items-center justify-center rounded-full bg-surface text-foreground transition-colors duration-300 ease-out-soft hover:bg-accent hover:text-on-accent"
-            >
-              <X size={18} weight="bold" aria-hidden />
-            </button>
-            <iframe src={open} title="Calendly booking" className="size-full border-0" />
-          </div>
-        </div>
-      )}
+      {open && <CalendlyModal url={open} onClose={() => setOpen(null)} />}
     </>
   );
 }

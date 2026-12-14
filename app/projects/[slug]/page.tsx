@@ -54,7 +54,12 @@ async function ProjectContent({ params }: { params: Params }) {
       back={{ href: "/#work", label: "Back to work" }}
       meta={[meta.timeline, `${meta.readMinutes} min read`].filter(Boolean).join(" · ")}
       title={meta.title}
-      eyebrow={[meta.role, meta.team].filter(Boolean).join(" · ")}
+      eyebrow={
+        <>
+          {meta.role && <span className="block">{meta.role}</span>}
+          {meta.team && <span className="block text-muted">Team: {meta.team}</span>}
+        </>
+      }
       summary={meta.summary}
       content={content}
     />

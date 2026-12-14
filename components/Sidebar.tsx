@@ -53,7 +53,7 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
     { id: "experience", label: "Experience", href: "/#experience", icon: Briefcase },
     { id: "skills", label: "Skills", href: "/#skills", icon: Code },
     { id: "about", label: "About me", href: "/#about", icon: User },
-    { id: "contact", label: "Contact", href: "/#contact", icon: EnvelopeSimple },
+    { id: "contact", label: "Contact", href: "/contact", icon: EnvelopeSimple },
   ];
   const secondary: Item[] = [
     ...(hasCaseStudies ? [{ id: "case-studies", label: "Case studies", href: "/case-studies", icon: Notebook }] : []),
@@ -74,6 +74,8 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
             ? "gear"
           : pathname.startsWith("/work-with-me")
             ? "work-with-me"
+          : pathname.startsWith("/contact")
+            ? "contact"
           : pathname.startsWith("/projects")
             ? "work"
             : null;

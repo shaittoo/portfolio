@@ -30,8 +30,8 @@ export default function Offers({ index }: { index: string }) {
                 </ul>
                 <div className="mt-auto pt-6">
                   <p className="rounded-2xl bg-surface p-4">
-                    <span className="caption-4 block font-mono uppercase tracking-wider text-accent-text">
-                      Result · {offer.proofSource}
+                    <span className="caption-1 block text-accent-text">
+                      Result from {offer.proofSource}
                     </span>
                     <span className="body-5 mt-2 block">{offer.proof}</span>
                   </p>

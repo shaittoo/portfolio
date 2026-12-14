@@ -111,7 +111,7 @@ export default function OffTheClock() {
                 />
               </span>
               <div aria-hidden className="h-px w-48 bg-line" />
-              <p aria-live="polite" className="caption-3 mt-4 font-mono uppercase tracking-widest text-muted">
+              <p aria-live="polite" className="caption-2 mt-4 text-muted">
                 {shown.caption}
               </p>
             </>

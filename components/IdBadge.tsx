@@ -280,8 +280,8 @@ export default function IdBadge() {
           </div>
         </div>
       </div>
-      <p className="caption-4 mt-6 font-mono uppercase tracking-[0.3em] text-muted" aria-hidden>
-        Drag · Throw · Tap to flip
+      <p className="caption-2 mt-6 text-muted" aria-hidden>
+        Tap to flip
       </p>
     </div>
   );

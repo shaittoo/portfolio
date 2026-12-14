@@ -28,8 +28,7 @@ export default function Project82() {
   return (
     <Reveal className="relative mt-16 grid gap-10 overflow-hidden rounded-3xl border border-line p-6 pb-28 sm:p-8 sm:pb-28 md:grid-cols-[1fr_minmax(0,320px)] md:items-center">
       <div>
-        <p className="caption-4 font-mono uppercase tracking-widest text-accent-text">Off the clock</p>
-        <h3 className="heading-5 mt-2">Project 82</h3>
+        <h3 className="heading-5">Project 82</h3>
         <p className="body-3 mt-3 max-w-[440px] text-muted">
           My goal is to set foot in every one of the Philippines&rsquo; 82 provinces. The darker the green, the better I know
           the place. Hover or tap the map to see each one.
@@ -37,12 +36,12 @@ export default function Project82() {
 
         <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4">
           <p>
-            <span className="caption-4 block font-mono uppercase tracking-widest text-muted">Philippines level</span>
+            <span className="caption-2 block text-muted">Philippines level</span>
             <span className="heading-3 text-accent-text">{score}</span>
             <span className="caption-2 text-muted"> / {MAX_LEVEL}</span>
           </p>
           <p>
-            <span className="caption-4 block font-mono uppercase tracking-widest text-muted">Set foot in</span>
+            <span className="caption-2 block text-muted">Set foot in</span>
             <span className="heading-3">{setFoot}</span>
             <span className="caption-2 text-muted"> of {TOTAL} provinces</span>
           </p>
@@ -78,7 +77,7 @@ export default function Project82() {
 
         {abroad.length > 0 && (
           <div className="mt-8 max-w-[440px] border-t border-line pt-6">
-            <p className="caption-4 font-mono uppercase tracking-widest text-muted">Beyond the Philippines</p>
+            <p className="title-4">Beyond the Philippines</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {abroad.map((c) => (
                 <li

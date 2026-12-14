@@ -80,7 +80,7 @@ An election system that can't prove its own integrity isn't worth much, so valid
 
 - **On-chain vs. off-chain reconciliation.** I built a live integrity check that compares the Prisma database records with the Hyperledger Fabric world state, and the chaincode itself rejects duplicate votes.
 - **Fault injection and edge cases.** We tested failures on purpose: shutting down peer nodes mid-election and tampering with local database records to confirm the system flagged the mismatch and could rebuild state from the ledger. For the OpenCV scanner, we tested 100 ballots (2,700 vote selections) covering light shading, overvotes, blank contests, and candidate-abstain conflicts, with 100% detection accuracy in controlled testing.
-- **Mock election and ISO/IEC 25010 evaluation.** We ran an end-to-end mock election with 21 participants (student voters, SEB officers, and party validators). It reached 100% functional completion and an overall ISO/IEC 25010 quality score of 4.43 out of 5, with 4.60 in Security and 4.97 in Reliability from student voters.
+- **Mock election and ISO/IEC 25010 evaluation.** We ran a full mock election with 21 participants (student voters, SEB officers, and party validators). It reached 100% functional completion and an overall ISO/IEC 25010 quality score of 4.43 out of 5, with 4.60 in Security and 4.97 in Reliability from student voters.
 
 ## What I'd fix next
 

@@ -620,11 +620,11 @@ export const about = {
   photoAlt: "Shaina Talisay outdoors in a cap and glasses",
   location: "Iloilo City, Philippines",
   status: "Available for work",
-  educationLine: "BS Computer Science, UP Visayas · 2026",
+  educationLine: "BS Computer Science, UP Visayas, 2026",
   // Shown with the word by word reveal. Keep it to two or three lines.
-  statement: "I build end-to-end web and AI applications that turn complex workflows into clean, usable products.",
+  statement: "I like building things people use every day, and I stay with them after launch until they work.",
   paragraphs: [
-    "I'm a Computer Science graduate from the University of the Philippines Visayas, drawn to where engineering, data, and real-world use meet. What started as curiosity about how interfaces and systems connect turned into building full products: I rebuilt a live U.S. business website as its only developer and fixed its search indexing and analytics tracking, built the backend for a client satisfaction survey system at DOST Region VI, led a three-person team through a hybrid blockchain election system for my thesis, and co-built an AI assistant that answers questions from product manuals.",
+    "I studied Computer Science at UP Visayas. For about a year I was the only developer at Bettar Appliance Master, a home services company in the U.S. I rebuilt their website, fixed how Google indexed it, and set up the analytics tracking. Before that, I helped build the backend of a client satisfaction survey system during my internship at DOST Region VI, led a team of three through a blockchain election system for my thesis, and co-built an AI assistant that answers questions from product manuals.",
   ],
 };
 
@@ -632,8 +632,8 @@ export const about = {
 // and anyone who glances for two seconds will see, so keep the main target role first.
 export const heroTitles = [
   "Software Engineer",
-  "Full-Stack Developer",
-  "Web & SEO Developer",
+  "Full Stack Developer",
+  "Web and SEO Developer",
   "Project Manager",
   "Social Media Creative",
 ];
@@ -644,9 +644,9 @@ export type Offer = { title: string; pitch: string; includes: string[]; proof: s
 
 export const offers: Offer[] = [
   {
-    title: "Build and ship full-stack products",
+    title: "Build and ship full stack products",
     pitch:
-      "From the database to the interface: I plan the system, build every layer, and get it working end to end, not just in a demo.",
+      "From the database to the interface: I plan the system, build every layer, and keep going until it works for real users.",
     includes: ["Database and API design", "React and Next.js frontend", "Testing and deployment (Docker, Vercel)"],
     proof:
       "Led a three-person team building a paper-ballot and blockchain election system. All ten ballots in its mock-run election were scanned, confirmed, and recorded.",

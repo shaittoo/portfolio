@@ -28,9 +28,9 @@ export default function GearPage() {
         <p className="body-3 sm:title-2 mt-4 max-w-[680px] text-muted sm:font-normal">{gearIntro}</p>
       </Reveal>
 
-      <div className="mt-16 flex justify-between font-mono text-xs uppercase tracking-widest text-muted">
-        <span>My kit</span>
-        <span className="opacity-60">{String(gear.length).padStart(2, "0")} items</span>
+      <div className="mt-16 flex items-baseline justify-between">
+        <h2 className="title-2">My kit</h2>
+        <span className="caption-2 text-muted">{gear.length} items</span>
       </div>
 
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

@@ -70,7 +70,7 @@ export default function Article({
 
       <p className="caption-2 mt-12 text-muted">{meta}</p>
       <h1 className="heading-3 sm:heading-2 mt-3 text-balance">{title}</h1>
-      {eyebrow && <p className="caption-4 mt-5 font-mono uppercase tracking-widest text-accent-text">{eyebrow}</p>}
+      {eyebrow && <div className="caption-1 mt-5 text-accent-text">{eyebrow}</div>}
       {summary && <p className="body-3 sm:title-2 mt-3 text-muted sm:font-normal">{summary}</p>}
 
       {toc.length > 0 && (

@@ -18,7 +18,7 @@ const items = [
   { id: "about", label: "About", href: "/#about" },
   { id: "creative", label: "Creative", href: "/creative" },
   { id: "gear", label: "Gear", href: "/gear" },
-  { id: "contact", label: "Contact", href: "/#contact" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ];
 
 const linkBase =

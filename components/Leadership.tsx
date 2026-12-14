@@ -19,7 +19,7 @@ export default function Leadership({ index }: { index: string }) {
                 <p className="body-5 mt-1 text-muted">{r.role}</p>
                 {r.previous && (
                   <p className="caption-2 mt-1 text-muted">
-                    Previously {r.previous.role} · {r.previous.timeline}
+                    Previously {r.previous.role}, {r.previous.timeline}
                   </p>
                 )}
                 <ul className="mt-4 flex max-w-[680px] list-disc flex-col gap-2 pl-4 marker:text-muted">

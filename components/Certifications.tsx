@@ -14,7 +14,7 @@ export default function Certifications({ index }: { index: string }) {
       title="Always learning"
       intro="A CS degree was the start. Courses, hackathons, and new languages keep it going."
     >
-      <h3 className="caption-3 font-mono uppercase tracking-widest text-muted">Education</h3>
+      <h3 className="title-2">Education</h3>
       <ol className="mt-6 flex flex-col gap-8">
         {education.map((e) => (
           <li key={e.school}>
@@ -29,19 +29,19 @@ export default function Certifications({ index }: { index: string }) {
         ))}
       </ol>
 
-      <h3 className="caption-3 mt-16 font-mono uppercase tracking-widest text-muted">Certifications</h3>
+      <h3 className="title-2 mt-16">Certifications</h3>
       <div className="mt-6">
         <CredentialGrid items={certifications} />
       </div>
 
-      <h3 className="caption-3 mt-16 font-mono uppercase tracking-widest text-muted">Hackathons and competitions</h3>
+      <h3 className="title-2 mt-16">Hackathons and competitions</h3>
       <div className="mt-6">
         <CredentialGrid items={competitions} />
       </div>
 
       {learningNow.length > 0 && (
         <Reveal className="mt-16 rounded-3xl border border-line p-6 sm:p-8">
-          <h3 className="caption-3 font-mono uppercase tracking-widest text-muted">Learning now</h3>
+          <h3 className="title-2">Learning now</h3>
           <ul className="mt-4 flex flex-wrap gap-2">
             {learningNow.map((item) => (
               <li key={item} className="body-5 rounded-full bg-accent/10 px-3 py-1.5 text-accent-text">
@@ -80,7 +80,7 @@ function CredentialGrid({ items }: { items: Credential[] }) {
             ) : (
               <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-2xl bg-accent/10 text-accent-text">
                 <Trophy size={40} weight="duotone" aria-hidden />
-                <span className="caption-4 font-mono uppercase tracking-widest">Participant</span>
+                <span className="caption-1">Participant</span>
               </div>
             )}
             <div className="flex flex-1 flex-col px-4 pb-4 pt-5">

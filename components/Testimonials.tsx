@@ -32,9 +32,8 @@ export default function Testimonials({ index }: { index: string }) {
                       </span>
                       <div>
                         <p className="title-3">{t.name}</p>
-                        <p className="caption-1 text-muted">
-                          {t.role} · {t.relation}
-                        </p>
+                        <p className="caption-1 text-muted">{t.role}</p>
+                        <p className="caption-2 text-muted">{t.relation}</p>
                       </div>
                     </div>
                     <a

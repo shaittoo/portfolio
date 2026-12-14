@@ -2,13 +2,12 @@
 
 import { useEffect, useRef } from "react";
 
-const MAX_BLUR = 8; // px of blur on a word that hasn't been reached yet
-const MIN_OPACITY = 0.15;
+const MIN_OPACITY = 0.3; // how faint a word is before the scroll reaches it
 
 /**
- * Large statement whose words start blurred and faint, then come into focus one at a time
+ * Large statement whose words start faint, then go to full color one at a time
  * as the block scrolls up the screen. It's tied to scroll position, so scrolling back up
- * blurs them again. Styles are written straight to each word, so no React re-renders while scrolling.
+ * fades them again. Styles are written straight to each word, so no React re-renders while scrolling.
  * Text is fully readable before the script runs, and stays that way for reduced motion.
  */
 export default function WordReveal({ text, className = "" }: { text: string; className?: string }) {
@@ -34,8 +33,7 @@ export default function WordReveal({ text, className = "" }: { text: string; cla
       const p = Math.min(1, Math.max(0, (start - rect.top) / distance));
       const lit = p * spans.length;
       spans.forEach((span, i) => {
-        const f = Math.min(1, Math.max(0, lit - i)); // 0 = blurred, 1 = sharp
-        span.style.filter = f >= 1 ? "" : `blur(${((1 - f) * MAX_BLUR).toFixed(1)}px)`;
+        const f = Math.min(1, Math.max(0, lit - i)); // 0 = faint, 1 = full color
         span.style.opacity = String(MIN_OPACITY + (1 - MIN_OPACITY) * f);
       });
     };
@@ -67,7 +65,7 @@ export default function WordReveal({ text, className = "" }: { text: string; cla
     <p ref={ref} className={className}>
       <span className="sr-only">{text}</span>
       {words.map((word, i) => (
-        <span key={i} data-word aria-hidden className="transition-[filter,opacity] duration-150 ease-out">
+        <span key={i} data-word aria-hidden className="transition-opacity duration-300 ease-out-soft">
           {word}
           {i < words.length - 1 ? " " : ""}
         </span>

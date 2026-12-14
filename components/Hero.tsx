@@ -49,7 +49,7 @@ export default function Hero() {
         </h1>
 
         <p className="body-3 sm:title-2 mt-6 max-w-[680px] text-muted sm:font-normal">
-          I build full-stack web apps and the tools teams rely on every day, then make sure you can
+          I build full stack web apps and the tools teams rely on every day, then make sure you can
           measure whether they&rsquo;re working. Most recently, I was the only developer for a US home
           services company.
         </p>
