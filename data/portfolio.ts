@@ -211,6 +211,7 @@ export const otherProjects: SmallProject[] = [
     description:
       "The website of UPV's Division of Physical Sciences and Mathematics: faculty profiles, courses, facilities, and news. I managed the content and built reusable components with custom SASS styling.",
     stack: ["Bootstrap", "SASS", "JavaScript", "HTML"],
+    images: ["/images/projects/dpsm/dpsmhome.png"],
     links: [{ label: "Visit the site", href: "https://upvdpsm.com/" }],
   },
   {

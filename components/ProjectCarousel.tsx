@@ -163,11 +163,20 @@ export default function ProjectCarousel({ items }: { items: CarouselItem[] }) {
           const off = i - pos;
           const a = Math.abs(off);
           const front = i === idx;
+          // The front card stands alone. Its neighbours sit smaller and further back, peeking out from
+          // behind its edges, and anything past them fades out, so only one project reads at a time.
+          const dir = Math.sign(off);
+          const near = Math.min(a, 1);
+          const far = Math.max(0, a - 1);
+          const shift = dir * (near * 0.68 + far * 0.16);
+          const scale = 1 - near * 0.24 - far * 0.08;
           const style = {
-            transform: `translate(-50%, -50%) translateX(calc(${off} * var(--step))) translateZ(${-a * 140}px) rotateY(${Math.max(-55, Math.min(55, -off * 26))}deg)`,
-            opacity: a > 3 ? 0 : 1 - a * 0.16,
-            zIndex: 50 - a,
-            pointerEvents: a > 3 ? ("none" as const) : undefined,
+            transform: `translate(-50%, -50%) translateX(calc(${shift} * min(520px, 78vw))) translateZ(${-a * 120}px) rotateY(${-dir * near * 22}deg) scale(${scale})`,
+            opacity: a <= 1.2 ? 1 : Math.max(0, 1 - (a - 1.2) * 1.4),
+            // z-index must be a whole number. A fraction (like 49.6 mid-scroll) is ignored by the
+            // browser, and then later cards paint over the one in front.
+            zIndex: 100 - Math.round(a * 10),
+            pointerEvents: a > 1.6 ? ("none" as const) : undefined,
           };
           const card = (
             <>
@@ -186,14 +195,19 @@ export default function ProjectCarousel({ items }: { items: CarouselItem[] }) {
                   </div>
                 )}
               </div>
-              {/* Title and label over a soft shade at the bottom. */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-4 pt-12 text-white">
+              {/* Title and label over a soft shade at the bottom. Only the front card's is shown. */}
+              <div
+                className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-4 pt-12 text-white"
+                style={{ opacity: 1 - near }}
+              >
                 <p className="caption-4 opacity-80">
                   {it.group}
                   {it.year ? ` · ${it.year}` : ""}
                 </p>
                 <p className="title-2 font-semibold leading-tight sm:text-xl">{it.title}</p>
               </div>
+              {/* Cards behind the front one are washed out with the page colour, so they don't compete. */}
+              <span aria-hidden className="pointer-events-none absolute inset-0 bg-background" style={{ opacity: near * 0.55 }} />
               {front && (
                 <span className="caption-4 absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[#1b1b1b]">
                   {it.external ? "Visit" : "Open"}
@@ -203,7 +217,7 @@ export default function ProjectCarousel({ items }: { items: CarouselItem[] }) {
             </>
           );
           const cls =
-            "focus-ring absolute left-1/2 top-1/2 block aspect-[16/10] w-[min(520px,78vw)] overflow-hidden rounded-2xl shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)] ring-1 ring-black/10 transition-[transform,opacity] duration-200 ease-out motion-reduce:duration-500 [--step:min(240px,26vw)]";
+            "focus-ring absolute left-1/2 top-1/2 block aspect-[16/10] w-[min(520px,78vw)] overflow-hidden rounded-2xl shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)] ring-1 ring-black/10 transition-[transform,opacity] duration-200 ease-out motion-reduce:duration-500";
           return front ? (
             <Link
               key={it.key}
@@ -221,7 +235,7 @@ export default function ProjectCarousel({ items }: { items: CarouselItem[] }) {
               type="button"
               onClick={() => go(i)}
               aria-label={`Show ${it.title}`}
-              tabIndex={a > 2 ? -1 : 0}
+              tabIndex={a > 1.6 ? -1 : 0}
               className={`${cls} text-left`}
               style={style}
             >
