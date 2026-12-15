@@ -9,6 +9,7 @@ import About from "@/components/About";
 import Experience from "@/components/Experience";
 import PersonSchema from "@/components/PersonSchema";
 import Skills from "@/components/Skills";
+import Certifications from "@/components/Certifications";
 import Project82 from "@/components/Project82";
 import OffTheClock from "@/components/OffTheClock";
 
@@ -24,6 +25,7 @@ export default function Home() {
     ...(hasCaseStudies() ? ([["case-studies", CaseStudies]] as [string, ComponentType<{ index: string }>][]) : []),
     ["about", About],
     ["experience", Experience],
+    ["certifications", Certifications],
     ["skills", Skills],
     ["off-the-clock", OffClock],
   ];

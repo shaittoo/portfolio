@@ -437,7 +437,7 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
           <span className="hidden pointer-coarse:inline">Drag to move · pinch to zoom</span>
         </span>
         <Link
-          href="/about"
+          href="/#off-the-clock"
           onClick={onClose}
           className="focus-ring inline-flex items-center gap-1 rounded-full bg-[#f6f6f3]/95 px-3 py-1.5 font-medium shadow-sm transition-transform duration-200 ease-out-soft hover:-translate-y-px"
         >
