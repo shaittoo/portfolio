@@ -48,7 +48,7 @@ const work: Entry[] = [
     when: "June 2025 – July 2025",
     link: "/projects/dost-survey",
     points: [
-      "Architected the backend and database layer (CodeIgniter 4, MySQL) for a Client Satisfaction Measurement system used across DOST Region VI provincial offices.",
+      "Built the backend and database layer (CodeIgniter 4, MySQL) on a team of five for a Client Satisfaction Measurement system used across DOST Region VI provincial offices.",
       "Built multi-step service feedback forms, service CRUD with filtering, and target-transaction tracking by office, section, and type, with Postman test suites covering all endpoints.",
       "Developed the reporting suite: automated ARTA-compliant CSM scoring across 8 Service Quality Dimensions, Citizen's Charter compliance tracking, demographic breakdowns, and PDF/Excel/print export.",
     ],
@@ -67,48 +67,48 @@ const projects: Entry[] = [
   {
     title: "eCASVote",
     role: "Project Manager, Full Stack Developer",
-    when: "June 2025 – June 2026",
+    when: "August 2025 – June 2026",
     link: "/projects/ecasvote",
     points: [
-      "Led a 3-person team building a hybrid paper-ballot and blockchain election system for the UPV CAS Student Council.",
-      "Built the full-stack architecture: Hyperledger Fabric chaincode, Node.js/Express + Prisma gateway API, Next.js frontend, and a Python/OpenCV OMR service for automated ballot scanning.",
+      "Managed a 3-person thesis team building a hybrid paper-ballot and blockchain election system for the UPV CAS Student Council.",
+      "Worked across the stack: Hyperledger Fabric chaincode, a Node.js/Express and Prisma gateway API, a Next.js frontend, and a FastAPI and OpenCV service for automated ballot scanning.",
       "Containerized the frontend and OMR service with multi-stage Docker builds and Docker Compose, and deployed the 3-org Fabric network to a Debian LAN server behind an Nginx reverse proxy.",
-      "Wrote an automated integrity-verification script checking ledger–database consistency and double-voting prevention against the live network, plus fault-injection tests (node failures, tampered records).",
+      "Wrote an automated integrity check for ledger and database consistency and double-voting prevention, plus fault-injection tests (node failures, tampered records). Tested the system in a mock-run election with 21 participants.",
     ],
   },
   {
     title: "Manu",
-    role: "AI/ML Engineer",
+    role: "Co-developer, Retrieval and ML",
     when: "May 2026",
     link: "/projects/manu",
     points: [
-      "Built a two-stage RAG chatbot over product manuals: ChromaDB vector retrieval with MiniLM embeddings and cross-encoder reranking, Phi-3-mini/Qwen-2.5 generation, and an FFN classifier that routes queries to the right manual.",
+      "Built a RAG chatbot over five product manuals with one teammate. Designed the retrieval pipeline (BGE-small embeddings in ChromaDB, then cross-encoder reranking) and a MiniLM-based classifier that routes each question to the right manual.",
     ],
   },
   {
     title: "Trace",
-    role: "Full Stack Developer, Project Manager",
+    role: "Full Stack Developer",
     when: "September 2025",
     link: "/projects/trace",
     points: [
-      "Built a tax-incentive application tracking platform for investors and government offices at the 2025 Iloilo Province Startup Hackathon, with a status-stage dashboard and an OpenAI-powered chatbot.",
+      "Built a real property tax exemption tracking portal with a team of five in two days at the 2025 Iloilo Province Startup Hackathon. Built the four government office dashboards, role-based auth, and the public tracking pages, and merged most of the team's pull requests.",
     ],
   },
   {
     title: "WakeApp",
-    role: "Full Stack Developer, Project Manager",
+    role: "Project Lead, Full Stack Developer",
     when: "May 2025",
     points: [
-      "Built a location-based alarm app in Flutter, Dart, and Hive that tracks GPS position and alerts users when they come within a set radius of a destination chosen via the Google Maps API.",
+      "Led a two-person project building a location-based alarm in Flutter, Dart, and Hive that alerts commuters when GPS shows they are near a destination picked on Google Maps. Built the UI and the location and storage logic.",
     ],
   },
   {
     title: "OMS",
-    role: "Full Stack Developer",
+    role: "Project Lead, Full Stack Developer",
     when: "September 2024 – May 2025",
     link: "/projects/oms",
     points: [
-      "Led the project across two semesters, with a team of five and then a team of four, building a web app for student organizations with login and roles, member and event management, and task tracking. Built with React, TypeScript, Node.js, Firebase, and AWS S3.",
+      "Led a team of five, then four, across two semesters building a web app for UPV student organizations with login and roles, member and event management, and task tracking. Built across the frontend and backend, including AWS S3 file storage, with React, TypeScript, Node.js, and Firebase.",
     ],
   },
 ];
