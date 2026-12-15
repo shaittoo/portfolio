@@ -20,8 +20,8 @@ type View = { k: number; x: number; y: number };
 
 const MIN_K = 1;
 const MAX_K = 10;
-const LAND = "#b7c37a";
-const INK = "#2f2b26";
+const LAND = "#a9c4a5";
+const INK = "#2b3034";
 const RED = "#d64545";
 
 // A map pin with its tip at (0, 0).
@@ -231,7 +231,7 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
 
       {/* Top bar: a label on the left, close on the right. */}
       <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="caption-1 inline-flex items-center gap-1.5 rounded-full bg-[#f4efe2]/95 px-3 py-1.5 text-[#3b352c] shadow-sm">
+        <p className="caption-1 inline-flex items-center gap-1.5 rounded-full bg-[#f6f6f3]/95 px-3 py-1.5 text-[#2f3437] shadow-sm">
           <MapPin size={14} weight="fill" className="text-[#d64545]" aria-hidden />
           Places I&rsquo;ve been
         </p>
@@ -239,7 +239,7 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
           type="button"
           onClick={onClose}
           aria-label="Close the map"
-          className="focus-ring grid size-9 shrink-0 place-items-center rounded-full bg-[#f4efe2]/95 text-[#3b352c] shadow-sm transition-transform duration-200 ease-out-soft hover:scale-105 active:scale-95"
+          className="focus-ring grid size-9 shrink-0 place-items-center rounded-full bg-[#f6f6f3]/95 text-[#2f3437] shadow-sm transition-transform duration-200 ease-out-soft hover:scale-105 active:scale-95"
         >
           <X size={16} aria-hidden />
         </button>
@@ -249,10 +249,10 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
       <div className="[filter:drop-shadow(0_24px_30px_rgba(0,0,0,0.3))_drop-shadow(0_2px_3px_rgba(0,0,0,0.12))]">
       <div
         ref={boxRef}
-        className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-[#f4efe2] [--curl:40px] [clip-path:polygon(0_0,100%_0,100%_calc(100%-var(--curl)),calc(100%-var(--curl))_100%,0_100%)] sm:aspect-[1000/520] sm:[--curl:64px]"
+        className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-[#f6f6f3] [--curl:40px] [clip-path:polygon(0_0,100%_0,100%_calc(100%-var(--curl)),calc(100%-var(--curl))_100%,0_100%)] sm:aspect-[1000/520] sm:[--curl:64px]"
       >
         {!data && (
-          <div className="caption-1 absolute inset-0 grid place-items-center text-[#3b352c]/60">
+          <div className="caption-1 absolute inset-0 grid place-items-center text-[#2f3437]/60">
             {status ?? "Unfolding the map…"}
           </div>
         )}
@@ -280,8 +280,8 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
               {/* Pale blue shallows around every coast, like the inspo's printed map. */}
               <g
-                fill="#bcdde3"
-                stroke="#bcdde3"
+                fill="#cfe4ec"
+                stroke="#cfe4ec"
                 strokeWidth={7 / view.k}
                 strokeLinejoin="round"
                 filter="url(#wm-glow)"
@@ -292,10 +292,10 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
               </g>
               <g
                 fill={LAND}
-                stroke="#f4efe2"
+                stroke="#f6f6f3"
                 strokeWidth={0.5 / view.k}
                 strokeLinejoin="round"
-                className="[&>path]:transition-[fill] [&>path]:duration-150 [&>path:hover]:fill-[#9fae5e]"
+                className="[&>path]:transition-[fill] [&>path]:duration-150 [&>path:hover]:fill-[#8aae86]"
               >
                 {land}
               </g>
@@ -345,7 +345,7 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
               const below = m.n === 1; // "where I'm from" sits under, "where I live now" above, both out over the sea
               return (
                 <g key={m.id} transform={`translate(${x} ${y})`} pointerEvents="none">
-                  <circle r={7} fill={INK} stroke="#f4efe2" strokeWidth={1.5} />
+                  <circle r={7} fill={INK} stroke="#f6f6f3" strokeWidth={1.5} />
                   <text textAnchor="middle" dy={3.2} fontSize={9} fontWeight={700} fill="#fff">
                     {m.n}
                   </text>
@@ -389,8 +389,8 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
           style={{
             backgroundImage:
               "linear-gradient(90deg, rgba(0,0,0,0.035) 0 33.33%, rgba(255,255,255,0) 33.33% 66.66%, rgba(0,0,0,0.035) 66.66%)," +
-              "linear-gradient(90deg, transparent calc(33.33% - 1px), rgba(120,100,70,0.22) 33.33%, transparent calc(33.33% + 1px), transparent calc(66.66% - 1px), rgba(120,100,70,0.22) 66.66%, transparent calc(66.66% + 1px))," +
-              "linear-gradient(180deg, transparent calc(50% - 1px), rgba(120,100,70,0.2) 50%, transparent calc(50% + 1px))",
+              "linear-gradient(90deg, transparent calc(33.33% - 1px), rgba(90,96,102,0.22) 33.33%, transparent calc(33.33% + 1px), transparent calc(66.66% - 1px), rgba(90,96,102,0.22) 66.66%, transparent calc(66.66% + 1px))," +
+              "linear-gradient(180deg, transparent calc(50% - 1px), rgba(90,96,102,0.2) 50%, transparent calc(50% + 1px))",
           }}
         />
         {/* Curled bottom-right corner: the corner is cut off the paper and folded back over it. */}
@@ -401,7 +401,7 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
           <div
             className="size-full"
             style={{
-              background: "linear-gradient(135deg, #e3dbc7 0%, #f8f4ea 55%, #fffdf7 100%)",
+              background: "linear-gradient(135deg, #dcdedb 0%, #f4f5f3 55%, #ffffff 100%)",
               clipPath: "polygon(0 0, 100% 0, 0 100%)",
             }}
           />
@@ -409,7 +409,7 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
 
         {/* Zoom controls. */}
         {data && (
-          <div className="absolute bottom-3 left-3 flex flex-col overflow-hidden rounded-xl bg-[#f4efe2]/95 text-[#3b352c] shadow-sm">
+          <div className="absolute bottom-3 left-3 flex flex-col overflow-hidden rounded-xl bg-[#f6f6f3]/95 text-[#2f3437] shadow-sm">
             <button type="button" onClick={() => zoomCenter(1.6)} aria-label="Zoom in" className="focus-ring grid size-9 place-items-center hover:bg-black/5">
               <Plus size={16} aria-hidden />
             </button>
@@ -431,15 +431,15 @@ export default function WorldMapDialog({ open, onClose }: { open: boolean; onClo
       </div>
 
       {/* Hints and the link to the Philippines map. */}
-      <div className="caption-1 mt-2 flex flex-wrap items-center justify-between gap-2 text-[#3b352c]">
-        <span className="rounded-full bg-[#f4efe2]/95 px-3 py-1.5 shadow-sm">
+      <div className="caption-1 mt-2 flex flex-wrap items-center justify-between gap-2 text-[#2f3437]">
+        <span className="rounded-full bg-[#f6f6f3]/95 px-3 py-1.5 shadow-sm">
           <span className="pointer-coarse:hidden">Drag to move · scroll to zoom</span>
           <span className="hidden pointer-coarse:inline">Drag to move · pinch to zoom</span>
         </span>
         <Link
           href="/about"
           onClick={onClose}
-          className="focus-ring inline-flex items-center gap-1 rounded-full bg-[#f4efe2]/95 px-3 py-1.5 font-medium shadow-sm transition-transform duration-200 ease-out-soft hover:-translate-y-px"
+          className="focus-ring inline-flex items-center gap-1 rounded-full bg-[#f6f6f3]/95 px-3 py-1.5 font-medium shadow-sm transition-transform duration-200 ease-out-soft hover:-translate-y-px"
         >
           My Project 82 map of the Philippines <ArrowRight size={13} aria-hidden />
         </Link>

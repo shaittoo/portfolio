@@ -812,13 +812,13 @@ function drawMap(g: Ctx, x: number, y: number, u: number, img: HTMLImageElement,
   const h = 196 * u;
   g.fillStyle = "rgba(0,0,0,0.14)";
   g.fillRect(-w / 2 + 5 * u, -h + 6 * u, w, h);
-  g.fillStyle = "#f3ecd9";
+  g.fillStyle = "#f6f6f3";
   g.fillRect(-w / 2, -h, w, h);
   const ix = -w / 2 + 6 * u;
   const iy = -h + 6 * u;
   const iw = w - 12 * u;
   const ih = h - 12 * u;
-  g.fillStyle = "#d5e7ea";
+  g.fillStyle = "#cfe4ec";
   g.fillRect(ix, iy, iw, ih);
   // Fit the map image inside, keeping its shape.
   let mw = iw;
@@ -832,12 +832,12 @@ function drawMap(g: Ctx, x: number, y: number, u: number, img: HTMLImageElement,
   if (img.complete && img.naturalWidth) g.drawImage(img, mx, my, mw, mh);
   // Folds: slightly darker creases with a light edge.
   for (const fx of [-w / 6, w / 6]) {
-    g.fillStyle = "rgba(120,100,70,0.12)";
+    g.fillStyle = "rgba(90,96,102,0.12)";
     g.fillRect(fx - 1 * u, -h, 2 * u, h);
     g.fillStyle = "rgba(255,255,255,0.35)";
     g.fillRect(fx + 1 * u, -h, 1 * u, h);
   }
-  g.fillStyle = "rgba(120,100,70,0.1)";
+  g.fillStyle = "rgba(90,96,102,0.1)";
   g.fillRect(-w / 2, -h / 2 - 1 * u, w, 2 * u);
   // Pin and tag on the province outside the window.
   const px = mx + mw * scene.mapPos[0];
