@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import Reveal from "@/components/Reveal";
-import Section from "@/components/Section";
 import Project82 from "@/components/Project82";
 import OffTheClock from "@/components/OffTheClock";
-import GitHubActivity from "@/components/GitHubActivity";
 import Leadership from "@/components/Leadership";
 import Certifications from "@/components/Certifications";
 import Skills from "@/components/Skills";
@@ -14,11 +12,11 @@ import { about } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "About | Shaina Talisay",
   description:
-    "More about Shaina Talisay: her Project 82 travels, life off the clock, leadership, certifications, and what she's been building on GitHub.",
+    "More about Shaina Talisay: her Project 82 travels, life off the clock, skills, leadership, and certifications.",
   alternates: { canonical: "/about" },
 };
 
-/** The personal side: travels, hobbies, GitHub, leadership, and learning. The homepage keeps the short version. */
+/** The personal side: travels, hobbies, skills, leadership, and learning. The homepage keeps the short version. */
 export default function AboutPage() {
   return (
     <main id="main" className="flex flex-1 flex-col">
@@ -36,14 +34,12 @@ export default function AboutPage() {
         </Reveal>
       </div>
 
-      <Section id="off-the-clock" nav="about" title="Off the clock">
+      {/* Project 82 and hobbies, without a section heading. */}
+      <section id="off-the-clock" data-nav="about" aria-label="Off the clock" className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
         <Project82 />
         <OffTheClock />
-      </Section>
+      </section>
 
-      <Section id="github" nav="about" title="On GitHub">
-        <GitHubActivity />
-      </Section>
 
       <Skills index="" />
       <Leadership index="" />

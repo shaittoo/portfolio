@@ -49,7 +49,7 @@ export default function Sidebar({ current, hasCaseStudies }: { current: string |
     { id: "work", label: "Projects", href: "/#work", icon: FolderSimple },
     { id: "work-with-me", label: "Work with me", href: "/work-with-me", icon: Handshake },
     { id: "experience", label: "Experience", href: "/#experience", icon: Briefcase },
-    { id: "skills", label: "Skills", href: "/about#skills", icon: Code },
+    { id: "skills", label: "Skills", href: "/#skills", icon: Code },
     { id: "about", label: "About me", href: "/about", icon: User },
     { id: "contact", label: "Contact", href: "/contact", icon: EnvelopeSimple },
   ];

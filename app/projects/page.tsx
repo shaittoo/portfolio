@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import Reveal from "@/components/Reveal";
+import CaseStudyGrid from "@/components/CaseStudyGrid";
 import OtherProjects from "@/components/OtherProjects";
 import DesignWork from "@/components/DesignWork";
 
 export const metadata: Metadata = {
   title: "Projects | Shaina Talisay",
-  description: "More projects by Shaina Talisay, plus design work and prototypes.",
+  description: "All of Shaina Talisay's projects: case studies, other builds, and design work.",
   alternates: { canonical: "/projects" },
 };
 
-/** Everything beyond the selected work on the homepage. */
+/** Every project: case studies first, then smaller builds and design work. */
 export default function ProjectsPage() {
   return (
     <main id="main" className="flex flex-1 flex-col">
@@ -26,10 +27,11 @@ export default function ProjectsPage() {
           </Link>
           <h1 className="heading-3 sm:heading-2 mt-6 max-w-[760px] text-balance">Projects</h1>
           <p className="body-3 sm:title-2 mt-5 max-w-[680px] text-pretty text-muted sm:font-normal">
-            The rest of what I&rsquo;ve built, plus design work and prototypes.
+            Everything I&rsquo;ve built: case studies first, then smaller projects and design work.
           </p>
         </Reveal>
       </div>
+      <CaseStudyGrid />
       <OtherProjects index="" />
       <DesignWork index="" />
     </main>

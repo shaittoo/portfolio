@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@phosphor-icons/reac
 import Section from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import Hats from "@/components/Hats";
+import ProcessRoad from "@/components/ProcessRoad";
 
 /*
  * Everything you need to fill in or change lives here.
@@ -18,8 +19,8 @@ const config = {
   timezoneAnswer:
     "I'm based in the Philippines (UTC+8) and schedule calls during US mornings, so we can meet live when it suits you.",
   prices: {
-    audit: "$150 to $250",
-    build: "From $800",
+    // Minimum project is $1,000. The site review is part of the Build, not a separate package.
+    build: "From $1,000",
     care: "From $120",
     careUnit: "/month",
   },
@@ -36,22 +37,11 @@ const config = {
 export const metadata: Metadata = {
   title: "Work with me | Shaina Talisay",
   description:
-    "Websites that get small service businesses found and booked. Site audits, Next.js builds with SEO and Google Search Console setup, and monthly care.",
+    "Websites that get small service businesses found and booked. Next.js builds with SEO and Google Search Console setup, and monthly care.",
   alternates: { canonical: "/work-with-me" },
 };
 
 const packages = [
-  {
-    name: "Audit",
-    price: config.prices.audit,
-    note: "Credited to Build",
-    time: "3 to 5 days",
-    includes: [
-      "Review of your current site",
-      "Google Business Profile and search visibility check",
-      "Written report with a priority fix list",
-    ],
-  },
   {
     name: "Build",
     price: config.prices.build,
@@ -59,6 +49,7 @@ const packages = [
     time: "3 to 5 weeks",
     featured: true,
     includes: [
+      "Review of your current site and Google visibility before we start",
       "Design and build of up to 5 pages in Next.js",
       "Mobile-ready on every screen",
       "On-page SEO and Google Search Console setup",
@@ -70,7 +61,7 @@ const packages = [
     name: "Monthly care",
     price: config.prices.care,
     unit: config.prices.careUnit,
-    note: "Cancel with 30 days notice",
+    note: "Add-on after a Build. Cancel with 30 days notice",
     time: "Ongoing",
     includes: ["Updates and fixes", "SEO checks", "Google Business Profile posts", "Short monthly report"],
   },
@@ -79,7 +70,6 @@ const packages = [
 const steps = [
   { title: "Inquiry", text: "You book a call or send me an email." },
   { title: "Discovery call", text: "Free, 30 minutes." },
-  { title: "Paid audit", text: "Optional, and credited to the build." },
   { title: "Proposal", text: "Within 48 hours." },
   { title: "Contract and 50% deposit", text: "We sign, and the work is booked." },
   { title: "Onboarding", text: "A questionnaire, access to your accounts, and a kickoff call." },
@@ -144,7 +134,7 @@ export default function WorkWithMePage() {
 
       {/* 2. Packages */}
       <Section id="packages" nav="work-with-me" index="01" title="Packages">
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid max-w-3xl gap-4 md:grid-cols-2">
           {packages.map((p, i) => (
             <li key={p.name}>
               <Reveal
@@ -232,23 +222,7 @@ export default function WorkWithMePage() {
 
       {/* 4. How I work */}
       <Section id="how-i-work" nav="work-with-me" index="03" title="How I work">
-        <ol className="grid gap-x-10 md:grid-cols-2">
-          {steps.map((s, i) => (
-            <li key={s.title} className="relative flex gap-4 pb-8 last:pb-0 md:[&:nth-last-child(2)]:pb-0">
-              {/* Line joining this step to the next one */}
-              {i < steps.length - 1 && (
-                <span aria-hidden className="absolute left-[17px] top-10 h-[calc(100%-2.5rem)] w-px bg-line md:hidden" />
-              )}
-              <span className="title-4 flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
-                {i + 1}
-              </span>
-              <div className="min-w-0 pt-1.5">
-                <h3 className="title-3">{s.title}</h3>
-                <p className="body-6 mt-1 text-muted">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <ProcessRoad steps={steps} />
       </Section>
 
       {/* 5. FAQ */}

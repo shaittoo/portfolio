@@ -434,3 +434,9 @@ body::after {
   from { transform: translate(0, 0); }
   to { transform: translate(-120px, 18px); }
 }
+
+/* Creative page: rows of images drifting sideways. The row holds two copies, so -50% loops seamlessly. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

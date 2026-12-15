@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "@phosphor-icons/react";
 import { offers } from "@/data/portfolio";
@@ -12,20 +12,43 @@ const PAPER = "#f4efe2";
 const PIN = "#d64545";
 
 /**
- * What I can do, as one dark forest-green band on the work-with-me page: four kinds of work you
- * can pick, and the picked one opens below with what you get and a real result.
+ * What I can do, as a dark forest-green band on the work-with-me page, told by scrolling.
+ * The four kinds of work stack down the right; each animation plays as it comes into view.
+ * On wide screens the four names stay pinned on the left and the one you're reading lights up.
  */
 export default function Hats() {
-  const [picked, setPicked] = useState(0);
-  const offer = offers[picked];
+  const [active, setActive] = useState(0);
+  const blocks = useRef<(HTMLElement | null)[]>([]);
+
+  // The name that lights up is the last block whose top has passed the middle of the screen.
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const mid = window.innerHeight * 0.5;
+      let next = 0;
+      blocks.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top < mid) next = i;
+      });
+      setActive(next);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
-    <section id="services" data-nav="services" aria-labelledby="services-title" className="w-full xl:-mx-56 xl:w-auto">
-      {/* A full-width band, edge to edge (it reaches past the page padding kept for the sidebar on wide screens). The content inside stays centered. */}
-      <div
-        className="relative overflow-hidden px-5 py-16 sm:px-10 sm:py-24"
-        style={{ backgroundColor: "#16301f", color: PAPER }}
-      >
+    <section id="services" data-nav="services" aria-labelledby="services-title" className="mt-16 w-full sm:mt-24 xl:-mx-56 xl:w-auto">
+      {/* A full-width band, edge to edge. overflow: clip (not hidden) so the pinned names can stick. */}
+      <div className="relative py-16 [overflow:clip] sm:py-24 xl:px-56" style={{ backgroundColor: "#16301f", color: PAPER }}>
         {/* Faint paper grain over the green. */}
         <span
           aria-hidden
@@ -38,7 +61,8 @@ export default function Hats() {
           }}
         />
 
-        <div className="relative mx-auto max-w-6xl">
+        {/* Same width and side padding as the rest of the page, so the left edges line up. */}
+        <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
           <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h2 id="services-title" className="text-5xl font-semibold leading-[0.95] tracking-tight sm:text-7xl">
               What I can do
@@ -46,90 +70,88 @@ export default function Hats() {
               for you<span style={{ color: PIN }}>.</span>
             </h2>
             <p className="body-3 max-w-[360px] opacity-75">
-              Four kinds of work I&rsquo;ve done for real clients and teams. Pick the one you need, or a mix.
+              Four kinds of work I&rsquo;ve done for real clients and teams. Need one, or a mix? Let&rsquo;s talk.
             </p>
           </Reveal>
 
-          {/* The four hats. Picking one opens its details below. */}
-          <div role="tablist" aria-label="What I can do" className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {offers.map((o, i) => {
-              const on = i === picked;
-              return (
-                <button
+          <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            {/* Wide screens: the four names, pinned, with the current one lit. */}
+            <div className="hidden lg:block">
+              <ol className="sticky top-32 flex flex-col gap-5" aria-hidden>
+                {offers.map((o, i) => {
+                  const on = i === active;
+                  return (
+                    <li key={o.hat} className="flex items-baseline gap-3">
+                      <span className="caption-4 w-6 font-mono" style={{ color: on ? PIN : "rgba(244,239,226,0.35)" }}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={`origin-left font-semibold tracking-tight transition-[opacity,transform,font-size] duration-500 ease-out-soft ${
+                          on ? "text-4xl opacity-100" : "text-2xl opacity-35"
+                        }`}
+                      >
+                        {o.hat}
+                        <span className={`transition-opacity duration-500 ${on ? "opacity-100" : "opacity-0"}`} style={{ color: PIN }}>
+                          .
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            {/* The four kinds of work, one after another. */}
+            <div className="flex flex-col gap-20 lg:gap-32 lg:pb-16">
+              {offers.map((o, i) => (
+                <article
                   key={o.hat}
-                  type="button"
-                  role="tab"
-                  id={`hat-${i}`}
-                  aria-selected={on}
-                  aria-controls="hat-panel"
-                  onClick={() => setPicked(i)}
-                  className={`group focus-ring relative flex flex-col rounded-2xl p-2 text-left transition-[transform,background-color,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 ${
-                    on ? "bg-white/10 shadow-[0_0_0_2px_#d64545]" : "bg-white/[0.04] hover:bg-white/[0.08]"
-                  }`}
+                  ref={(el) => {
+                    blocks.current[i] = el;
+                  }}
+                  aria-labelledby={`hat-${i}`}
                 >
-                  {/* The result animation, on paper like a photo print. */}
-                  {/* zoom gives the animation the room it was drawn for, then shrinks it to fit four across. */}
-                  <span className="pointer-events-none block overflow-hidden rounded-xl bg-background text-foreground [zoom:0.55] sm:[zoom:0.8] lg:[zoom:0.68]">
-                    <OfferScene kind={scenes[i % scenes.length]} />
-                  </span>
-                  <span className="px-2 pb-2 pt-4">
-                    <span className="flex items-baseline gap-2">
+                  <Reveal>
+                    {/* On phones the name sits above each block instead of pinned beside it. */}
+                    <p className="mb-4 flex items-baseline gap-2 lg:hidden">
                       <span className="caption-4 font-mono" style={{ color: PIN }}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-lg font-semibold tracking-tight sm:text-xl">{o.hat}</span>
-                    </span>
-                    <span className="caption-2 mt-1 block opacity-60">{o.hatLine}</span>
-                  </span>
-                  {/* "Pick me" on hover, "Picked" once chosen. */}
-                  <span
-                    aria-hidden
-                    className={`caption-4 absolute right-4 top-4 rounded-full px-2.5 py-1 transition-opacity duration-200 ${
-                      on ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                    }`}
-                    style={{ backgroundColor: on ? PIN : PAPER, color: on ? "#fff" : "#16301f" }}
-                  >
-                    {on ? "Picked" : "Pick me"}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                      <span className="text-3xl font-semibold tracking-tight">
+                        {o.hat}
+                        <span style={{ color: PIN }}>.</span>
+                      </span>
+                    </p>
+                    {/* The result animation, on paper like a photo print. It plays when it scrolls into view. */}
+                    <div className="overflow-hidden rounded-2xl bg-background p-1.5 text-foreground shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] [zoom:0.8] sm:[zoom:1]">
+                      <OfferScene kind={scenes[i % scenes.length]} />
+                    </div>
+                  </Reveal>
+                  <Reveal delay={120} className="mt-7">
+                    <p className="caption-1" style={{ color: PIN }}>
+                      {o.need}
+                    </p>
+                    <h3 id={`hat-${i}`} className="mt-1 text-2xl font-semibold tracking-tight">
+                      {o.title}
+                    </h3>
+                    <p className="body-3 mt-3 opacity-75">{o.pitch}</p>
+                    <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                      {o.includes.map((item) => (
+                        <li key={item} className="body-5 flex items-start gap-2">
+                          <Check size={16} weight="bold" aria-hidden className="mt-1 shrink-0" style={{ color: PIN }} />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-5 rounded-xl bg-white/[0.06] p-4">
+                      <span className="caption-4 block uppercase tracking-wider opacity-60">Result from {o.proofSource}</span>
+                      <span className="body-4 mt-1 block">{o.proof}</span>
+                    </p>
+                  </Reveal>
+                </article>
+              ))}
 
-          {/* The picked hat. */}
-          <div
-            id="hat-panel"
-            role="tabpanel"
-            aria-labelledby={`hat-${picked}`}
-            key={offer.hat}
-            className="mt-12 grid gap-8 border-t border-white/15 pt-10 motion-safe:animate-[log-in_420ms_cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14"
-          >
-            <div>
-              <p className="text-5xl font-semibold leading-none tracking-tight sm:text-6xl">
-                {offer.hat}
-                <span style={{ color: PIN }}>.</span>
-              </p>
-              <p className="caption-2 mt-3 opacity-60">{offer.hatLine}</p>
-            </div>
-            <div>
-              <p className="caption-1" style={{ color: PIN }}>
-                {offer.need}
-              </p>
-              <p className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">{offer.title}</p>
-              <p className="body-3 mt-3 opacity-75">{offer.pitch}</p>
-              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                {offer.includes.map((item) => (
-                  <li key={item} className="body-5 flex items-start gap-2">
-                    <Check size={16} weight="bold" aria-hidden className="mt-1 shrink-0" style={{ color: PIN }} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 rounded-xl bg-white/[0.06] p-4">
-                <span className="caption-4 block uppercase tracking-wider opacity-60">Result from {offer.proofSource}</span>
-                <span className="body-4 mt-1 block">{offer.proof}</span>
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <Reveal className="flex flex-wrap gap-3">
                 <Link
                   href="/contact"
                   className="focus-ring button-md group/btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-white transition-transform duration-300 ease-out-soft hover:-translate-y-0.5 active:scale-[0.98]"
@@ -144,10 +166,9 @@ export default function Hats() {
                 >
                   Packages and prices
                 </Link>
-              </div>
+              </Reveal>
             </div>
           </div>
-
         </div>
       </div>
     </section>

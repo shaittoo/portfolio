@@ -13,7 +13,7 @@ const items = [
   { id: "work", label: "Projects", href: "/#work" },
   { id: "work-with-me", label: "Work with me", href: "/work-with-me" },
   { id: "experience", label: "Experience", href: "/#experience" },
-  { id: "skills", label: "Skills", href: "/about#skills" },
+  { id: "skills", label: "Skills", href: "/#skills" },
   { id: "about", label: "About", href: "/about" },
   { id: "creative", label: "Creative", href: "/creative" },
   { id: "gear", label: "Gear", href: "/gear" },

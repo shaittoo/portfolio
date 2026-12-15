@@ -10,15 +10,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resume" },
 };
 
-// Copied from public/resume.pdf so the page and the download say the same thing.
-// When you update the PDF, update this too.
+// Copied word for word from public/Talisay_Shaina_Resume.pdf, so the page and the download
+// say the same thing. When you update the PDF, update this too.
 const skills: [string, string][] = [
   ["Languages", "TypeScript, JavaScript, Python, PHP, SQL, Dart, HTML, CSS"],
   ["Frameworks and Libraries", "React, Next.js, Node.js/Express, FastAPI, Prisma, Tailwind CSS, Bootstrap, Bulma, CodeIgniter, Flutter"],
-  ["Data and Cloud", "MySQL, Firebase (Firestore), SQLite, Hive, Vercel, AWS SDK"],
-  ["AI/ML", "RAG, embeddings, vector search (ChromaDB), cross-encoder reranking, RAGAS evaluation"],
-  ["Blockchain", "Hyperledger Fabric, Solidity, Hardhat"],
-  ["DevOps and Tools", "Docker, Docker Compose, Nginx, Linux, Git, Postman, Google Analytics 4, Google Search Console, Figma"],
+  ["Databases & Cloud", "MySQL, Firebase (Firestore), SQLite, Hive, Vercel, AWS SDK"],
+  ["AI/ML", "Retrieval-Augmented Generation (RAG), embeddings, vector search (ChromaDB), cross-encoder reranking, RAGAS evaluation"],
+  ["Blockchain", "Hyperledger Fabric"],
+  ["DevOps & Tools", "Docker, Docker Compose, Nginx, Linux, Git, Postman, GA4, Google Search Console, Figma"],
 ];
 
 type Entry = { title: string; role: string; when: string; link?: string; points: string[] };
@@ -26,29 +26,40 @@ type Entry = { title: string; role: string; when: string; link?: string; points:
 const work: Entry[] = [
   {
     title: "Bettar Appliance Master",
-    role: "Web Developer (Remote, US-based)",
-    when: "Oct 2025 – Nov 2026",
+    role: "Software Developer",
+    when: "October 2025 – November 2026",
+    link: "/projects/bettar",
     points: [
-      "Rebuilt bettarservices.com as the only developer, using Next.js, TypeScript, Tailwind CSS, and Firebase on Vercel. The site had about 5,800 users from January to September 2026.",
-      "Built an admin tool for the appliance catalog with bulk import of product specs. Product pages are rendered on the server from Firestore so search engines can index them.",
-      "Fixed the sitemap so Google could find every product page, and fixed Google Analytics and Google Ads tracking so only real form submissions counted as leads.",
-      "Added a contact form, a Jobber service request page, and a live Google reviews section using the Places API.",
+      "Rebuilt bettarservices.com as the only developer, using Next.js, TypeScript, and Tailwind CSS on Vercel. The site had about 5,800 active users from January to September 2026 (GA4).",
+      "Built a Firestore-backed appliance catalog and project gallery with an admin interface, rendering product pages server-side through the Firestore REST API.",
+      "Integrated lead capture (EmailJS contact form, Jobber service-request embed), and a live Google reviews carousel via the Places API.",
+      "Implemented technical SEO (next-sitemap, canonical URLs, 301 redirects, JSON-LD Article schema) and managed domains, DNS (EasyDNS), and hosting migrations across multiple business sites.",
     ],
   },
   {
-    title: "DOST Region VI",
-    role: "Software Developer Intern",
-    when: "Jun 2025 – Jul 2025",
+    title: "Ganaby Delivery",
+    role: "IT Support Intern",
+    when: "June 2025 – August 2025",
+    points: ["Resolved software, hardware, and network issues for staff across internal systems."],
+  },
+  {
+    title: "Department of Science and Technology Region VI",
+    role: "Full Stack Developer Intern",
+    when: "June 2025 – July 2025",
+    link: "/projects/dost-survey",
     points: [
-      "Designed and built the backend and database (CodeIgniter 4, MySQL) for a client satisfaction survey system used by the region’s provincial offices.",
-      "Built the feedback forms, service management screens, and reports with ARTA-compliant scoring and PDF and Excel export, testing every endpoint with Postman.",
+      "Architected the backend and database layer (CodeIgniter 4, MySQL) for a Client Satisfaction Measurement system used across DOST Region VI provincial offices.",
+      "Built multi-step service feedback forms, service CRUD with filtering, and target-transaction tracking by office, section, and type, with Postman test suites covering all endpoints.",
+      "Developed the reporting suite: automated ARTA-compliant CSM scoring across 8 Service Quality Dimensions, Citizen's Charter compliance tracking, demographic breakdowns, and PDF/Excel/print export.",
     ],
   },
   {
     title: "BlastAsia, Inc.",
     role: "Frontend Developer Intern",
-    when: "Jul 2024 – Aug 2024",
-    points: ["Built responsive pages and integrated backend APIs using React, TypeScript, and Xamun, working from the UI/UX team’s Figma designs."],
+    when: "July 2024 – August 2024",
+    points: [
+      "Built responsive web interfaces and integrated backend APIs using React, TypeScript, and Xamun; translated Figma mockups from the UI/UX team into reusable components.",
+    ],
   },
 ];
 
@@ -56,41 +67,56 @@ const projects: Entry[] = [
   {
     title: "eCASVote",
     role: "Project Manager, Full Stack Developer",
-    when: "Aug 2025 – Jun 2026",
+    when: "June 2025 – June 2026",
     link: "/projects/ecasvote",
     points: [
-      "Led a 3-person thesis team building a paper-ballot and blockchain election system for the UPV CAS Student Council.",
-      "Set up a 3-organization Hyperledger Fabric network and wrote the chaincode in TypeScript, using private data collections to keep voter identity and ballot contents confidential.",
-      "Built the Express and Prisma API that keeps the blockchain and database in sync, a Next.js frontend with separate dashboards for students, admins, and validators, and a Python/OpenCV service that reads scanned paper ballots.",
-      "Packaged the services with Docker and deployed the network to a Debian server behind Nginx. Moved the chaincode to Chaincode-as-a-Service to fix build failures on Linux kernel 6.12.",
-      "Wrote an integrity check for blockchain and database consistency and double voting, and ran failure tests such as downed nodes and tampered records.",
+      "Led a 3-person team building a hybrid paper-ballot and blockchain election system for the UPV CAS Student Council.",
+      "Built the full-stack architecture: Hyperledger Fabric chaincode, Node.js/Express + Prisma gateway API, Next.js frontend, and a Python/OpenCV OMR service for automated ballot scanning.",
+      "Containerized the frontend and OMR service with multi-stage Docker builds and Docker Compose, and deployed the 3-org Fabric network to a Debian LAN server behind an Nginx reverse proxy.",
+      "Wrote an automated integrity-verification script checking ledger–database consistency and double-voting prevention against the live network, plus fault-injection tests (node failures, tampered records).",
     ],
   },
   {
     title: "Manu",
-    role: "AI/ML Engineer, Deep Learning course project",
+    role: "AI/ML Engineer",
     when: "May 2026",
     link: "/projects/manu",
     points: [
-      "Built a chatbot with one teammate that answers questions from product manuals. It pulls the top 20 passages from ChromaDB, reranks them down to 4 with a cross-encoder, and has Phi-3-mini or Qwen-2.5 answer using only those passages.",
-      "Trained a small classifier that sends each question to the right manual, so users don’t need to know which one to search.",
-      "Evaluated it with RAGAS, an LLM judge, and human review on 25 questions. Retrieval was strong; faithfulness was weakest.",
+      "Built a two-stage RAG chatbot over product manuals: ChromaDB vector retrieval with MiniLM embeddings and cross-encoder reranking, Phi-3-mini/Qwen-2.5 generation, and an FFN classifier that routes queries to the right manual.",
     ],
   },
   {
-    title: "OMS (Organization Management System)",
-    role: "Project Lead, Full Stack Developer",
-    when: "Sep 2024 – May 2025",
+    title: "Trace",
+    role: "Full Stack Developer, Project Manager",
+    when: "September 2025",
+    link: "/projects/trace",
+    points: [
+      "Built a tax-incentive application tracking platform for investors and government offices at the 2025 Iloilo Province Startup Hackathon, with a status-stage dashboard and an OpenAI-powered chatbot.",
+    ],
+  },
+  {
+    title: "WakeApp",
+    role: "Full Stack Developer, Project Manager",
+    when: "May 2025",
+    points: [
+      "Built a location-based alarm app in Flutter, Dart, and Hive that tracks GPS position and alerts users when they come within a set radius of a destination chosen via the Google Maps API.",
+    ],
+  },
+  {
+    title: "OMS",
+    role: "Full Stack Developer",
+    when: "September 2024 – May 2025",
     link: "/projects/oms",
     points: [
-      "Led a 3-person team building a web app for student organizations with login and roles, member and event management, and task tracking. Built with Next.js, React, TypeScript, Firebase, and AWS SDK.",
+      "Led the project across two semesters, with a team of five and then a team of four, building a web app for student organizations with login and roles, member and event management, and task tracking. Built with React, TypeScript, Node.js, Firebase, and AWS S3.",
     ],
   },
 ];
 
-const certifications = [
-  "Google Project Management Professional Certificate (Coursera), July 2026",
-  "Google AI Professional Certificate (Coursera), September 2026",
+const certifications: [string, string][] = [
+  ["Google AI Essentials Specialization (Coursera)", "November 2026"],
+  ["Google AI Professional Certificate (Coursera)", "September 2026"],
+  ["Google Project Management Professional Certificate (Coursera)", "July 2026"],
 ];
 
 function Heading({ children }: { children: string }) {
@@ -133,7 +159,7 @@ export default function ResumePage() {
   const download = (
     <a
       href={profile.resume}
-      download="Shaina-Talisay-Resume.pdf"
+      download="Talisay_Shaina_Resume.pdf"
       className="focus-ring button-md inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-on-accent transition-[opacity,transform] duration-300 ease-out-soft hover:opacity-85 active:scale-[0.98]"
     >
       <DownloadSimple size={18} weight="bold" aria-hidden />
@@ -155,7 +181,6 @@ export default function ResumePage() {
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <div>
               <h1 className="heading-3 sm:heading-2">Shaina Marie D. Talisay</h1>
-              <p className="title-2 mt-2 text-muted">Software Engineer</p>
             </div>
             {download}
           </div>
@@ -168,9 +193,9 @@ export default function ResumePage() {
               linkedin.com/in/shainatalisay
             </a>
             <span aria-hidden>|</span>
-            <a href="https://github.com/shaittoo" target="_blank" rel="noopener noreferrer" className="focus-ring rounded hover:text-foreground">
-              github.com/shaittoo
-            </a>
+            <Link href="/" className="focus-ring rounded hover:text-foreground">
+              shainatalisay.vercel.app
+            </Link>
           </p>
         </Reveal>
 
@@ -199,10 +224,11 @@ export default function ResumePage() {
 
           <section className="mt-10">
             <Heading>Certifications</Heading>
-            <ul className="mt-5 flex list-disc flex-col gap-1.5 pl-5 marker:text-muted">
-              {certifications.map((c) => (
-                <li key={c} className="body-5 text-muted">
-                  {c}
+            <ul className="mt-5 flex flex-col gap-2">
+              {certifications.map(([name, when]) => (
+                <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                  <span className="body-5">{name}</span>
+                  <span className="caption-2 whitespace-nowrap text-muted">{when}</span>
                 </li>
               ))}
             </ul>
@@ -211,10 +237,13 @@ export default function ResumePage() {
           <section className="mt-10">
             <Heading>Education</Heading>
             <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="title-3">
-                University of the Philippines Visayas<span className="font-normal text-muted"> · BS Computer Science</span>
-              </h3>
-              <p className="caption-2 text-muted">Graduated July 2026</p>
+              <div>
+                <h3 className="title-3">
+                  University of the Philippines Visayas<span className="font-normal text-muted"> · Miagao, Iloilo</span>
+                </h3>
+                <p className="body-5 mt-1 text-muted">Bachelor of Science in Computer Science</p>
+              </div>
+              <p className="caption-2 text-muted">July 2026</p>
             </div>
           </section>
         </Reveal>

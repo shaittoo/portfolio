@@ -15,7 +15,7 @@ export const profile = {
   email: "talisayshaina8@gmail.com",
   /** Your Calendly event link, e.g. "https://calendly.com/your-name/30min". The booking block stays hidden while this is empty. */
   calendly: "https://calendly.com/talisayshaina8/30min",
-  resume: "/resume.pdf",
+  resume: "/Talisay_Shaina_Resume.pdf",
   links: [
     { label: "GitHub", href: "https://github.com/shaittoo" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/shainatalisay" },

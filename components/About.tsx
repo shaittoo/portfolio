@@ -3,6 +3,7 @@ import Section from "./Section";
 import Reveal from "./Reveal";
 import WordReveal from "./WordReveal";
 import IdBadge from "./IdBadge";
+import GitHubActivity from "./GitHubActivity";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
@@ -19,20 +20,6 @@ export default function About({ index }: { index: string }) {
                 {p}
               </p>
             ))}
-            <dl className="mt-2 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-line pt-6">
-              <div>
-                <dt className="caption-1 text-muted">Location</dt>
-                <dd className="body-4 mt-1">{about.location}</dd>
-              </div>
-              <div>
-                <dt className="caption-1 text-muted">Currently</dt>
-                <dd className="body-4 mt-1">{about.status}</dd>
-              </div>
-              <div className="col-span-2">
-                <dt className="caption-1 text-muted">Education</dt>
-                <dd className="body-4 mt-1">{about.educationLine}</dd>
-              </div>
-            </dl>
             <Link
               href="/about"
               className="focus-ring button-md group mt-2 inline-flex w-fit items-center gap-1.5 rounded-full text-accent-text underline decoration-accent-text/40 underline-offset-4 transition-colors duration-300 ease-out-soft hover:decoration-accent-text"
@@ -41,6 +28,10 @@ export default function About({ index }: { index: string }) {
               <ArrowRight size={16} weight="bold" aria-hidden className="transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5" />
             </Link>
           </Reveal>
+          {/* What I've been building lately, from GitHub: small, under the text. */}
+          <div className="max-w-[560px]">
+            <GitHubActivity />
+          </div>
         </div>
 
         {/* Right: the hanging ID badge with my photo. Swing it, or tap to flip it over. */}

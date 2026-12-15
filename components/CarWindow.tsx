@@ -479,7 +479,6 @@ export default function CarWindow({ overlay }: { overlay?: ReactNode }) {
         pourP = (clock - cup.refillAt) / POUR;
         level = smooth(pourP);
       }
-      const flipP = prog(pokes.map, 0.55);
       // Positions a clickable box over a prop: centered on x, sitting on the prop's base.
       const place = (
         el: HTMLElement | null,
@@ -501,14 +500,8 @@ export default function CarWindow({ overlay }: { overlay?: ReactNode }) {
       const hide = (el: HTMLElement | null) => el && (el.style.display = "none");
 
       const mapX = W * (phone ? 0.11 : 0.085);
-      at(mapX, ps, () => {
-        // A quick flip of the paper: it folds to its edge and back.
-        if (flipP >= 0) {
-          g.translate(0, -Math.sin(flipP * Math.PI) * 10 * u);
-          g.scale(Math.max(0.04, Math.abs(Math.cos(flipP * Math.PI))), 1);
-        }
-        drawMap(g, 0, 0, u, mapImg, scenes[idx], font);
-      });
+      // The map stays still when clicked; clicking just opens the world map.
+      at(mapX, ps, () => drawMap(g, 0, 0, u, mapImg, scenes[idx], font));
       place(mapBtn.current, mapX, ps, 0, 150, 205);
 
       g.save();
@@ -714,8 +707,7 @@ export default function CarWindow({ overlay }: { overlay?: ReactNode }) {
     if (what === "cat") playMeow();
     if (what === "map") {
       playPaperFlip();
-      // Let the paper finish flipping before the world map opens.
-      window.setTimeout(() => setWorldOpen(true), 380);
+      setWorldOpen(true);
     }
   };
   const hover = (what: string | null) => ref.current?.dispatchEvent(new CustomEvent("carwindow:hover", { detail: what }));

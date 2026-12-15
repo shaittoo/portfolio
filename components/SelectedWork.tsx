@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { caseStudies } from "@/data/portfolio";
 import { getAllProjects } from "@/lib/projects";
 import Section from "./Section";
@@ -32,7 +34,18 @@ export default function SelectedWork({ index }: { index: string }) {
     });
 
   return (
-    <Section id="work" fill nav="work" index={index} title="Selected work" intro="Five projects, each with a full write-up.">
+    <Section id="work" fill nav="work" index={index} title="Selected work"
+      intro="Five projects, each with a full write-up."
+      action={
+        <Link
+          href="/projects"
+          className="focus-ring button-sm group inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-muted transition-colors duration-300 ease-out-soft hover:bg-surface hover:text-foreground"
+        >
+          See all projects
+          <ArrowRight size={14} weight="bold" aria-hidden className="transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5" />
+        </Link>
+      }
+    >
       <WorkTrip stops={stops} />
     </Section>
   );

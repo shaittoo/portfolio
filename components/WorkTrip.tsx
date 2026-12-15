@@ -237,17 +237,6 @@ export default function WorkTrip({ stops }: { stops: Stop[] }) {
           </div>
         </div>
       </div>
-
-      {/* A road sign at the end, like the "Yes to new adventures" sign on the moodboard. */}
-      <div className="mt-16 flex justify-center">
-        <Link href="/projects" className="focus-ring group flex flex-col items-center rounded-lg">
-          <span className="relative rounded-md border-[3px] border-foreground bg-background px-6 py-3 text-center shadow-[0_6px_0_-2px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-out-soft group-hover:-rotate-2">
-            <span className="block font-mono text-sm font-bold uppercase leading-tight tracking-[0.12em]">All projects</span>
-            <ArrowRight size={22} weight="bold" aria-hidden className="mx-auto mt-1 transition-transform duration-300 ease-out-soft group-hover:translate-x-1" />
-          </span>
-          <span aria-hidden className="block h-12 w-2 bg-[#8f8f8f]" />
-        </Link>
-      </div>
     </div>
   );
 }
