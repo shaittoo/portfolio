@@ -44,7 +44,6 @@ export default function Hero() {
       </Reveal>
 
       <Reveal delay={120} className="mt-8">
-        <p className="body-5 text-foreground">Looking for a full time software engineering role. Also open to freelance projects.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Link
             href="/contact"
