@@ -464,3 +464,33 @@ body::after {
   .ticket-plane, [data-in="true"] .ticket-plane { animation: none; left: 100%; }
   .ticket-trail, [data-in="true"] .ticket-trail { animation: none; width: 100%; }
 }
+
+/* Creative page header: a day sky in light mode, a night sky in dark mode, both fading into the page. */
+.creative-sky {
+  background:
+    radial-gradient(ellipse 60% 45% at 20% 85%, rgba(255, 255, 255, 0.95), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 75%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, #a9c8ea 0%, #cfe0f2 55%, var(--background) 100%);
+}
+:where([data-theme="dark"]) .creative-sky {
+  background:
+    radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 28% 32%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(2px 2px at 46% 12%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 63% 26%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(2px 2px at 78% 14%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 90% 36%, rgba(255, 255, 255, 0.5), transparent 60%),
+    linear-gradient(180deg, #0b1630 0%, #13223f 35%, #0e1626 60%, var(--background) 82%, var(--background) 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) .creative-sky {
+    background:
+      radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.8), transparent 60%),
+      radial-gradient(1px 1px at 28% 32%, rgba(255, 255, 255, 0.6), transparent 60%),
+      radial-gradient(2px 2px at 46% 12%, rgba(255, 255, 255, 0.7), transparent 60%),
+      radial-gradient(1px 1px at 63% 26%, rgba(255, 255, 255, 0.55), transparent 60%),
+      radial-gradient(2px 2px at 78% 14%, rgba(255, 255, 255, 0.75), transparent 60%),
+      radial-gradient(1px 1px at 90% 36%, rgba(255, 255, 255, 0.5), transparent 60%),
+      linear-gradient(180deg, #0b1630 0%, #13223f 35%, #0e1626 60%, var(--background) 82%, var(--background) 100%);
+  }
+}

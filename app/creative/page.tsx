@@ -37,22 +37,18 @@ const GROUPS: { kind: Kind; title: string; height: number }[] = [
 ];
 
 // The italic serif accent with a yellow highlighter stroke, like the inspo's headings.
-const accent = "font-serif italic font-normal bg-[linear-gradient(transparent_58%,#fde68a_58%,#fde68a_92%,transparent_92%)] px-1";
+// In dark mode the accent words turn pale yellow with a faint band, since a solid yellow highlighter looks muddy on a dark page.
+const accent =
+  "font-serif italic font-normal bg-[linear-gradient(transparent_58%,#fde68a_58%,#fde68a_92%,transparent_92%)] dark:text-[#fde68a] dark:bg-[linear-gradient(transparent_70%,rgba(253,230,138,0.16)_70%,rgba(253,230,138,0.16)_94%,transparent_94%)] px-1";
 
 export default function CreativePage() {
   return (
     <main id="main" className="flex flex-1 flex-col pb-24">
       {/* Header on a soft sky, edge to edge. */}
       <header className="relative overflow-hidden px-4 pb-20 pt-32 sm:px-6 sm:pt-40 xl:-mx-56 xl:px-56">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 45% at 20% 85%, rgba(255,255,255,0.95), transparent 70%), radial-gradient(ellipse 50% 40% at 80% 75%, rgba(255,255,255,0.9), transparent 70%), linear-gradient(180deg, #a9c8ea 0%, #cfe0f2 55%, var(--background) 100%)",
-          }}
-        />
-        <div className="mx-auto max-w-5xl text-center text-[#1b1b1b]">
+        {/* Day sky in light mode, night sky with a few stars in dark mode. Both fade into the page. */}
+        <div aria-hidden className="creative-sky pointer-events-none absolute inset-0 -z-10" />
+        <div className="mx-auto max-w-5xl text-center text-[#1b1b1b] dark:text-[#f2f2f2]">
           <Reveal>
             <p className="caption-4 font-mono uppercase tracking-[0.25em] opacity-70">Creative</p>
             <h1 className="mt-4 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl">
@@ -66,7 +62,7 @@ export default function CreativePage() {
               <a
                 key={c.slug}
                 href={`#${c.slug}`}
-                className="focus-ring caption-1 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 backdrop-blur transition-transform duration-300 ease-out-soft hover:-translate-y-0.5"
+                className="focus-ring caption-1 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 backdrop-blur dark:border-white/15 dark:bg-white/10 transition-transform duration-300 ease-out-soft hover:-translate-y-0.5"
               >
                 <Folder size={16} weight="fill" className="text-[#6b9bd1]" aria-hidden />
                 {c.title}

@@ -85,7 +85,7 @@ export default function FormatRow({ title, items, height }: { title: string; ite
     <div>
       <div className="flex items-end justify-between gap-4">
         <h3 className="text-2xl tracking-tight">
-          <span className="bg-[linear-gradient(transparent_58%,#fde68a_58%,#fde68a_92%,transparent_92%)] px-1 font-serif font-normal italic">
+          <span className="bg-[linear-gradient(transparent_58%,#fde68a_58%,#fde68a_92%,transparent_92%)] px-1 dark:text-[#fde68a] dark:bg-[linear-gradient(transparent_70%,rgba(253,230,138,0.16)_70%,rgba(253,230,138,0.16)_94%,transparent_94%)] font-serif font-normal italic">
             {title}
           </span>
           <span className="caption-2 ml-2 text-muted">{items.length}</span>
